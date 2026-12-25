@@ -2,6 +2,14 @@
 import pandas as pd
 from . import config as C
 
+def missing_months(sales, stores):
+    """Store-months (and web-shop months) with no sales at all: usually a file that was not saved in the folder."""
+    have = {(s, str(d)[:7]) for s, d in zip(sales.store_id, sales.date)}
+    return [(s, f"{y}-{m:02d}") for s in [*stores, "ECOM"] for y in C.YEARS for m in range(1, 13) if (s, f"{y}-{m:02d}") not in have]
+
+def quarantine_ok(rows_in, rows_out):
+    return rows_out <= C.MAX_QUARANTINE_SHARE * rows_in
+
 def run(con, pos_raw, pos_clean, pos_q, eshop_sales, orders, stats, weather):
     out = []
     add = lambda name, ok, detail: out.append((name, bool(ok), detail))
@@ -18,4 +26,8 @@ def run(con, pos_raw, pos_clean, pos_q, eshop_sales, orders, stats, weather):
     add("All stores known", pd.read_sql("SELECT COUNT(*) n FROM fact_sales_daily f LEFT JOIN dim_store s ON s.store_id = f.store_id WHERE f.channel = 'Store' AND s.store_id IS NULL", con).n[0] == 0, "store master complete")
     add("No test orders in revenue", pd.read_sql("SELECT COUNT(*) n FROM fact_orders WHERE order_id LIKE '%TEST%'", con).n[0] == 0, f"{stats['eshop_test_orders_removed']} removed")
     add("Gross margin within 20-80% every month", pd.read_sql("SELECT COUNT(*) n FROM v_kpi_monthly WHERE channel='Total' AND (m2_gross_margin_pct < 20 OR m2_gross_margin_pct > 80)", con).n[0] == 0, "sanity range")
+    miss = missing_months(pd.read_sql("SELECT DISTINCT store_id, date FROM fact_sales_daily", con), pd.read_sql("SELECT store_id FROM dim_store", con).store_id)
+    add("Every store and the web shop have sales in every month", not miss, "no month missing" if not miss else f"{len(miss)} missing, first: {miss[0][0]} {miss[0][1]}")
+    qn = stats["pos_rows_quarantined"]
+    add("Quarantined POS rows are 1% or less", quarantine_ok(stats["pos_rows_in"], qn), f"{qn} of {stats['pos_rows_in']} rows")
     return out

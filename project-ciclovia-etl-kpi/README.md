@@ -6,6 +6,8 @@ One Python command reads three messy sources, cleans them, loads them into a sma
 
 **Short on time?** Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf).
 
+**Want to click around?** Download the [dashboard](dashboard/Ciclovia_Dashboard.html) (use the download button on that page) and open it in any browser. It works without internet.
+
 ## What the numbers say
 | | 2024 | 2025 |
 |---|---|---|
@@ -34,19 +36,20 @@ python tests/test_functional.py
 ```
 Set `CICLOVIA_OFFLINE=1` first to use the saved weather. The results above come from that run, where Bergamo and Como use Milan's weather.
 
-The run takes a few seconds. It creates the database in `data/warehouse`, the files for Power BI in `exports/powerbi`, and a validation report in `logs`.
+The run takes a few seconds. It creates the database in `data/warehouse`, the files for Power BI in `exports/powerbi`, and a validation report in `logs`. If one of the 12 checks fails, for example because a month is missing, the run ends with an error.
 
 ## What is in the folder
 | Folder | What it holds |
 |---|---|
 | `src` | The Python steps: extract, transform, load and validate. The business rules are in `config.py` |
 | `sql` | The tables, the metrics and a few queries of my own |
-| `tests` | 16 tests |
+| `tests` | 18 tests |
 | `docs` | Requirements, process, source-to-target mapping, metric definitions and test results |
-| `powerbi` | Formulas for a dashboard I have not made yet |
+| `dashboard` | A dashboard in one HTML file, with filters by year and shop |
+| `powerbi` | Formulas for a Power BI version, not tested in Power BI yet |
 | `data` | The source files, stores, holidays and saved weather |
 
 ## Still to do
-- Build the Power BI dashboard and test its formulas.
+- Build the Power BI version and test its formulas.
 - Run it with live weather for all five cities.
 - Time one month by hand and one with the pipeline. The times in `docs` are estimates.

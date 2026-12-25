@@ -19,4 +19,5 @@ LFL_MIN_DAY_RATIO = 0.8           # a store-month is like-for-like only if tradi
 ANOMALY_SHARE = 0.5               # a day is an exception if net sales < 50% of the same weekday's 8-week average
 MARGIN_DROP_PTS = 5.0             # a category-month is an exception if its margin is 5 points under its 2024 average
 LFL_ALERT = -0.10                 # a store-month is an exception if like-for-like growth is below -10%
+MAX_QUARANTINE_SHARE = 0.01       # stop the run if more than 1% of the POS rows cannot be used
 OFFLINE = os.environ.get("CICLOVIA_OFFLINE") == "1"   # set to 1 to skip the live weather API and use the caches

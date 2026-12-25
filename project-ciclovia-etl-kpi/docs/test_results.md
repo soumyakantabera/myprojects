@@ -1,6 +1,6 @@
 # Functional test results
 
-Run 2026-12-25T21:13:19: **16/16 passed**
+Run 2026-12-25T21:17:24: **18/18 passed**
 
 | ID | Test | Result | Evidence |
 |---|---|---|---|
@@ -16,7 +16,9 @@ Run 2026-12-25T21:13:19: **16/16 passed**
 | FT10 | Like-for-like excludes the Brescia refurbishment month | PASS | BS01 Feb 2025: 7 vs 29 trading days -> not like-for-like |
 | FT11 | KPI arithmetic recomputed from the facts | PASS | May 2025: basket 133.1 = net / transactions; online share 11.6% |
 | FT12 | Exception view finds the planted outage | PASS | MB01 2025-06-07 flagged 'Unexplained: ask the store'; 1 unexplained day(s) in total (1 with the cached weather) |
-| FT13 | Reconciliation and rules all pass | PASS | 10/10 passed |
+| FT13 | Reconciliation and rules all pass | PASS | 12/12 passed |
 | FT14 | Every store-day has weather, source recorded | PASS | sources: city_cache 3, fallback_milano_cache 2 |
 | FT15 | Weekend flag matches the calendar | PASS | 208 weekend days out of 731 |
 | FT16 | Rain effect recomputed from the facts | PASS | same store, month and weekday: 2024 -16.4%, 2025 -17.4% |
+| FT17 | A missing month is caught | PASS | June 2025 removed for MI01 -> reported as missing |
+| FT18 | Too many unusable rows stop the run | PASS | 10 of 1000 rows accepted, 11 of 1000 refused |

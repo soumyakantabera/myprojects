@@ -4,7 +4,7 @@ import sys, os, sqlite3, datetime as dt
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import pandas as pd
-from src import config as C, transform, extract
+from src import config as C, transform, extract, validate
 con = sqlite3.connect(C.DB); q = lambda s: pd.read_sql(s, con)
 results = []
 def test(tid, name, fn):
@@ -45,14 +45,20 @@ test("FT11", "KPI arithmetic recomputed from the facts", ft11)
 test("FT12", "Exception view finds the planted outage", lambda: (lambda d: (((d.item == "MB01") & (d.period == "2025-06-07")).any(), f"MB01 2025-06-07 flagged 'Unexplained: ask the store'; {len(d)} unexplained day(s) in total (1 with the cached weather)"))(q("SELECT * FROM v_exceptions WHERE likely_cause LIKE 'Unexplained%'")))
 test("FT13", "Reconciliation and rules all pass", lambda: ("FAIL" not in rep.split("## Reconciliation")[1], rep.split("## Reconciliation and rules: ")[1].split("\n")[0]))
 test("FT14", "Every store-day has weather, source recorded", lambda: (lambda d: (q("SELECT COUNT(*) n FROM v_sales WHERE rain_day IS NULL").n[0] == 0, "sources: " + ", ".join(f"{a} {b}" for a, b in zip(d.weather_source, d.n))))(q("SELECT weather_source, COUNT(DISTINCT city) n FROM fact_weather GROUP BY 1")))
-test("FT15", "Weekend flag matches the calendar", lambda: (lambda d: ((d.is_weekend == pd.to_datetime(d.date).dt.dayofweek.ge(5)).all() and d.is_weekend.sum() == 208 and len(d) == 731, f"{d.is_weekend.sum()} weekend days out of {len(d)}"))(q("SELECT date, is_weekend FROM dim_date")))
+test("FT15", "Weekend flag matches the calendar", lambda: (lambda d: ((d.is_weekend == pd.to_datetime(d.date).dt.day_of_week.ge(5)).all() and d.is_weekend.sum() == 208 and len(d) == 731, f"{d.is_weekend.sum()} weekend days out of {len(d)}"))(q("SELECT date, is_weekend FROM dim_date")))
 def ft16():
     d = q("SELECT f.store_id, f.date, SUM(f.net_sales) net, w.rain_day FROM fact_sales_daily f JOIN dim_store s ON s.store_id=f.store_id JOIN fact_weather w ON w.city=s.city AND w.date=f.date JOIN dim_date c ON c.date=f.date WHERE c.is_holiday=0 GROUP BY f.store_id, f.date")
-    t = pd.to_datetime(d.date); d["y"], d["m"], d["wd"] = t.dt.year, t.dt.month, t.dt.dayofweek; key = ["store_id", "y", "m", "wd"]
+    t = pd.to_datetime(d.date); d["y"], d["m"], d["wd"] = t.dt.year, t.dt.month, t.dt.day_of_week; key = ["store_id", "y", "m", "wd"]
     dry = d[d.rain_day == 0].groupby(key).net.mean().rename("dry").reset_index(); x = d[d.rain_day == 1].merge(dry, on=key); g = x.groupby("y")[["net", "dry"]].sum(); eff = 100 * (g.net / g.dry - 1)
     k = q("SELECT year, rain_day_effect_pct e FROM v_kpi_annual WHERE channel='Store'").set_index("year").e
     return ((k - eff).abs().max() < 0.01, "same store, month and weekday: " + ", ".join(f"{y} {v:.1f}%" for y, v in k.items()))
 test("FT16", "Rain effect recomputed from the facts", ft16)
+def ft17():
+    s = pd.DataFrame([(a, f"{y}-{m:02d}-15") for a in ("MI01", "ECOM") for y in C.YEARS for m in range(1, 13)], columns=["store_id", "date"])
+    gap = validate.missing_months(s[~((s.store_id == "MI01") & (s.date == "2025-06-15"))], ["MI01"])
+    return (validate.missing_months(s, ["MI01"]) == [] and gap == [("MI01", "2025-06")], "June 2025 removed for MI01 -> reported as missing")
+test("FT17", "A missing month is caught", ft17)
+test("FT18", "Too many unusable rows stop the run", lambda: (validate.quarantine_ok(1000, 10) and not validate.quarantine_ok(1000, 11), "10 of 1000 rows accepted, 11 of 1000 refused"))
 ok = sum(r[2] for r in results)
 lines = ["# Functional test results", "", f"Run {dt.datetime.now().isoformat(timespec='seconds')}: **{ok}/{len(results)} passed**", "", "| ID | Test | Result | Evidence |", "|---|---|---|---|"]
 lines += [f"| {a} | {b} | {'PASS' if c else 'FAIL'} | {d} |" for a, b, c, d in results]
