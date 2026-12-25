@@ -40,11 +40,11 @@ Conto;Descrizione conto;Periodo;Centro di costo;Dare;Avere;Saldo
 510300;Subappalti e consulenti esterni;Ott-2025;CC100;131.532,22;0,00;131.532,22
 510400;Hosting cloud;Ott-2025;CC400;109.473,11;0,00;109.473,11
 510500;Licenze software rivendute;Ott-2025;CC300;38.418,95;0,00;38.418,95
-620100;Affitti;Ott-2025;CC600;69.633,38;0,00;69.633,38
+620100;Affitti;Ott-2025;CC600;72.000,00;0,00;72.000,00
 620200;Utenze;Ott-2025;CC600;10.981,26;0,00;10.981,26
 620300;Viaggi e trasferte;Ott-2025;CC500;15.795,02;0,00;15.795,02
 620400;Marketing ed eventi;Ott-2025;CC500;67.600,00;0,00;67.600,00
-620500;Consulenze professionali;Ott-2025;CC600;14.883,75;0,00;14.883,75
+620500;Consulenze professionali;Ott-2025;CC600;12.517,13;0,00;12.517,13
 620600;Formazione;Ott-2025;CC700;9.195,39;0,00;9.195,39
 620700;Software e IT interni;Ott-2025;CC800;31.049,41;0,00;31.049,41
 620800;Assicurazioni;Ott-2025;CC600;6.137,98;0,00;6.137,98

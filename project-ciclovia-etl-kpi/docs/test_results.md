@@ -1,6 +1,6 @@
 # Functional test results
 
-Run 2026-12-25T21:17:24: **18/18 passed**
+Run 2026-12-26T00:17:25: **18/18 passed**
 
 | ID | Test | Result | Evidence |
 |---|---|---|---|
@@ -19,6 +19,6 @@ Run 2026-12-25T21:17:24: **18/18 passed**
 | FT13 | Reconciliation and rules all pass | PASS | 12/12 passed |
 | FT14 | Every store-day has weather, source recorded | PASS | sources: city_cache 3, fallback_milano_cache 2 |
 | FT15 | Weekend flag matches the calendar | PASS | 208 weekend days out of 731 |
-| FT16 | Rain effect recomputed from the facts | PASS | same store, month and weekday: 2024 -16.4%, 2025 -17.4% |
+| FT16 | Rain effect recomputed from the facts | PASS | same store, month and weekday: 2024 -13.2%, 2025 -13.7% |
 | FT17 | A missing month is caught | PASS | June 2025 removed for MI01 -> reported as missing |
 | FT18 | Too many unusable rows stop the run | PASS | 10 of 1000 rows accepted, 11 of 1000 refused |

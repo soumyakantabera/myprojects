@@ -5,7 +5,7 @@
 //   dim_store[store_id] -> fact_sales_daily[store_id], v_store_day[store_id], v_lfl_store_month[store_id], v_rain_effect[store_id]
 //   ECOM (the web shop) has no row in dim_store, so it shows as a blank store: that is expected.
 //   v_exceptions and v_cat_margin stay unrelated (use their own slicers). Mark dim_date as a date table (Table tools > Mark as date table > date).
-// Tie-out at year 2025: Net Sales 12,972,998.83 | Online Share % 14.2% | Gross Margin % 35.9% | Rain Day Effect % -17.4% | LFL Growth % 5.0% | Exceptions Count 29 (all periods, not filtered by year).
+// Tie-out at year 2025: Net Sales 12,972,998.83 | Online Share % 14.2% | Gross Margin % 35.9% | Rain Day Effect % -13.7% | LFL Growth % 5.0% | Exceptions Count 28 (all periods, not filtered by year).
 
 Net Sales = SUM ( fact_sales_daily[net_sales] )
 Cost = SUM ( fact_sales_daily[cost] )
@@ -26,6 +26,6 @@ LFL Growth % = DIVIDE ( CALCULATE ( SUM ( v_lfl_store_month[net_cy] ), v_lfl_sto
 Rain Day Sales = CALCULATE ( AVERAGE ( v_store_day[net_sales] ), v_store_day[rain_day] = 1 )
 Dry Day Sales = CALCULATE ( AVERAGE ( v_store_day[net_sales] ), v_store_day[rain_day] = 0 )
 Rain Day Effect % = DIVIDE ( SUM ( v_rain_effect[rain_net] ), SUM ( v_rain_effect[expected_net] ) ) - 1   // same store, month and weekday
-Rain Day Simple % = DIVIDE ( [Rain Day Sales], [Dry Day Sales] ) - 1   // plain average, for comparison only (2025: -17.3%)
+Rain Day Simple % = DIVIDE ( [Rain Day Sales], [Dry Day Sales] ) - 1   // plain average, for comparison only (2025: -13.9%)
 Net Sales PY = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )   // mark dim_date as a date table first
 Exceptions Count = COUNTROWS ( v_exceptions )

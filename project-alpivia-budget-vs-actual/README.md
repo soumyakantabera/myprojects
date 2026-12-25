@@ -23,10 +23,10 @@ The first two matter most. Left uncorrected, they would shrink the shortfall to 
 - `one_pager`, `brochure` and `deck`: the documents that present the results
 - `output`: the September and December reports in PDF
 - `excel`: the workbook, and `September_2025_Manual_Pack.xlsx`, which contains the same report for September made only with formulas
-- `data`: ledger files, budget, billing, headcount and exchange rates
+- `data`: ledger files, budget, billing, headcount and exchange rates. `GL_transactions_2025.csv` has the invoices, credit notes and payroll postings behind the ledger balances; the workbook does not use it yet
 - `powerquery`, `vba`, `officescripts`: the code used in the workbook
 - `powerbi`: formulas only, without a report
-- `tests`: expected results and the list of tests
+- `tests`: expected results, the list of tests, and `check_transactions.py`, which checks that the transactions add up to the ledger
 
 To refresh the workbook, this folder has to be placed at `C:\Alpivia`, because the queries read the files from there. The macro has to be imported from the `vba` folder first.
 

@@ -1,6 +1,7 @@
 """Ciclovia Sport S.r.l. (FICTIONAL bike and outdoor retailer, SYNTHETIC data, seed 2026).
 Writes the 3 sources the ETL reads: 24 monthly POS exports, 2 e-shop API JSON exports, and a store master.
-Sales are driven by REAL Milan weather (Open-Meteo cache, CC BY 4.0) but the size of the rain effect is a made-up input (rain days x 0.82)."""
+Sales are driven by REAL Milan weather (Open-Meteo cache, CC BY 4.0) but the size of the rain effect is a made-up input
+(rain days x 0.82, then raised by RAIN_LIFT below)."""
 import json, numpy as np, pandas as pd
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -65,6 +66,26 @@ for d in days:
             cost = (net) * (1 - gm) * rng.normal(1, 0.02)
             pos_rows.append((d, s.store_id, cat, trx, units, round(gross, 2), round(disc, 2), round(ret, 2), round(net, 2), round(cost, 2)))
 pos = pd.DataFrame(pos_rows, columns=["date", "store_id", "category", "transactions", "units", "gross", "discounts", "returns", "net", "cost"])
+# ---- each shop gets its own good and bad days, and a milder rain effect. Monthly totals per shop and category do not move.
+RAIN_LIFT = 1.05; SHOP_NOISE = 0.07; SHOP_SEED = 2
+rng2 = np.random.default_rng(SHOP_SEED)
+def vary_days(p):
+    p = p.copy(); dts = pd.to_datetime(p.date)
+    keys = sorted(set(zip(p.date, p.store_id)))
+    f = {k: float(np.exp(rng2.normal(0, SHOP_NOISE))) * (RAIN_LIFT if RAIN[k[0].isoformat()] else 1.0) for k in keys}
+    p["f"] = [f[k] for k in zip(p.date, p.store_id)]
+    keep = (p.store_id == "MB01") & (dts >= "2025-04-12") & (dts <= "2025-06-14") & (dts.dt.weekday == 5)   # the planted Monza Saturday and the ones it is compared with
+    aug = p[(dts.dt.year == 2025) & (dts.dt.month == 8)].iloc[40]                                            # becomes the corrupt row below
+    keep |= (p.date == aug.date) & (p.store_id == aug.store_id)
+    for _, i in p[~keep].groupby([dts.dt.year, dts.dt.month, "store_id", "category"]).groups.items():
+        w = p.loc[i, "f"]
+        for c in ("discounts", "returns", "net", "cost"):
+            old = p.loc[i, c]; new = old * w
+            if old.sum() == 0: continue
+            new = (new * old.sum() / new.sum()).round(2); new[new.idxmax()] += round(old.sum() - new.sum(), 2); p.loc[i, c] = new.round(2)
+    ch = ~keep; p.loc[ch, "gross"] = (p.net + p.discounts + p.returns)[ch].round(2)
+    return p.drop(columns="f")
+pos = vary_days(pos)
 def it(x): return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 NAMES = dict(zip(STORES.store_id, STORES.store_name))
 for (yy, mm), g in pos.groupby([pd.to_datetime(pos.date).dt.year, pd.to_datetime(pos.date).dt.month]):
@@ -83,14 +104,24 @@ for (yy, mm), g in pos.groupby([pd.to_datetime(pos.date).dt.year, pd.to_datetime
     (SRC / "pos_exports" / f"POS_vendite_{yy}-{mm:02d}.csv").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
 # ---- e-shop orders (API export, UTC timestamps, nested lines)
 orders = []; oid = 100000
+rng3 = np.random.default_rng(77); customers = []
+HOURS = np.array([.4, .2, .2, .3, .8, 1.6, 2.8, 3.8, 4.6, 5, 5.2, 5.2, 5, 5, 5.2, 5.6, 6.2, 6.6, 7.2, 8, 8, 6.4])   # 02:00 to 23:59, evening peak
+def order_second(s):
+    """Even second of the day -> realistic order time. Orders between 00:00 and 02:00 keep their time."""
+    if s < 7200: return s
+    return int(7200 + 3600 * np.interp((s - 7200) / 79200, np.r_[0, HOURS.cumsum() / HOURS.sum()], np.arange(23)))
 SKU = {"Bikes": ("BK", 690), "E-bikes": ("EB", 2490), "Components": ("CP", 39), "Apparel": ("AP", 55), "Accessories": ("AC", 24)}
+def office_hours(u):
+    """Refunds are booked on the same Rome date, between 09:00 and 18:00."""
+    l = u.astimezone(ROME); return l.replace(hour=int(rng3.integers(9, 18))).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 for d in days:
     ds = d.isoformat(); m = d.month - 1; y = d.year; wd = d.weekday()
     lam = 21 * {0: 1.05, 1: 1.0, 2: 1.0, 3: 1.0, 4: .95, 5: .85, 6: 1.15}[wd] * (1.10 if RAIN[ds] else 1.0) * (1.15 if y == 2025 else 1.0) * [.85, .8, .9, 1.05, 1.1, 1.05, .95, .85, 1.0, 1.0, 1.25, 1.45][m]
     if d.month == 11 and 24 <= d.day <= 30: lam *= 1.9                                              # Black Friday week
     for _ in range(rng.poisson(lam)):
         oid += 1
-        local = datetime(y, d.month, d.day, tzinfo=ROME) + timedelta(seconds=int(rng.integers(0, 86399)))
+        sec = int(rng.integers(0, 86399)); even = (datetime(y, d.month, d.day, tzinfo=ROME) + timedelta(seconds=sec)).astimezone(timezone.utc)
+        local = datetime(y, d.month, d.day, tzinfo=ROME) + timedelta(seconds=order_second(sec))
         local = local.replace(tzinfo=ROME)
         utc = local.astimezone(timezone.utc)
         n_lines = int(rng.choice([1, 1, 1, 2, 2, 3]))
@@ -106,8 +137,10 @@ for d in days:
              "customer": {"email": f"cust{int(rng.integers(1, 9e5))}@example.com", "country": str(rng.choice(["IT", "IT", "IT", "IT", "CH", "DE", "FR"]))},
              "shipping_fee": 0.0 if sum(l["unit_price"] * l["qty"] for l in lines) > 99 else 6.9, "lines": lines, "refunds": []}
         if status == "refunded":
-            o["refunds"] = [{"amount": round(sum(l["unit_price"] * l["qty"] - l["discount"] for l in lines), 2), "created_at": (utc + timedelta(days=int(rng.integers(3, 20)))).strftime("%Y-%m-%dT%H:%M:%SZ")}]
-        orders.append(o)
+            o["refunds"] = [{"amount": round(sum(l["unit_price"] * l["qty"] - l["discount"] for l in lines), 2), "created_at": office_hours(even + timedelta(days=int(rng.integers(3, 20))))}]
+        if o["customer"]["country"] != "IT" and rng3.random() < 0.6: o["customer"]["country"] = "IT"          # a local retailer sells mostly in Italy
+        if len(customers) > 200 and rng3.random() < 0.22: o["customer"] = dict(customers[int(rng3.integers(0, len(customers)))])   # returning customer
+        customers.append(o["customer"]); orders.append(o)
 # planted problems: test orders, duplicate webhook events with a later update
 for k in range(0, 40):
     t = dict(orders[k * (len(orders) // 45)]); t = json.loads(json.dumps(t)); t["order_id"] = f"WEB-TEST-{k}"; t["customer"]["email"] = f"qa{k}@ciclovia.test"; orders.append(t)

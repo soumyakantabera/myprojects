@@ -14,7 +14,7 @@ On Saturday 7 June 2025 the Monza shop sold only 35% of its usual amount. There 
 
 ## Notes on the method
 
-**Effect of rain.** A simple average suggests that rain reduced sales by 17% in 2025 and by 11% in 2024. The rainy days fell in different months, however, so the two figures are not comparable. When rainy and dry days are compared for the same shop, month and weekday, the effect is 17% and 16%. The rain effect is part of the made-up data, so this result only shows that the method works.
+**Effect of rain.** A simple average suggests that rain reduced sales by 14% in 2025 and by 8% in 2024. The rainy days fell in different months, however, so the two figures are not comparable. When rainy and dry days are compared for the same shop, month and weekday, the effect is 14% and 13%. The rain effect is part of the made-up data, so this result only shows that the method works.
 
 **Missing data.** With a whole month of sales removed, the original checks still passed. There is now a check that stops the run if a month is missing or too many rows can't be read.
 
