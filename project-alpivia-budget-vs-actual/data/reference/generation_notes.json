@@ -1,0 +1,10 @@
+{
+ "budget_fx": {
+  "USD": 1.08,
+  "GBP": 0.85,
+  "CHF": 0.95,
+  "EUR": 1.0
+ },
+ "seed": 2025,
+ "new_unmapped_account": 620950
+}

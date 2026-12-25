@@ -1,0 +1,44 @@
+// Alpivia BvA pack - Power BI measures (fictional company, synthetic data)
+// Tables: qFact, qFTE, qBillingFX (from the workbook), Months (Enter data: MonthNum 1-12, MonthLabel Jan..Dec),
+// Bridge (Enter data: Order 1-6, Step = Budget EBITDA, Revenue volume and price, FX effect, Direct costs, Personnel, Other opex).
+// Months is NOT related to the other tables: it only drives the month slicer (single select).
+
+Selected Month = SELECTEDVALUE ( Months[MonthNum], 12 )
+Total Actual = SUM ( qFact[Actual] )
+Total Budget = SUM ( qFact[Budget] )
+Actual YTD = VAR m = [Selected Month] RETURN CALCULATE ( [Total Actual], qFact[MonthNum] <= m )
+Budget YTD = VAR m = [Selected Month] RETURN CALCULATE ( [Total Budget], qFact[MonthNum] <= m )
+Variance YTD = [Actual YTD] - [Budget YTD]
+Variance % YTD = DIVIDE ( [Variance YTD], ABS ( [Budget YTD] ) )
+
+Revenue YTD = CALCULATE ( [Actual YTD], qFact[PnL_Line] = "Revenue" )
+Revenue Budget YTD = CALCULATE ( [Budget YTD], qFact[PnL_Line] = "Revenue" )
+Direct YTD = CALCULATE ( [Actual YTD], qFact[PnL_Line] = "Direct costs" )
+Direct Budget YTD = CALCULATE ( [Budget YTD], qFact[PnL_Line] = "Direct costs" )
+Personnel YTD = CALCULATE ( [Actual YTD], qFact[PnL_Line] = "Personnel" )
+Personnel Budget YTD = CALCULATE ( [Budget YTD], qFact[PnL_Line] = "Personnel" )
+Other Opex YTD = CALCULATE ( [Actual YTD], qFact[PnL_Line] = "Other opex" )
+Other Opex Budget YTD = CALCULATE ( [Budget YTD], qFact[PnL_Line] = "Other opex" )
+Gross Margin YTD = [Revenue YTD] - [Direct YTD]
+Gross Margin % YTD = DIVIDE ( [Gross Margin YTD], [Revenue YTD] )
+EBITDA YTD = [Revenue YTD] - [Direct YTD] - [Personnel YTD] - [Other Opex YTD]
+EBITDA Budget YTD = [Revenue Budget YTD] - [Direct Budget YTD] - [Personnel Budget YTD] - [Other Opex Budget YTD]
+EBITDA Margin % YTD = DIVIDE ( [EBITDA YTD], [Revenue YTD] )
+FX Effect YTD = VAR m = [Selected Month] RETURN CALCULATE ( SUM ( qBillingFX[FXEffect] ), qBillingFX[MonthNum] <= m )
+Average FTE YTD = VAR m = [Selected Month] RETURN DIVIDE ( CALCULATE ( SUM ( qFTE[fte_actual] ), qFTE[MonthNum] <= m ), m )
+Revenue per FTE (annualised) = DIVIDE ( [Revenue YTD], [Average FTE YTD] ) * 12 / [Selected Month]
+
+// Waterfall: Category = Bridge[Step] (sort by Bridge[Order]), Y = Bridge Value. Power BI adds the Total bar (= actual EBITDA).
+Bridge Value =
+SWITCH (
+    SELECTEDVALUE ( Bridge[Order] ),
+    1, [EBITDA Budget YTD],
+    2, ( [Revenue YTD] - [FX Effect YTD] ) - [Revenue Budget YTD],
+    3, [FX Effect YTD],
+    4, - ( [Direct YTD] - [Direct Budget YTD] ),
+    5, - ( [Personnel YTD] - [Personnel Budget YTD] ),
+    6, - ( [Other Opex YTD] - [Other Opex Budget YTD] )
+)
+
+// Favourable variance for conditional formatting: positive = good for every line
+Variance Favourable YTD = IF ( SELECTEDVALUE ( qFact[PnL_Line] ) = "Revenue", [Variance YTD], - [Variance YTD] )

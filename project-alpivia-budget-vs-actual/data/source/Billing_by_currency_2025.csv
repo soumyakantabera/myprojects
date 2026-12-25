@@ -1,0 +1,109 @@
+month;business_unit;client;contract_currency;budget_amount_ccy;actual_amount_ccy
+2025-01;Consulting;Northwind Retail Inc.;USD;231946,15;219065,87
+2025-02;Consulting;Northwind Retail Inc.;USD;239270,77;239426,29
+2025-03;Consulting;Northwind Retail Inc.;USD;253920,0;250498,62
+2025-04;Consulting;Northwind Retail Inc.;USD;244153,85;237261,43
+2025-05;Consulting;Northwind Retail Inc.;USD;251478,46;236126,54
+2025-06;Consulting;Northwind Retail Inc.;USD;249036,92;253802,19
+2025-07;Consulting;Northwind Retail Inc.;USD;236829,23;127782,16
+2025-08;Consulting;Northwind Retail Inc.;USD;151375,38;83812,19
+2025-09;Consulting;Northwind Retail Inc.;USD;249036,92;139373,39
+2025-10;Consulting;Northwind Retail Inc.;USD;261244,62;144733,87
+2025-11;Consulting;Northwind Retail Inc.;USD;263686,15;144309,16
+2025-12;Consulting;Northwind Retail Inc.;USD;224621,54;125576,49
+2025-01;Consulting;Halden Insurance plc;GBP;87306,62;88441,52
+2025-02;Consulting;Halden Insurance plc;GBP;90063,68;91412,4
+2025-03;Consulting;Halden Insurance plc;GBP;95577,78;91631,42
+2025-04;Consulting;Halden Insurance plc;GBP;91901,71;91000,06
+2025-05;Consulting;Halden Insurance plc;GBP;94658,76;93055,91
+2025-06;Consulting;Halden Insurance plc;GBP;93739,74;100620,27
+2025-07;Consulting;Halden Insurance plc;GBP;89144,66;87663,46
+2025-08;Consulting;Halden Insurance plc;GBP;56979,06;58770,29
+2025-09;Consulting;Halden Insurance plc;GBP;93739,74;89800,08
+2025-10;Consulting;Halden Insurance plc;GBP;98334,83;97352,53
+2025-11;Consulting;Halden Insurance plc;GBP;99253,85;95698,73
+2025-12;Consulting;Halden Insurance plc;GBP;84549,57;84957,4
+2025-01;Consulting;Banca Fittizia del Nord;EUR;177414,53;185457,43
+2025-02;Consulting;Banca Fittizia del Nord;EUR;183017,09;178937,12
+2025-03;Consulting;Banca Fittizia del Nord;EUR;194222,22;198055,92
+2025-04;Consulting;Banca Fittizia del Nord;EUR;186752,14;190367,78
+2025-05;Consulting;Banca Fittizia del Nord;EUR;192354,7;195433,75
+2025-06;Consulting;Banca Fittizia del Nord;EUR;190487,18;189409,55
+2025-07;Consulting;Banca Fittizia del Nord;EUR;181149,57;180447,11
+2025-08;Consulting;Banca Fittizia del Nord;EUR;115786,32;116179,32
+2025-09;Consulting;Banca Fittizia del Nord;EUR;190487,18;191473,54
+2025-10;Consulting;Banca Fittizia del Nord;EUR;199824,79;200607,16
+2025-11;Consulting;Banca Fittizia del Nord;EUR;201692,31;205620,27
+2025-12;Consulting;Banca Fittizia del Nord;EUR;171811,97;171268,96
+2025-01;Consulting;Polaris Energia;EUR;112051,28;104496,11
+2025-02;Consulting;Polaris Energia;EUR;115589,74;107151,72
+2025-03;Consulting;Polaris Energia;EUR;122666,67;109688,51
+2025-04;Consulting;Polaris Energia;EUR;117948,72;106028,66
+2025-05;Consulting;Polaris Energia;EUR;121487,18;113353,53
+2025-06;Consulting;Polaris Energia;EUR;120307,69;112023,5
+2025-07;Consulting;Polaris Energia;EUR;114410,26;108105,72
+2025-08;Consulting;Polaris Energia;EUR;73128,21;63518,84
+2025-09;Consulting;Polaris Energia;EUR;120307,69;112381,3
+2025-10;Consulting;Polaris Energia;EUR;126205,13;109105,96
+2025-11;Consulting;Polaris Energia;EUR;127384,62;117029,21
+2025-12;Consulting;Polaris Energia;EUR;108512,82;93640,67
+2025-01;Managed Services;Gruppo Ortensia;EUR;249166,67;257565,34
+2025-02;Managed Services;Gruppo Ortensia;EUR;249166,67;243817,0
+2025-03;Managed Services;Gruppo Ortensia;EUR;249166,67;262712,46
+2025-04;Managed Services;Gruppo Ortensia;EUR;249166,67;250476,04
+2025-05;Managed Services;Gruppo Ortensia;EUR;249166,67;254419,62
+2025-06;Managed Services;Gruppo Ortensia;EUR;249166,67;252739,12
+2025-07;Managed Services;Gruppo Ortensia;EUR;249166,67;260364,13
+2025-08;Managed Services;Gruppo Ortensia;EUR;249166,67;248982,04
+2025-09;Managed Services;Gruppo Ortensia;EUR;249166,67;242054,73
+2025-10;Managed Services;Gruppo Ortensia;EUR;249166,67;241779,61
+2025-11;Managed Services;Gruppo Ortensia;EUR;249166,67;243453,44
+2025-12;Managed Services;Gruppo Ortensia;EUR;249166,67;249494,63
+2025-01;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;174012,11
+2025-02;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;171381,14
+2025-03;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;173169,45
+2025-04;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;179197,18
+2025-05;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;164871,94
+2025-06;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;170122,02
+2025-07;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;176925,74
+2025-08;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;167902,61
+2025-09;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;176975,35
+2025-10;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;170668,05
+2025-11;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;169977,49
+2025-12;Managed Services;Sanita Lombarda (fictional);EUR;172500,0;171665,26
+2025-01;Managed Services;Lakeview Logistics Inc.;USD;98325,0;101712,22
+2025-02;Managed Services;Lakeview Logistics Inc.;USD;98325,0;100410,64
+2025-03;Managed Services;Lakeview Logistics Inc.;USD;98325,0;105122,8
+2025-04;Managed Services;Lakeview Logistics Inc.;USD;98325,0;100362,26
+2025-05;Managed Services;Lakeview Logistics Inc.;USD;98325,0;104304,91
+2025-06;Managed Services;Lakeview Logistics Inc.;USD;98325,0;104059,14
+2025-07;Managed Services;Lakeview Logistics Inc.;USD;98325,0;100765,11
+2025-08;Managed Services;Lakeview Logistics Inc.;USD;98325,0;104812,1
+2025-09;Managed Services;Lakeview Logistics Inc.;USD;98325,0;105951,75
+2025-10;Managed Services;Lakeview Logistics Inc.;USD;98325,0;102944,07
+2025-11;Managed Services;Lakeview Logistics Inc.;USD;98325,0;103529,02
+2025-12;Managed Services;Lakeview Logistics Inc.;USD;98325,0;96886,77
+2025-01;Software;SaaS customers Italy;EUR;297083,33;301610,15
+2025-02;Software;SaaS customers Italy;EUR;297083,33;309157,26
+2025-03;Software;SaaS customers Italy;EUR;297083,33;318370,47
+2025-04;Software;SaaS customers Italy;EUR;297083,33;304546,7
+2025-05;Software;SaaS customers Italy;EUR;297083,33;313232,17
+2025-06;Software;SaaS customers Italy;EUR;297083,33;324620,3
+2025-07;Software;SaaS customers Italy;EUR;297083,33;313206,13
+2025-08;Software;SaaS customers Italy;EUR;297083,33;327406,97
+2025-09;Software;SaaS customers Italy;EUR;297083,33;302016,66
+2025-10;Software;SaaS customers Italy;EUR;297083,33;334344,62
+2025-11;Software;SaaS customers Italy;EUR;297083,33;319346,2
+2025-12;Software;SaaS customers Italy;EUR;297083,33;322475,34
+2025-01;Software;SaaS customers Switzerland;CHF;77385,42;76780,99
+2025-02;Software;SaaS customers Switzerland;CHF;77385,42;77345,4
+2025-03;Software;SaaS customers Switzerland;CHF;77385,42;79241,55
+2025-04;Software;SaaS customers Switzerland;CHF;77385,42;75106,33
+2025-05;Software;SaaS customers Switzerland;CHF;77385,42;78915,63
+2025-06;Software;SaaS customers Switzerland;CHF;77385,42;85774,88
+2025-07;Software;SaaS customers Switzerland;CHF;77385,42;82950,0
+2025-08;Software;SaaS customers Switzerland;CHF;77385,42;81660,92
+2025-09;Software;SaaS customers Switzerland;CHF;77385,42;86333,52
+2025-10;Software;SaaS customers Switzerland;CHF;77385,42;85246,27
+2025-11;Software;SaaS customers Switzerland;CHF;77385,42;88377,75
+2025-12;Software;SaaS customers Switzerland;CHF;77385,42;86848,89

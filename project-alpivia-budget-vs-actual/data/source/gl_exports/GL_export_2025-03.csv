@@ -1,0 +1,53 @@
+Alpivia Digital Services S.r.l. - Estrazione saldi contabili
+Periodo: Mar 2025 - Utente: contabilita
+Periodo;Conto;Descrizione conto;Centro di costo;Dare;Avere;Saldo
+Mar-2025;410100;Ricavi consulenza;CC100;0,00;649.014,16;-649.014,16
+Mar-2025;410200;Ricavi servizi gestiti;CC200;0,00;533.156,50;-533.156,50
+Mar-2025;410300;Ricavi abbonamenti software;CC300;0,00;401.366,61;-401.366,61
+Mar-2025;410400;Altri ricavi;CC600;0,00;3.536,15;-3.536,15
+Mar-2025;510100;Salari personale delivery;CC100;228.125,00;0,00;228.125,00
+Mar-2025;510200;Contributi personale delivery;CC100;68.437,50;0,00;68.437,50
+Mar-2025;610300;Accantonamento TFR;CC100;15.763,44;0,00;15.763,44
+Mar-2025;610400;Rateo 13a e 14a;CC100;38.096,88;0,00;38.096,88
+Mar-2025;510100;Salari personale delivery;CC200;123.370,00;0,00;123.370,00
+Mar-2025;510200;Contributi personale delivery;CC200;37.011,00;0,00;37.011,00
+Mar-2025;610300;Accantonamento TFR;CC200;8.524,87;0,00;8.524,87
+Mar-2025;610400;Rateo 13a e 14a;CC200;20.602,79;0,00;20.602,79
+Mar-2025;510100;Salari personale delivery;CC300;87.235,00;0,00;87.235,00
+Mar-2025;510200;Contributi personale delivery;CC300;26.170,50;0,00;26.170,50
+Mar-2025;610300;Accantonamento TFR;CC300;6.027,94;0,00;6.027,94
+Mar-2025;610400;Rateo 13a e 14a;CC300;14.568,24;0,00;14.568,24
+Mar-2025;510100;Salari personale delivery;CC400;21.900,00;0,00;21.900,00
+Mar-2025;510200;Contributi personale delivery;CC400;6.570,00;0,00;6.570,00
+Mar-2025;610300;Accantonamento TFR;CC400;1.513,29;0,00;1.513,29
+Mar-2025;610400;Rateo 13a e 14a;CC400;3.657,30;0,00;3.657,30
+Mar-2025;610100;Salari personale indiretto;CC500;36.660,00;0,00;36.660,00
+Mar-2025;610200;Contributi personale indiretto;CC500;10.998,00;0,00;10.998,00
+Mar-2025;610300;Accantonamento TFR;CC500;2.533,21;0,00;2.533,21
+Mar-2025;610400;Rateo 13a e 14a;CC500;6.122,22;0,00;6.122,22
+Mar-2025;610100;Salari personale indiretto;CC600;23.100,00;0,00;23.100,00
+Mar-2025;610200;Contributi personale indiretto;CC600;6.930,00;0,00;6.930,00
+Mar-2025;610300;Accantonamento TFR;CC600;1.596,21;0,00;1.596,21
+Mar-2025;610400;Rateo 13a e 14a;CC600;3.857,70;0,00;3.857,70
+Mar-2025;610100;Salari personale indiretto;CC700;13.200,00;0,00;13.200,00
+Mar-2025;610200;Contributi personale indiretto;CC700;3.960,00;0,00;3.960,00
+Mar-2025;610300;Accantonamento TFR;CC700;912,12;0,00;912,12
+Mar-2025;610400;Rateo 13a e 14a;CC700;2.204,40;0,00;2.204,40
+Mar-2025;610100;Salari personale indiretto;CC800;16.500,00;0,00;16.500,00
+Mar-2025;610200;Contributi personale indiretto;CC800;4.950,00;0,00;4.950,00
+Mar-2025;610300;Accantonamento TFR;CC800;1.140,15;0,00;1.140,15
+Mar-2025;610400;Rateo 13a e 14a;CC800;2.755,50;0,00;2.755,50
+Mar-2025;510300;Subappalti e consulenti esterni;CC100;102.438,21;0,00;102.438,21
+Mar-2025;510400;Hosting cloud;CC400;97.411,98;0,00;97.411,98
+Mar-2025;510500;Licenze software rivendute;CC300;40.790,63;0,00;40.790,63
+Mar-2025;620100;Affitti;CC600;76.697,40;0,00;76.697,40
+Mar-2025;620200;Utenze;CC600;11.035,04;0,00;11.035,04
+Mar-2025;620300;Viaggi e trasferte;CC500;19.287,54;0,00;19.287,54
+Mar-2025;620400;Marketing ed eventi;CC500;27.086,27;0,00;27.086,27
+Mar-2025;620500;Consulenze professionali;CC600;15.432,33;0,00;15.432,33
+Mar-2025;620600;Formazione;CC700;9.108,99;0,00;9.108,99
+Mar-2025;620700;Software e IT interni;CC800;32.288,94;0,00;32.288,94
+Mar-2025;620800;Assicurazioni;CC600;6.775,80;0,00;6.775,80
+Mar-2025;620900;Altri costi operativi;CC600;6.738,12;0,00;6.738,12
+Mar-2025;710100;Ammortamenti materiali;CC600;41.147,97;0,00;41.147,97
+Mar-2025;710200;Ammortamenti immateriali;CC300;37.236,05;0,00;37.236,05
