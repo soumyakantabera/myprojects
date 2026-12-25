@@ -4,6 +4,8 @@ This is a practice project to refresh my data and reporting skills. Ciclovia is 
 
 One Python command reads three messy sources, cleans them, loads them into a small database and works out 10 business metrics.
 
+**Short on time?** Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf).
+
 ## What the numbers say
 | | 2024 | 2025 |
 |---|---|---|
