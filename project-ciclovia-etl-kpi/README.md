@@ -1,32 +1,23 @@
-# Sales report for a bike shop: Ciclovia, 2024-2025
+# Ciclovia: which bike shops are growing?
 
-This is a practice project to refresh my data and reporting skills. Ciclovia is a made-up bike retailer with 6 stores in Lombardy and a web shop. The sales are not real. The weather is: it comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+Ciclovia is a made-up bike retailer with six shops in Lombardy and a web shop. The tills, the web shop and the weather each come in their own format, and they don't agree. This project puts them together with Python and SQL and then asks the simple questions: is it growing, where, and what looks odd?
 
-One Python command reads three messy sources, cleans them, loads them into a small database and works out 10 business metrics.
+In a hurry? Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf). To click around, download the [dashboard](dashboard/Ciclovia_Dashboard.html) (there's a download button on that page) and open it in a browser. It works offline.
 
-**Short on time?** Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf).
+## What I found
+- Sales went from EUR 12.33m to EUR 12.97m, up 5.2%.
+- Five shops grew. Como fell 4.1%, and it was down in 10 months out of 12.
+- The web shop grew 10.6%, but it earns less: 29% gross margin against 37% in the shops. People also send back a lot more.
+- E-bikes are up 10.9% and normal bikes are down 3.2%.
+- On Saturday 7 June 2025 Monza sold about a third of what it normally does. It hardly rained and it wasn't a holiday. The data can't explain it, so someone has to ask the shop.
 
-**Want to click around?** Download the [dashboard](dashboard/Ciclovia_Dashboard.html) (use the download button on that page) and open it in any browser. It works without internet.
+## Two things that can fool you
+**Rain.** A simple average says rain hurt sales much more in 2025 than in 2024 (17% against 11%). It didn't. The rainy days just fell in different months. Comparing the same shop, month and weekday gives 16% and 17%. I built the rain effect into the data myself, so this only shows that the method works.
 
-## What the numbers say
-| | 2024 | 2025 |
-|---|---|---|
-| Net sales | EUR 12.33m | EUR 12.97m (+5.2%) |
-| Online share | 13.5% | 14.2% |
-| Gross margin | 36.1% | 35.9% |
-| Average basket | EUR 122.0 | EUR 124.1 |
+**A missing month.** I took a whole month of sales out to see what would happen, and every check still passed. That was not good. Now the run stops if a month is missing or too many rows can't be read.
 
-- Stores grew 5.0% like-for-like. Como is the only one that fell, by 4.1%.
-- Online sales grew 10.6%. E-bikes grew 10.9%, while traditional bikes fell 3.2%.
-- Monza sold only 35% of its normal amount on Saturday 7 June 2025. It was dry and not a holiday, so the report says to ask the store.
-- Rainy days sold 16-17% less than dry days of the same store, month and weekday. I put this effect into the made-up data, so it only shows that the method works.
-
-## What was wrong with the data
-| Source | Problems |
-|---|---|
-| Store tills, 24 CSV files | Italian dates and decimals, 144 duplicated rows, store codes written in different ways, one unreadable amount |
-| Web shop, JSON | 60 orders sent twice, 40 test orders, cancelled and unpaid orders, refunds, 1,066 orders on the wrong day because the times were in UTC |
-| Weather, live API | It can be down or refuse requests, so the pipeline falls back to saved weather |
+## Cleaning up
+The tills had Italian dates and decimals, 144 rows in there twice, shop codes written in different ways and one amount nobody can read. The web shop had 60 orders sent twice, 40 test orders, and 1,066 orders on the wrong day because the times were in UTC.
 
 ## Run it
 ```
@@ -34,22 +25,20 @@ pip install -r requirements.txt
 python run_all.py
 python tests/test_functional.py
 ```
-Set `CICLOVIA_OFFLINE=1` first to use the saved weather. The results above come from that run, where Bergamo and Como use Milan's weather.
+It takes a few seconds. There are 12 checks on every run and 18 tests.
 
-The run takes a few seconds. It creates the database in `data/warehouse`, the files for Power BI in `exports/powerbi`, and a validation report in `logs`. If one of the 12 checks fails, for example because a month is missing, the run ends with an error.
+To get the same numbers as above, set `CICLOVIA_OFFLINE=1` first. That uses the saved weather. Without it, the script asks Open-Meteo for the weather and goes back to the saved copy if that doesn't work.
 
-## What is in the folder
-| Folder | What it holds |
-|---|---|
-| `src` | The Python steps: extract, transform, load and validate. The business rules are in `config.py` |
-| `sql` | The tables, the metrics and a few queries of my own |
-| `tests` | 18 tests |
-| `docs` | Requirements, process, source-to-target mapping, metric definitions and test results |
-| `dashboard` | A dashboard in one HTML file, with filters by year and shop |
-| `powerbi` | Formulas for a Power BI version, not tested in Power BI yet |
-| `data` | The source files, stores, holidays and saved weather |
+## Where things are
+- `one_pager` and `dashboard`: start here
+- `src`: the Python steps. The business rules are all in `config.py`
+- `sql`: tables, metrics, and a few extra queries
+- `docs`: requirements, metric definitions, field mapping, test results
+- `tests`, `data`: what the names say
+- `powerbi`: formulas only, never tried in Power BI
 
-## Still to do
-- Build the Power BI version and test its formulas.
-- Run it with live weather for all five cities.
-- Time one month by hand and one with the pipeline. The times in `docs` are estimates.
+## What's not done
+- Bergamo and Como use Milan's weather in the saved copy. A full run with live weather is still to do.
+- The hours saved in `docs` are estimates. I haven't timed it.
+
+The company and its sales are made up. The weather is real, from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).

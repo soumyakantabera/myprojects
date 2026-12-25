@@ -1,41 +1,34 @@
-# Budget vs actual report: Alpivia, 2025
+# Alpivia: why was 2025 profit 26% below plan?
 
-This is a practice project to refresh my finance reporting skills. Alpivia is a made-up IT company and its numbers are not real. The exchange rates are: they are the ECB monthly averages for 2025.
+Alpivia is a made-up IT company in Milan. It planned an EBITDA of EUR 2.77m for 2025 and ended up with EUR 2.05m. This project looks for the EUR 716k in between.
 
-The company planned an EBITDA of EUR 2.77m and made EUR 2.05m. The report shows where the EUR 716k went.
+In a hurry? The [one-pager](one_pager/Alpivia_One_Pager.pdf) has the whole story. The [deck](deck/Alpivia_Deck.pdf) goes deeper (13 slides).
 
-**Short on time?** Read the [one-pager](one_pager/Alpivia_One_Pager.pdf). It takes a couple of minutes.
+## What I found
+- Until June it was roughly on budget, even EUR 14k ahead.
+- Then Northwind, a big client, paused some projects. It finished EUR 674k short. All the other revenue together was EUR 201k over budget.
+- Consulting kept paying for subcontractors: EUR 480k more than planned, against EUR 109k saved on salaries.
+- The bad part is that 2025 only had six bad months. A full year like that would cost about EUR 1.46m.
 
-**Want the full story?** Open the [deck](deck/Alpivia_Deck.pdf). It has 13 slides on what happened, why, and what to decide for 2026.
+So before anyone signs the 2026 budget, I'd call Northwind.
 
-## What is in the folder
-| Folder | What it holds |
-|---|---|
-| `one_pager` | The project on one page, as a PDF and a Word file |
-| `deck` | The same story in 13 slides, as a PowerPoint file and a PDF |
-| `output` | The September and December reports as PDFs |
-| `excel` | The workbook, its formulas, and a September version with formulas only |
-| `data` | Ledger files, budget, billing, headcount and exchange rates |
-| `powerquery` | The queries that load and clean the data |
-| `vba` | The month-end macro |
-| `officescripts` | An optional script that copies flagged lines to the comments sheet |
-| `powerbi` | Measures for a dashboard I have not made yet |
-| `tests` | Expected results and a list of tests |
+## The data was a bit of a mess (on purpose)
+March was saved twice. EUR 69k of recruiting fees sat on an account nobody had mapped. October had its columns in a different order, and some cost-centre codes were typed any old way.
 
-## What was wrong with the data
-- March had been saved twice.
-- A recruiting-fee account was not mapped, so EUR 69k was missing from the costs.
-- October had its columns in a different order.
-- Some cost-centre codes were untidy in April and September.
-- Numbers were in Italian format, and revenue was stored as negative.
+The first two matter most. With both left in, the miss would have looked like EUR 350k, about half the real one, and it would have looked believable. There are seven checks for this now, and the macro won't save a PDF if one of them fails.
 
-Seven checks look for problems like these. If one fails, the macro does not save the PDF.
+## Where things are
+- `one_pager` and `deck`: start here
+- `output`: the September and December reports as PDFs
+- `excel`: the workbook. `September_2025_Manual_Pack.xlsx` is the same month done with formulas only
+- `data`: ledger files, budget, billing, headcount, exchange rates
+- `powerquery`, `vba`, `officescripts`: the code behind the workbook
+- `powerbi`: formulas only, there's no report
+- `tests`: expected results and the test list
 
-## Opening the workbook
-Put this folder at `C:\Alpivia`, because the queries look for the files there. The macro is in the `vba` folder and has to be imported first.
+To refresh the workbook, put this folder at `C:\Alpivia`. The queries look there. The macro has to be imported from `vba` first.
 
-## Still to do
-- Test the workbook and macro in desktop Excel. So far the figures have been checked against a separate Python calculation.
-- Make the Power BI version.
+## What's not done
+I haven't run the refresh or the macro in desktop Excel yet. The numbers do match a separate calculation in Python, but that isn't the same thing. The Power BI formulas are untested too.
 
-The comparison with Reply, Sesa, WIIT, Capgemini and Accenture uses their published 2024 results. Sources are on the `Benchmarks_Peers` sheet.
+The company is made up. The exchange rates are real (ECB monthly averages for 2025), and so are the 2024 results of the companies I compare it with: Reply, Sesa, WIIT, Capgemini and Accenture. The sources are on the `Benchmarks_Peers` sheet.
