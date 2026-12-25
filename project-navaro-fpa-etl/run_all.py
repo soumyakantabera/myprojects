@@ -21,9 +21,9 @@ def recalculate():
         sys.exit("LibreOffice was not found, so the Excel pack has no calculated values yet.\n"
                  "Open excel/navaro_fpa_pack.xlsx in Excel, save it, then run:  python run_all.py --finish")
     with tempfile.TemporaryDirectory() as tmp:            # own profile, so it also works while LibreOffice is open
-        out = Path(tmp) / "out"
+        out = Path(tmp) / "out"; copy = Path(tmp) / PACK.name; shutil.copy(PACK, copy)      # LibreOffice may not open a folder with accents in its name
         subprocess.run([office, f"-env:UserInstallation={(Path(tmp) / 'profile').as_uri()}", "--headless", "--calc",
-                        "--convert-to", "xlsx", "--outdir", str(out), str(PACK)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        "--convert-to", "xlsx", "--outdir", str(out), str(copy)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         shutil.move(str(out / PACK.name), str(PACK))
     print("> Excel pack recalculated", flush=True)
 

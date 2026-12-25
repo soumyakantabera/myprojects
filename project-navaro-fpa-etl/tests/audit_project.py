@@ -158,21 +158,21 @@ def one_run(i):
         return i, [("Run", "run_all.py finishes without errors", True, "")] + check(root), fingerprint(root), compare_saved(root) if i == 0 else [], time.time() - start
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=2); ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1)); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=2); ap.add_argument("--only", type=int, nargs="*", help="repeat only these build numbers"); ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1)); a = ap.parse_args()
     passed, total, failed, first = collections.Counter(), collections.Counter(), [], None
     with cf.ProcessPoolExecutor(a.jobs) as pool:
         done = []
-        for f in cf.as_completed([pool.submit(one_run, i) for i in range(a.runs)]):
+        for f in cf.as_completed([pool.submit(one_run, i) for i in ([n - 1 for n in a.only] if a.only else range(a.runs))]):
             done.append(f.result()); i, R, _, _, sec = done[-1]; bad = [r for r in R if not r[2]]
             print(f"build {i + 1:>3}: {len(R) - len(bad)}/{len(R)} checks passed, {sec:.0f} s", *[f"\n    FAILED {r[1]}: {r[3]}" for r in bad], flush=True)
     done.sort(); base = done[0][2]
     for i, R, fp, _, _ in done:
-        R = R + [("Run", "Same tables, files, formulas and values as the first build", bool(fp) and fp == base, [k for k in base if fp.get(k) != base[k]])]
+        R = R + [("Run", "Same tables, files, formulas and values as the first build", bool(fp) and fp == base, [k for k in base if fp.get(k) != base[k]] if fp else "this build did not finish")]
         for g, n, ok, note in R:
             total[g, n] += 1; passed[g, n] += ok
             if not ok: failed.append((i + 1, n, note))
     saved = done[0][3]; total["Run", "The files saved in this folder match a new build"] = 1; passed["Run", "The files saved in this folder match a new build"] = int(not saved and bool(base))
     if saved: failed.append((1, "The files saved in this folder match a new build", saved))
     print(); [print(f"{passed[k]:>4}/{total[k]:<4} {k[0]:<10} {k[1]}") for k in sorted(total, key=lambda k: k[0])]
-    print(*[f"\nFAILED in build {f[0]}: {f[1]}\n    {f[2]}" for f in failed]); print(f"\n{a.runs} builds, {sum(passed.values()):,} of {sum(total.values()):,} checks passed")
+    print(*[f"\nFAILED in build {f[0]}: {f[1]}\n    {f[2]}" for f in failed]); print(f"\n{len(done)} builds, {sum(passed.values()):,} of {sum(total.values()):,} checks passed")
     sys.exit(1 if failed else 0)
