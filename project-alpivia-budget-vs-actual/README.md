@@ -1,34 +1,37 @@
-# Alpivia: why was 2025 profit 26% below plan?
+# Alpivia: 2025 budget and actual results
 
-Alpivia is a made-up IT company in Milan. It planned an EBITDA of EUR 2.77m for 2025 and ended up with EUR 2.05m. This project looks for the EUR 716k in between.
+Alpivia is a made-up IT company based in Milan, with three lines of business: consulting, managed services and software. The budget for 2025 expected EBITDA of EUR 2.77m, and the company closed the year at EUR 2.05m. This project explains where the difference of EUR 716k comes from.
 
-In a hurry? The [one-pager](one_pager/Alpivia_One_Pager.pdf) has the whole story. The [brochure](brochure/Alpivia_Brochure.pdf) explains it in three pages, and the [deck](deck/Alpivia_Deck.pdf) goes deeper (13 slides).
+The [one-pager](one_pager/Alpivia_One_Pager.pdf) gives a summary, the [brochure](brochure/Alpivia_Brochure.pdf) explains the results in three pages, and the [presentation](deck/Alpivia_Deck.pdf) covers them in more detail in 13 slides.
 
-## What I found
-- Until June it was roughly on budget, even EUR 14k ahead.
-- Then Northwind, a big client, paused some projects. It finished EUR 674k short. All the other revenue together was EUR 201k over budget.
-- Consulting kept paying for subcontractors: EUR 480k more than planned, against EUR 109k saved on salaries.
-- The bad part is that 2025 only had six bad months. A full year like that would cost about EUR 1.46m.
+## Main findings
 
-So before anyone signs the 2026 budget, I'd call Northwind.
+The first half of the year was in line with the budget, and at the end of June the company was EUR 14k ahead. In July the client Northwind paused some of its projects, and it ended the year EUR 674k below plan. All other revenue together was EUR 201k above budget.
 
-## The data was a bit of a mess (on purpose)
-March was saved twice. EUR 69k of recruiting fees sat on an account nobody had mapped. October had its columns in a different order, and some cost-centre codes were typed any old way.
+The shortfall is concentrated in Consulting, which spent EUR 480k more than planned on subcontractors and saved only EUR 109k in salaries from late hiring.
 
-The first two matter most. With both left in, the miss would have looked like EUR 350k, about half the real one, and it would have looked believable. There are seven checks for this now, and the macro won't save a PDF if one of them fails.
+The 2025 result includes only six weak months. If the pace of the second half continued for a full year, the shortfall would be about EUR 1.46m. For this reason, the volume of work expected from Northwind should be agreed before the 2026 budget is approved.
 
-## Where things are
-- `one_pager`, `brochure` and `deck`: start here
-- `output`: the September and December reports as PDFs
-- `excel`: the workbook. `September_2025_Manual_Pack.xlsx` is the same month done with formulas only
-- `data`: ledger files, budget, billing, headcount, exchange rates
-- `powerquery`, `vba`, `officescripts`: the code behind the workbook
-- `powerbi`: formulas only, there's no report
-- `tests`: expected results and the test list
+## Data quality
 
-To refresh the workbook, put this folder at `C:\Alpivia`. The queries look there. The macro has to be imported from `vba` first.
+The source files contain errors that I included on purpose, to test the process. The March file was saved twice, EUR 69k of recruiting fees was recorded on an account that was not mapped, the October file had its columns in a different order, and some cost centre codes were written in different ways.
 
-## What's not done
-I haven't run the refresh or the macro in desktop Excel yet. The numbers do match a separate calculation in Python, but that isn't the same thing. The Power BI formulas are untested too.
+The first two have the largest effect. If they had not been corrected, the shortfall would have appeared as EUR 350k, about half of the actual figure. The workbook now runs seven checks for problems of this kind, and the macro is written so that it does not save the PDF report if one of them fails.
 
-The company is made up. The exchange rates are real (ECB monthly averages for 2025), and so are the 2024 results of the companies I compare it with: Reply, Sesa, WIIT, Capgemini and Accenture. The sources are on the `Benchmarks_Peers` sheet.
+## Contents
+
+- `one_pager`, `brochure` and `deck`: the documents that present the results
+- `output`: the September and December reports in PDF
+- `excel`: the workbook, and `September_2025_Manual_Pack.xlsx`, which contains the same report for September made only with formulas
+- `data`: ledger files, budget, billing, headcount and exchange rates
+- `powerquery`, `vba`, `officescripts`: the code used in the workbook
+- `powerbi`: formulas only, without a report
+- `tests`: expected results and the list of tests
+
+To refresh the workbook, this folder has to be placed at `C:\Alpivia`, because the queries read the files from there. The macro has to be imported from the `vba` folder first.
+
+## Limitations
+
+The refresh and the macro have not yet been run in desktop Excel, and the Power BI formulas have not been tested. The figures match a separate calculation made in Python, but this does not replace a test in Excel.
+
+The company and its figures are made up. The exchange rates are real monthly averages for 2025 from the European Central Bank. The 2024 results of the companies used for comparison (Reply, Sesa, WIIT, Capgemini and Accenture) are also real, and their sources are listed in the `Benchmarks_Peers` sheet.
