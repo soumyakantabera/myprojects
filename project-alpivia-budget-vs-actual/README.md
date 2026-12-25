@@ -11,7 +11,7 @@ The company planned an EBITDA of EUR 2.77m and made EUR 2.05m. The report shows 
 |---|---|
 | `one_pager` | The project on one page, as a PDF and a Word file |
 | `output` | The September and December reports as PDFs |
-| `excel` | The workbook, its formulas, and September worked out by hand |
+| `excel` | The workbook, its formulas, and a September version with formulas only |
 | `data` | Ledger files, budget, billing, headcount and exchange rates |
 | `powerquery` | The queries that load and clean the data |
 | `vba` | The month-end macro |
