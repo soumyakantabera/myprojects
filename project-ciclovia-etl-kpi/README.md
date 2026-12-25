@@ -2,7 +2,7 @@
 
 Ciclovia is a made-up bike retailer with six shops in Lombardy and a web shop. The tills, the web shop and the weather each come in their own format, and they don't agree. This project puts them together with Python and SQL and then asks the simple questions: is it growing, where, and what looks odd?
 
-In a hurry? Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf). To click around, download the [dashboard](dashboard/Ciclovia_Dashboard.html) (there's a download button on that page) and open it in a browser. It works offline.
+In a hurry? Read the [one-pager](one_pager/Ciclovia_One_Pager.pdf). The [brochure](brochure/Ciclovia_Brochure.pdf) explains more, in three pages. To click around, download the [dashboard](dashboard/Ciclovia_Dashboard.html) (there's a download button on that page) and open it in a browser. It works offline.
 
 ## What I found
 - Sales went from EUR 12.33m to EUR 12.97m, up 5.2%.
@@ -30,7 +30,7 @@ It takes a few seconds. There are 12 checks on every run and 18 tests.
 To get the same numbers as above, set `CICLOVIA_OFFLINE=1` first. That uses the saved weather. Without it, the script asks Open-Meteo for the weather and goes back to the saved copy if that doesn't work.
 
 ## Where things are
-- `one_pager` and `dashboard`: start here
+- `one_pager`, `brochure` and `dashboard`: start here
 - `src`: the Python steps. The business rules are all in `config.py`
 - `sql`: tables, metrics, and a few extra queries
 - `docs`: requirements, metric definitions, field mapping, test results

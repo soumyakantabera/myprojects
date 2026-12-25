@@ -2,7 +2,7 @@
 
 Alpivia is a made-up IT company in Milan. It planned an EBITDA of EUR 2.77m for 2025 and ended up with EUR 2.05m. This project looks for the EUR 716k in between.
 
-In a hurry? The [one-pager](one_pager/Alpivia_One_Pager.pdf) has the whole story. The [deck](deck/Alpivia_Deck.pdf) goes deeper (13 slides).
+In a hurry? The [one-pager](one_pager/Alpivia_One_Pager.pdf) has the whole story. The [brochure](brochure/Alpivia_Brochure.pdf) explains it in three pages, and the [deck](deck/Alpivia_Deck.pdf) goes deeper (13 slides).
 
 ## What I found
 - Until June it was roughly on budget, even EUR 14k ahead.
@@ -18,7 +18,7 @@ March was saved twice. EUR 69k of recruiting fees sat on an account nobody had m
 The first two matter most. With both left in, the miss would have looked like EUR 350k, about half the real one, and it would have looked believable. There are seven checks for this now, and the macro won't save a PDF if one of them fails.
 
 ## Where things are
-- `one_pager` and `deck`: start here
+- `one_pager`, `brochure` and `deck`: start here
 - `output`: the September and December reports as PDFs
 - `excel`: the workbook. `September_2025_Manual_Pack.xlsx` is the same month done with formulas only
 - `data`: ledger files, budget, billing, headcount, exchange rates
