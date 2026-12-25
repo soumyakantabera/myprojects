@@ -1,0 +1,7 @@
+store_id,store_name,city,lat,lon,sqm,opened,open_sunday
+MI01,Milano Centro,Milano,45.4642,9.19,620,2015-03-01,True
+MI02,Milano Navigli,Milano,45.452,9.175,480,2018-09-15,True
+MB01,Monza,Monza,45.5845,9.2744,540,2016-04-01,True
+BG01,Bergamo,Bergamo,45.6983,9.6773,510,2017-05-20,False
+BS01,Brescia,Brescia,45.5416,10.2118,560,2019-03-01,True
+CO01,Como,Como,45.8081,9.0852,430,2020-06-01,True

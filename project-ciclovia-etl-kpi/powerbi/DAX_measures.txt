@@ -1,0 +1,31 @@
+// Ciclovia KPI dashboard - Power BI (fictional company, synthetic data)
+// Get data > Text/CSV from exports/powerbi: fact_sales_daily, dim_store, dim_date, fact_weather, fact_orders, v_lfl_store_month, v_exceptions, v_store_day, v_cat_margin, v_rain_effect.
+// Model (Model view, drag to create; all single direction, one to many):
+//   dim_date[date] -> fact_sales_daily[date], v_store_day[date], fact_orders[date], v_rain_effect[month_start]
+//   dim_store[store_id] -> fact_sales_daily[store_id], v_store_day[store_id], v_lfl_store_month[store_id], v_rain_effect[store_id]
+//   ECOM (the web shop) has no row in dim_store, so it shows as a blank store: that is expected.
+//   v_exceptions and v_cat_margin stay unrelated (use their own slicers). Mark dim_date as a date table (Table tools > Mark as date table > date).
+// Tie-out at year 2025: Net Sales 12,972,998.83 | Online Share % 14.2% | Gross Margin % 35.9% | Rain Day Effect % -17.4% | LFL Growth % 5.0% | Exceptions Count 29 (all periods, not filtered by year).
+
+Net Sales = SUM ( fact_sales_daily[net_sales] )
+Cost = SUM ( fact_sales_daily[cost] )
+Gross Margin % = DIVIDE ( [Net Sales] - [Cost], [Net Sales] )
+Gross Sales = SUM ( fact_sales_daily[gross] )
+Returns = SUM ( fact_sales_daily[returns] )
+Return Rate % = DIVIDE ( [Returns], [Gross Sales] )
+Store Transactions = CALCULATE ( SUM ( fact_sales_daily[transactions] ), fact_sales_daily[channel] = "Store" )
+Online Orders = COUNTROWS ( fact_orders )
+Transactions = [Store Transactions] + [Online Orders]
+Average Basket = DIVIDE ( [Net Sales], [Transactions] )
+Units per Transaction = DIVIDE ( SUM ( fact_sales_daily[units] ), [Transactions] )
+Online Net Sales = CALCULATE ( [Net Sales], fact_sales_daily[channel] = "Online" )
+Online Share % = DIVIDE ( [Online Net Sales], CALCULATE ( [Net Sales], ALL ( fact_sales_daily[channel] ) ) )
+Store Days = COUNTROWS ( v_store_day )
+Sales per Store Day = DIVIDE ( SUM ( v_store_day[net_sales] ), COUNTROWS ( v_store_day ) )
+LFL Growth % = DIVIDE ( CALCULATE ( SUM ( v_lfl_store_month[net_cy] ), v_lfl_store_month[is_lfl] = 1 ), CALCULATE ( SUM ( v_lfl_store_month[net_py] ), v_lfl_store_month[is_lfl] = 1 ) ) - 1
+Rain Day Sales = CALCULATE ( AVERAGE ( v_store_day[net_sales] ), v_store_day[rain_day] = 1 )
+Dry Day Sales = CALCULATE ( AVERAGE ( v_store_day[net_sales] ), v_store_day[rain_day] = 0 )
+Rain Day Effect % = DIVIDE ( SUM ( v_rain_effect[rain_net] ), SUM ( v_rain_effect[expected_net] ) ) - 1   // same store, month and weekday
+Rain Day Simple % = DIVIDE ( [Rain Day Sales], [Dry Day Sales] ) - 1   // plain average, for comparison only (2025: -17.3%)
+Net Sales PY = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )   // mark dim_date as a date table first
+Exceptions Count = COUNTROWS ( v_exceptions )
