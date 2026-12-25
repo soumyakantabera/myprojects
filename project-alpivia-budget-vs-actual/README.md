@@ -33,7 +33,6 @@ Put this folder at `C:\Alpivia`, because the queries look for the files there. T
 
 ## Still to do
 - Test the workbook and macro in desktop Excel. So far the figures have been checked against a separate Python calculation.
-- Finalise the comments, which are still marked "Draft".
 - Make the Power BI version.
 
 The comparison with Reply, Sesa, WIIT, Capgemini and Accenture uses their published 2024 results. Sources are on the `Benchmarks_Peers` sheet.
