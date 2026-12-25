@@ -118,6 +118,11 @@ for i, m in enumerate(MONTHS):
         gl.append((m, NEW_ACC[0], "CC700", round(rng.uniform(6000, 14000), 2)))      # new account, unmapped
 gl = pd.DataFrame(gl, columns=["month", "account", "cost_centre", "amount_eur"])
 bud = pd.DataFrame(bud, columns=["month", "account", "cost_centre", "amount_eur"])
+# rent is a fixed contract: the same amount every month. The difference goes to professional fees (same line, same cost centre), so no total moves
+for m in MONTHS:
+    r_ = (gl.month == m) & (gl.account == 620100); f_ = (gl.month == m) & (gl.account == 620500)
+    diff = round(gl.loc[r_, "amount_eur"].iloc[0] - 72000.0, 2)
+    gl.loc[r_, "amount_eur"] = 72000.0; gl.loc[f_, "amount_eur"] = (gl.loc[f_, "amount_eur"] + diff).round(2)
 names = dict(zip(ACC.account, ACC.account_name_it)); names[NEW_ACC[0]] = NEW_ACC[1]
 
 # ---- write the 12 ERP trial-balance exports (Italian format, credit balances negative, 2 title lines)
@@ -156,4 +161,46 @@ fte.to_csv(SRC / "HR_FTE_2025.csv", index=False, sep=";", decimal=",")
 bill[["month", "business_unit", "client", "contract_currency", "budget_amount_ccy", "actual_amount_ccy"]].to_csv(SRC / "Billing_by_currency_2025.csv", index=False, sep=";", decimal=",")
 CC.to_csv(REF / "cost_centres.csv", index=False); ACC.to_csv(REF / "accounts_mapping.csv", index=False)
 json.dump({"budget_fx": BUD_FX, "seed": SEED, "new_unmapped_account": NEW_ACC[0]}, open(REF / "generation_notes.json", "w"), indent=1)
+# ---- transactions behind the balances: invoices, payroll postings and credit notes. Each month, account and cost centre adds up to the ledger to the cent
+rt = np.random.default_rng(41)
+SAAS = {"SaaS customers Italy": [f"Software customer IT-{k:02d}" for k in range(1, 61)], "SaaS customers Switzerland": [f"Software customer CH-{k:02d}" for k in range(1, 16)]}
+SUPPLIERS = {510300: [f"Subcontractor {k:02d}" for k in range(1, 13)], 510400: ["Cloud provider A", "Cloud provider B"], 510500: ["Licence vendor A", "Licence vendor B", "Licence vendor C"],
+             620100: ["Office landlord"], 620200: ["Electricity supplier", "Gas supplier", "Telecom supplier", "Water supplier"], 620300: [f"Expense claim {k:02d}" for k in range(1, 26)],
+             620400: ["Media agency", "Event organiser", "Print shop", "Web agency"], 620500: ["Law firm", "Tax adviser", "Auditor", "Notary"], 620600: ["Training provider A", "Training provider B"],
+             620700: ["Software vendor A", "Software vendor B", "Software vendor C", "Hardware shop"], 620800: ["Insurance broker"], 620900: ["Cleaning company", "Courier", "Office supplies", "Bank charges"],
+             620950: ["Recruiter A", "Recruiter B"], 410400: ["Sundry customers"]}
+LINES = {510300: 22, 510400: 4, 510500: 6, 620100: 1, 620200: 5, 620300: 45, 620400: 9, 620500: 6, 620600: 4, 620700: 12, 620800: 1, 620900: 14, 620950: 2, 410400: 3}
+def split(total, n, credit=False):
+    """n amounts that add up to total; with credit=True one of them is a credit note."""
+    if n == 1: return [round(total, 2)]
+    w = rt.lognormal(0, 0.55, n); x = np.round(total * w / w.sum(), 2)
+    if credit: k = int(x.argmin()); x[k] = -x[k]
+    j = int(x.argmax()); x[j] = round(x[j] + total - x.sum(), 2); return [round(float(v), 2) for v in x]
+tr = []; num_ = {"FT": 0, "FA": 0, "PN": 0}
+def post(m, acc, cc, kind, who, amount):
+    pre = {"Sales invoice": "FT", "Sales credit note": "FT", "Supplier invoice": "FA", "Supplier credit note": "FA"}.get(kind, "PN"); num_[pre] += 1
+    last = pd.Period(m).days_in_month; day = last if pre == "PN" else int(rt.integers(1, last + 1))
+    tr.append((f"{m}-{day:02d}", f"{pre}-2025-{num_[pre]:05d}", kind, who, acc, cc, amount))
+for i, m in enumerate(MONTHS):
+    for g_ in gl[gl.month == m].itertuples():
+        a, cc, tot = g_.account, g_.cost_centre, g_.amount_eur
+        if a in (410100, 410200, 410300):
+            bu = {410100: "Consulting", 410200: "Managed Services", 410300: "Software"}[a]; b_ = bill[(bill.month == m) & (bill.business_unit == bu)]
+            parts = []
+            for c_ in b_.itertuples():
+                names_ = SAAS.get(c_.client, [c_.client] * (3 if bu == "Consulting" else 2))
+                parts += list(zip(names_, split(c_.actual_eur, len(names_), credit=(bu == "Consulting" and rt.random() < 0.15))))
+            parts[0] = (parts[0][0], round(parts[0][1] + tot - sum(p[1] for p in parts), 2))
+            for who, v in parts: post(m, a, cc, "Sales invoice" if v >= 0 else "Sales credit note", who, v)
+        elif a in SUPPLIERS:
+            for v in split(tot, LINES[a], credit=(LINES[a] >= 5 and rt.random() < 0.2)):
+                who = SUPPLIERS[a][int(rt.integers(0, len(SUPPLIERS[a])))]
+                kind = ("Sales invoice" if v >= 0 else "Sales credit note") if a == 410400 else "Expense claim" if a == 620300 and v >= 0 else "Supplier invoice" if v >= 0 else "Supplier credit note"
+                post(m, a, cc, kind, who, v)
+        elif a >= 710000:
+            for v in split(tot, 3): post(m, a, cc, "Depreciation", "Asset register", v)
+        else:                                                                       # payroll: basic pay, overtime and allowances by cost centre
+            for v in split(tot, 3): post(m, a, cc, "Payroll posting", "Payroll", v)
+tr = pd.DataFrame(tr, columns=["date", "document", "type", "counterparty", "account", "cost_centre", "amount_eur"]).sort_values(["date", "document"])
+tr.to_csv(SRC / "GL_transactions_2025.csv", index=False, sep=";", decimal=",")
 print("GL rows", len(gl), "| budget rows", len(bud), "| files", len(list(GL.glob("*.csv"))))
