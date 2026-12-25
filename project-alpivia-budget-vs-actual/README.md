@@ -4,11 +4,12 @@ This is a practice project to refresh my finance reporting skills. Alpivia is a 
 
 The company planned an EBITDA of EUR 2.77m and made EUR 2.05m. The report shows where the EUR 716k went.
 
-**Short on time?** Read `Alpivia_One_Page_Summary.pdf`. It takes a couple of minutes.
+**Short on time?** Read the [one-pager](one_pager/Alpivia_One_Pager.pdf). It takes a couple of minutes.
 
 ## What is in the folder
 | Folder | What it holds |
 |---|---|
+| `one_pager` | The project on one page, as a PDF and a Word file |
 | `output` | The September and December reports as PDFs |
 | `excel` | The workbook, its formulas, and September worked out by hand |
 | `data` | Ledger files, budget, billing, headcount and exchange rates |
