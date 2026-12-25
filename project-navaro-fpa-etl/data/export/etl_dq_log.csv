@@ -1,0 +1,13 @@
+check,rows_affected,action
+Dates in dd/mm/yyyy instead of ISO,5092,parsed with day-first format
+Customer codes with spaces or lower case,81,trimmed and upper-cased
+Prices with a decimal comma (Italian locale),2037,comma converted to point
+"Duplicate invoice lines (double export), by business key after cleaning",101,removed; exact-match dedup would have caught only 53
+Lines with a missing SKU code,41,quarantined for the sales team to fix
+Lines with an unknown customer code,0,quarantined
+"Credit notes (TD04, negative quantity)",192,kept: valid business data
+Invoices dated after the 30 Sep 2026 cut-off,0,none expected
+Budget rows unpivoted from 12 month columns,180,1080 long rows
+Negative closing stock (would mean missing receipts),0,must be 0
+"Opex rows without actuals (Oct-Dec 2026, future)",12,kept as budget only
+Reconciliation: source = duplicates + quarantine + warehouse (EUR difference),0,difference EUR 0.0

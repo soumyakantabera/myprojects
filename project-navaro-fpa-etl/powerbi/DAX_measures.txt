@@ -1,0 +1,54 @@
+// Navaro Casa - formulas for Power BI (made-up company, made-up data). The report itself has not been built yet,
+// and these formulas have not been tested in Power BI.
+//
+// Get data > Text/CSV from data/export: dim_product, dim_customer, dim_channel, dim_month, fact_sales, fact_budget, fact_production,
+// fact_inventory, fact_ar_ageing, fact_opex, v_kpi_monthly, v_pvm_family_ytd, v_price_volume_ytd, etl_dq_log, quarantine_sales.
+// In Power Query set the month columns to Text (Power BI reads "2026-01" as a date), dim_month[month_end] to Date and the amounts to Decimal number.
+//
+// Model (one to many, single direction):
+//   dim_month[month] -> fact_sales, fact_budget, fact_production, fact_inventory, fact_ar_ageing, fact_opex, v_kpi_monthly
+//   dim_product[sku] -> fact_sales, fact_budget, fact_production, fact_inventory
+//   dim_channel[channel] -> fact_sales, fact_budget
+//   dim_customer[customer_code] -> fact_sales, fact_ar_ageing
+//
+// The sales start in January 2025, the budget in January 2026, and the calendar runs to December 2026. The comparisons below
+// only use the months that both sides have, so they are also right when no date is selected.
+//
+// Expected values with no filter: Revenue 64,396,845.83 | Budget Revenue 29,334,656.39 | Revenue vs Budget -1,125,193.54 (-3.8%)
+//   Inventory Value 4,539,222.04 (30 September 2026) | Revenue LY 26,521,070.05 | Revenue vs LY % 6.4%
+// With year 2026 selected: Revenue 28,209,462.85 | Gross Margin % 41.2% | EBITDA 3,154,571.02 | EBITDA vs Budget -1,287,813.62
+
+Revenue = SUM ( fact_sales[revenue] )
+Budget Revenue = CALCULATE ( SUM ( fact_budget[revenue] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )   // leaves out October to December, which have no sales yet
+Revenue vs Budget = SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Budget Revenue] ) ), [Revenue] - [Budget Revenue] )
+Revenue vs Budget % = DIVIDE ( [Revenue vs Budget], [Budget Revenue] )
+
+Std COGS = SUM ( fact_sales[std_cogs] )
+Budget COGS = CALCULATE ( SUM ( fact_budget[std_cogs] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )
+Production Variance = SUMX ( fact_production, fact_production[mat_price_var] + fact_production[mat_usage_var] + fact_production[lab_rate_var] + fact_production[lab_eff_var] + fact_production[oh_eff_var] )
+Gross Margin % = DIVIDE ( [Revenue] - [Std COGS] - [Production Variance], [Revenue] )
+Contribution % = DIVIDE ( [Revenue] - [Std COGS], [Revenue] )   // use this one by channel: production costs are not split by channel
+
+Opex = SUM ( fact_opex[actual] )
+Budget Opex = CALCULATE ( SUM ( fact_opex[budget] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )
+EBITDA = [Revenue] - [Std COGS] - [Production Variance] - [Opex]
+Budget EBITDA = [Budget Revenue] - [Budget COGS] - [Budget Opex]
+EBITDA vs Budget = SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Budget Revenue] ) ), [EBITDA] - [Budget EBITDA] )
+EBITDA % = DIVIDE ( [EBITDA], [Revenue] )
+
+// Last month that has stock data. LASTDATE would return 31 December 2026, where the stock is blank.
+Inventory Value = CALCULATE ( SUM ( fact_inventory[closing_value] ), LASTNONBLANK ( dim_month[month_end], CALCULATE ( SUM ( fact_inventory[closing_value] ) ) ) )
+
+// Same months of the previous year, month by month, so it is right for one month as well as for a longer period.
+Revenue LY =
+SUMX (
+    SUMMARIZE ( FILTER ( dim_month, dim_month[is_actual] = 1 ), dim_month[year], dim_month[month_no] ),
+    VAR y = dim_month[year]
+    VAR m = dim_month[month_no]
+    RETURN CALCULATE ( [Revenue], REMOVEFILTERS ( dim_month ), dim_month[year] = y - 1, dim_month[month_no] = m )
+)
+Revenue vs LY % = DIVIDE ( SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Revenue LY] ) ), [Revenue] ), [Revenue LY] ) - 1
+
+// DSO, DIO and the share of late invoices are already calculated in v_kpi_monthly.
+//
+// Pages planned: 1 summary with the 12 KPIs | 2 sales against budget | 3 production costs and margin | 4 stock and customers | 5 data quality

@@ -1,0 +1,57 @@
+# Navaro Casa: 2026 budget and results to September
+
+Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, and the budget was EUR 4.44m. This project finds out where the other EUR 1.29m went, and whether there is enough cash for December.
+
+Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (3 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
+
+## Main findings
+
+Every month closed below budget, and the gap grew faster from July. In that month the price of surfactant, the main raw material, rose by 14%. It added EUR 309k of cost in three months.
+
+Supermarkets got an average discount of 26.6%, while the budget planned 24%. This cost EUR 598k, more than any other single cause.
+
+Three products out of 30 make up 72% of the missing revenue. The company went on making and buying them at the usual rate, so their stock grew from EUR 198k to EUR 761k in a year. At the current pace it would take about 23 months to sell.
+
+In the cash forecast, December ends at EUR 533k against a minimum of EUR 1.00m. The extra month of salary, the VAT advance and a loan repayment all fall in that month. January is back above the minimum.
+
+## Data quality
+
+The sales file has 20,370 lines and contains deliberate errors, typical of Italian exports: two date formats, decimal commas, customer codes written in different ways, lines exported twice and lines without a product code.
+
+The duplicates are the ones to watch. There are 101, worth EUR 290k, and only 53 are exact copies. The other 48 look like different lines until the data is clean, so the script cleans first and then compares invoice number and product.
+
+The 41 lines without a product code, worth EUR 117k, are set aside and not included in the figures. Of these, EUR 43k belongs to 2026, so the real gap in revenue is slightly smaller.
+
+## How to run the project
+
+```
+pip install -r requirements.txt
+python run_all.py
+```
+
+It takes less than a minute and creates the data, the database, the workbook, the process maps and the documents in `docs`. It also runs 10 acceptance tests. It needs [LibreOffice](https://www.libreoffice.org/) to calculate the workbook. Without it, the script stops and explains how to continue with Excel.
+
+```
+python tests/audit_project.py
+```
+
+This one builds everything again in two temporary folders, compares the results, and checks the figures in the one-pagers, the brochure, the presentation and this page. To repeat it more times, add for example `--runs 100`.
+
+## Contents
+
+- `one_pager`, `brochure` and `deck`: the documents that present the results
+- `excel`: the workbook, with the P&L, price and volume effects, production costs, stock, cash forecast, KPIs, checks and a month-end closing list
+- `src`: the Python steps
+- `sql`: the KPI queries
+- `docs`: requirements, user stories, KPI definitions, test results and two maps of the process from order to payment
+- `tests`: the acceptance tests, the audit and a check of the Power BI formulas
+- `data`: source files and cleaned tables
+- `powerbi`: formulas only, without a report
+
+## Limitations
+
+The workbook was calculated in LibreOffice and has not yet been tested in desktop Excel. The Power BI report has not been built. Its formulas give the right results when they are worked out again in Python, but that is not the same as a test in Power BI.
+
+EBITDA is approximate, because production overheads are counted at standard cost. The cash forecast depends on assumptions about payment times, purchases and tax, all listed in the workbook. The three hours a month mentioned in the process map are an estimate and have not been measured.
+
+The company and all its figures are made up.
