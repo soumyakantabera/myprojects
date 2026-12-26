@@ -2,7 +2,7 @@
 
 Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, and the budget was EUR 4.44m. This project finds out where the other EUR 1.29m went, and whether there is enough cash for December.
 
-Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (4 pages) and the [presentation](deck/Navaro_Deck.pdf) (17 slides) go further.
+Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (5 pages) and the [presentation](deck/Navaro_Deck.pdf) (20 slides) go further.
 
 ## Main findings
 
@@ -64,6 +64,14 @@ To open it, you need Power BI Desktop on Windows:
 3. Select Refresh to load the data.
 
 For a different folder, change the parameter `DataFolder` under Transform data, Edit parameters. To get a single file, save the report as `.pbix`.
+
+## Screenshots
+
+![Checks sheet in Excel](screenshots/1_excel_checks.png)
+
+![Python run](screenshots/4_python_run.png)
+
+All of them are in [screenshots](screenshots/README.md).
 
 ## Contents
 

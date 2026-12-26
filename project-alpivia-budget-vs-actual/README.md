@@ -2,7 +2,7 @@
 
 Alpivia is a made-up IT company based in Milan, with three lines of business: consulting, managed services and software. It budgeted EBITDA of EUR 2.77m for 2025 and ended the year at EUR 2.05m. This project finds out where the EUR 716k went.
 
-Short on time? Read the [one-pager](one_pager/Alpivia_One_Pager.pdf). The [brochure](brochure/Alpivia_Brochure.pdf) (4 pages) and the [presentation](deck/Alpivia_Deck.pdf) (17 slides) go further.
+Short on time? Read the [one-pager](one_pager/Alpivia_One_Pager.pdf). The [brochure](brochure/Alpivia_Brochure.pdf) (5 pages) and the [presentation](deck/Alpivia_Deck.pdf) (20 slides) go further.
 
 ## Main findings
 
@@ -30,6 +30,14 @@ Actual results are compared with the budget by month, account and cost centre. B
 The source files contain deliberate errors, to test the process. The March file was saved twice, EUR 69k of recruiting fees was recorded on an account that was not mapped, the October file had its columns in a different order, and some cost centre codes were written in different ways.
 
 The first two matter most. Left uncorrected, they would shrink the shortfall to EUR 350k, about half of the real figure. The workbook now runs seven checks for problems of this kind, and the macro is written so that it does not save the PDF report if one of them fails.
+
+## Screenshots
+
+![Report sheet in Excel](screenshots/1_excel_report.png)
+
+![Power Query editor](screenshots/3_power_query.png)
+
+All of them are in [screenshots](screenshots/README.md).
 
 ## Contents
 
