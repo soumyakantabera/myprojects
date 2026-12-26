@@ -1,24 +1,33 @@
 # To do
 
-The project can be read as it is, but so far the files have only been opened on Linux. This is what I still want to check or replace.
+The project can be read as it is, but so far the files have only been opened on Linux. This is what I still want to test, replace or add.
 
-## Power BI
+## 1. Test the files
 
-The report is written as project files and has never been opened in Power BI. The page images in `powerbi/preview` are drawings made with Python, so they go as soon as there are real screenshots.
+- [ ] Power BI: open `powerbi/Navaro.pbip` in Power BI Desktop and refresh the data. The Summary page should show revenue of 28.21M and EBITDA of 3.15M. Try the product family filter on the Sales page, and fix any label that is cut off.
+- [ ] Excel: open `excel/navaro_fpa_pack.xlsx` in desktop Excel, recalculate it, and see if the nine checks still say OK.
+- [ ] Word and PowerPoint: look through the one-pagers, the brochure and the presentation. The line breaks may move, and the one-pagers have to stay on one page.
+- [ ] Python: run `python run_all.py` and `python tests/audit_project.py` on Windows.
 
-- [ ] Open `powerbi/Navaro.pbip` in Power BI Desktop and refresh the data. The Summary page should show revenue of 28.21M and EBITDA of 3.15M.
-- [ ] Try the product family filter on the Sales page, and fix any label that is cut off.
-- [ ] Take a screenshot of each of the five pages and replace the drawings, also in the README.
-- [ ] Put a Power BI page back in the brochure, this time with the real screenshots.
-- [ ] Save a copy as `.pbix`, for people who prefer a single file.
-- [ ] Correct the sentence "The Power BI report has not yet been opened in Power BI Desktop" in the README, the one-pagers, the brochure and the presentation. `tests/audit_project.py` looks for it, so the test has to change too.
+## 2. Take the screenshots and export the report
 
-## Excel, Word and PowerPoint
+The page images in `powerbi/preview` are drawings made with Python. They go as soon as there are real ones.
 
-- [ ] Open `excel/navaro_fpa_pack.xlsx` in desktop Excel, recalculate it, and see if the nine checks still say OK.
-- [ ] Look through the Word and PowerPoint files in Microsoft Office. The line breaks may move, and the one-pagers have to stay on one page.
+- [ ] Take one screenshot of each page, as PNG. Only the report page should be visible, without the Power BI menus, and the window should be as large as possible so that the numbers stay sharp.
+- [ ] Save them in `powerbi/preview` with the names of the drawings: `1_Summary.png`, `2_Sales.png`, `3_Production_and_margin.png`, `4_Stock_and_customers.png`, `5_Data_quality.png`.
+- [ ] Export all the pages to one PDF (File, Export, Export to PDF) and save it as `powerbi/Navaro_Power_BI.pdf`.
+- [ ] Save a copy of the report as `powerbi/Navaro.pbix`, for people who prefer a single file.
 
-## Later
+## 3. Add them to the documents
+
+- [ ] One-pager, English and Italian: the Summary page, small, if everything still fits on one page.
+- [ ] Presentation: one slide with the Summary page and one with the Sales page.
+- [ ] Brochure: one page with all five.
+- [ ] README: say that the images are now real screenshots.
+- [ ] Take out the sentence that says the Power BI report has not yet been opened in Power BI Desktop. It is in the README, the one-pagers, the brochure and the presentation.
+- [ ] Update `tests/audit_project.py`, which looks for that sentence and counts the pages and slides.
+
+## 4. Later
 
 - [ ] Time one full monthly update. The three hours a month in the process map are an estimate.
 - [ ] Go back over the payment times and tax amounts in the cash forecast, because the December shortfall depends on them.
