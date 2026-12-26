@@ -12,8 +12,9 @@ import openpyxl, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED_MD = ("key_numbers.md", "kpi_dictionary.md", "requirements.md", "user_stories.md", "uat_results.md")
-REPORTS = {"one_pager/Navaro_One_Pager.docx": 1, "one_pager/Navaro_One_Pager_IT.docx": 1, "brochure/Navaro_Brochure.docx": 3, "deck/Navaro_Deck.pptx": 13}
-NOT_DONE = re.compile(r"not (yet )?been (built|tested|created)|not yet|non è ancora|still to do", re.I)
+REPORTS = {"one_pager/Navaro_One_Pager.docx": 1, "one_pager/Navaro_One_Pager_IT.docx": 1, "brochure/Navaro_Brochure.docx": 4, "deck/Navaro_Deck.pptx": 13}
+UNTESTED = re.compile(r"Power BI report has not (yet )?been opened|report Power BI non è ancora stato aperto|not been tested in Power BI")
+TESTED = re.compile(r"(Power BI report|report Power BI) (is|has been|was|è)\b|opens in Power BI|tested in Power BI Desktop and", re.I)
 DASH = re.compile("[" + chr(0x2013) + chr(0x2014) + "]")
 SETTINGS = [("UTC", "C.UTF-8"), ("Europe/Rome", "C"), ("Asia/Kolkata", "en_US.UTF-8"), ("America/Los_Angeles", "it_IT.UTF-8"), ("Pacific/Auckland", "POSIX")]
 FOLDERS = ["navaro", "navaro with spaces", "Progetto è qui", "navaro_(copy)", "a" * 60]
@@ -68,8 +69,8 @@ def check(root):
     t("Run", "Sales file agrees with the warehouse plus the rows taken out", abs(F["rec"]["difference"]) <= 0.01, F["rec"])
     bridge = F["ebitda_budget"] + F["discounts"] + F["slow_margin"] + F["other_sales"] - F["production"] + F["opex_saving"]
     t("Run", "The steps from budget to actual EBITDA add up", abs(bridge - F["ebitda"]) < 1, bridge - F["ebitda"])
-    p = subprocess.run([sys.executable, "tests/check_dax.py"], cwd=root, capture_output=True, text=True)
-    t("Power BI", "The formulas give the expected values, also month by month", p.returncode == 0, p.stdout + p.stderr[-200:])
+    p = subprocess.run([sys.executable, "tests/check_powerbi.py"], cwd=root, capture_output=True, text=True)
+    t("Power BI", "The formulas give the expected values, and every field used in the report exists", p.returncode == 0, p.stdout + p.stderr[-200:])
     dax = read("powerbi/DAX_measures.txt"); tables = set(re.findall(r"\b(dim_\w+|fact_\w+|v_\w+|etl_dq_log|quarantine_sales)\b", dax))
     t("Power BI", "Every table named in the formulas is exported", all((root / f"data/export/{n}.csv").exists() for n in tables))
     cols = [(a, b) for a, b in re.findall(r"\b(\w+)\[(\w+)\]", dax) if (root / f"data/export/{a}.csv").exists() and b not in pd.read_csv(root / f"data/export/{a}.csv", nrows=0).columns]
@@ -92,7 +93,7 @@ def check(root):
     t("Documents", "11 requirements, each with a test that passed", len(traced) == 11 and all(re.search(rf"\| {u} \|.*\| PASS \|", uat) for _, u in traced))
     t("Documents", "10 user stories and 12 KPIs", len(re.findall(r"\| US-\d+ \| As a", stories)) == 10 and len(re.findall(r"^\| \d+ \|", read("docs/kpi_dictionary.md"), re.M)) == 12)
     t("Documents", "Both process maps are there", all((root / "docs" / f).stat().st_size > 50_000 for f in ("o2c_as_is.png", "o2c_to_be.png")))
-    text = {p.relative_to(root).as_posix(): p.read_text(encoding="utf-8") for p in [*root.rglob("*.md"), *root.rglob("*.txt"), *root.rglob("*.py"), *root.rglob("*.sql")] if ".venv" not in p.parts}
+    text = {p.relative_to(root).as_posix(): p.read_text(encoding="utf-8") for p in [*root.rglob("*.md"), *root.rglob("*.txt"), *root.rglob("*.py"), *root.rglob("*.sql"), *(root / "powerbi").rglob("*.json"), *(root / "powerbi").rglob("*.bim")] if ".venv" not in p.parts}
     pdftotext = shutil.which("pdftotext")
     for name, pages in REPORTS.items():
         page, everything = office_text(root / name); text[name] = everything; pdf = (root / name).with_suffix(".pdf")
@@ -104,13 +105,13 @@ def check(root):
     readme = text["README.md"]; bad = wrong_figures(readme, F); t("Documents", "README.md: the figures match this run", not bad, bad)
     links = [l for l in re.findall(r"\]\((?!http)([^)#]+)\)", readme) if not (root / l).exists()]; t("Documents", "README.md: every link works", not links, links)
     # what the documents claim
-    prose = {k: v for k, v in text.items() if not k.endswith((".py", ".sql"))}
+    prose = {k: v for k, v in text.items() if not k.endswith((".py", ".sql", ".json", ".bim"))}
     has_pivot = any("pivot" in n.lower() for n in zipfile.ZipFile(pack).namelist())
     claims = [k for k, v in prose.items() if re.search(r"\bpivot|tabell[ae] pivot", v, re.I)]
     t("Claims", "No document mentions pivot tables, because the workbook has none", has_pivot or not claims, claims)
     built, flat = any(root.rglob("*.pbix")), {k: re.sub(r"\s+(?://\s*)?", " ", v) for k, v in prose.items()}
-    claims = [k for k, v in flat.items() if "Power BI" in v and (not NOT_DONE.search(v) or any(not re.match(r".{0,8}\b(not|non|still to do)\b", v[m.end():]) for m in re.finditer("Power BI report|report Power BI", v)))]
-    t("Claims", "Every document that mentions Power BI says that the report is not built or not tested", built or not claims, claims)
+    claims = [k for k, v in flat.items() if "Power BI" in v and (not UNTESTED.search(v) or TESTED.search(v))]
+    t("Claims", "Every document that mentions Power BI says that the report is not tested yet", built or not claims, claims)
     phone, email = re.compile(r"\+\d{2}[ .]?\d{3}[\d .]{5,}|\b3\d{2}[ .]?\d{3}[ .]?\d{4}\b"), re.compile(r"[\w.]+@[\w-]+\.[a-z]{2,}", re.I)
     raw = {f"{f.name} {n}": zipfile.ZipFile(f).read(n).decode("utf-8", "ignore") for f in [*(root / n for n in REPORTS), *root.rglob("*.xlsx")] for n in zipfile.ZipFile(f).namelist() if n.endswith((".xml", ".rels"))}
     raw |= {f.name: f.read_text(encoding="utf-8") for f in root.rglob("*.csv")}               # file properties, links and data: e-mail only, because long numbers are normal there

@@ -18,6 +18,6 @@ Documents: [one-pager](project-ciclovia-etl-kpi/one_pager/Ciclovia_One_Pager.pdf
 
 Navaro Casa makes detergents and personal care products. By September 2026 its EBITDA was EUR 1.29m below budget. Supermarkets got bigger discounts than planned, a raw material became more expensive in July, and three products sold much less than planned while the company went on making and buying them at the usual rate. In December cash goes under the minimum.
 
-Documents: [one-pager](project-navaro-fpa-etl/one_pager/Navaro_One_Pager.pdf) ([in Italian](project-navaro-fpa-etl/one_pager/Navaro_One_Pager_IT.pdf)), [three-page brochure](project-navaro-fpa-etl/brochure/Navaro_Brochure.pdf), [presentation](project-navaro-fpa-etl/deck/Navaro_Deck.pdf)
+Documents: [one-pager](project-navaro-fpa-etl/one_pager/Navaro_One_Pager.pdf) ([in Italian](project-navaro-fpa-etl/one_pager/Navaro_One_Pager_IT.pdf)), [four-page brochure](project-navaro-fpa-etl/brochure/Navaro_Brochure.pdf), [presentation](project-navaro-fpa-etl/deck/Navaro_Deck.pdf), [Power BI report](project-navaro-fpa-etl#power-bi-report)
 
 Each project's README also says what hasn't been tested yet.

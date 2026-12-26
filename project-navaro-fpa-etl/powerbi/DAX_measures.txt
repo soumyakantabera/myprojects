@@ -1,9 +1,9 @@
-// Navaro Casa - formulas for Power BI (made-up company, made-up data). The report itself has not been built yet,
-// and these formulas have not been tested in Power BI.
+// Navaro Casa - formulas used in Navaro.pbip (made-up company, made-up data). They have not been tested in Power BI Desktop yet.
 //
-// Get data > Text/CSV from data/export: dim_product, dim_customer, dim_channel, dim_month, fact_sales, fact_budget, fact_production,
-// fact_inventory, fact_ar_ageing, fact_opex, v_kpi_monthly, v_pvm_family_ytd, v_price_volume_ytd, etl_dq_log, quarantine_sales.
-// In Power Query set the month columns to Text (Power BI reads "2026-01" as a date), dim_month[month_end] to Date and the amounts to Decimal number.
+// The model loads these files from data/export: dim_product, dim_customer, dim_channel, dim_month, fact_sales, fact_budget, fact_production,
+// fact_inventory, fact_ar_ageing, fact_opex, v_kpi_monthly, etl_dq_log, quarantine_sales.
+// The month columns are loaded as Text, because Power BI reads "2026-01" as a date. All formulas are in the table _Measures: in fact_sales
+// the formula Revenue would have the same name as the column revenue, and Power BI does not allow that.
 //
 // Model (one to many, single direction):
 //   dim_month[month] -> fact_sales, fact_budget, fact_production, fact_inventory, fact_ar_ageing, fact_opex, v_kpi_monthly
@@ -49,6 +49,36 @@ SUMX (
 )
 Revenue vs LY % = DIVIDE ( SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Revenue LY] ) ), [Revenue] ), [Revenue LY] ) - 1
 
-// DSO, DIO and the share of late invoices are already calculated in v_kpi_monthly.
-//
-// Pages planned: 1 summary with the 12 KPIs | 2 sales against budget | 3 production costs and margin | 4 stock and customers | 5 data quality
+// The gap added up from January to the last month selected.
+EBITDA vs Budget YTD =
+VAR y = MAX ( dim_month[year] )
+VAR m = MAX ( dim_month[month_no] )
+RETURN IF ( NOT ISBLANK ( [EBITDA vs Budget] ), CALCULATE ( [EBITDA vs Budget], REMOVEFILTERS ( dim_month ), dim_month[year] = y, dim_month[month_no] <= m ) )
+
+Average Discount % = 1 - DIVIDE ( SUM ( fact_sales[revenue] ), SUM ( fact_sales[list_value] ) )
+Average Discount LY % =
+VAR y = MAX ( dim_month[year] )
+RETURN CALCULATE ( [Average Discount %], REMOVEFILTERS ( dim_month ), dim_month[year] = y - 1, dim_month[month_no] <= 9 )   // January to September, like the 2026 figures
+// Only the eight products that are furthest below budget. The others stay blank, so the chart leaves them out.
+Products Furthest Below Budget = IF ( RANKX ( ALLSELECTED ( dim_product[name] ), [Revenue vs Budget], , ASC ) <= 8, [Revenue vs Budget] )
+
+Material Price Variance = SUM ( fact_production[mat_price_var] )
+Material Usage Variance = SUM ( fact_production[mat_usage_var] )
+Labour Variance = SUM ( fact_production[lab_rate_var] ) + SUM ( fact_production[lab_eff_var] )
+Overhead Variance = SUM ( fact_production[oh_eff_var] )
+Other Production Variance = [Material Usage Variance] + [Labour Variance] + [Overhead Variance]
+
+// DSO, DIO and the share of late invoices are already calculated in v_kpi_monthly. These take the last month selected.
+DSO = LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[dso_days] ) )
+DIO = LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[dio_days] ) )
+Overdue 60 Days % = LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[overdue_60_pct] ) ) / 100
+// Stock in units at the end of the last month, divided by the average monthly sales of the last three months.
+Months of Stock =
+VAR d = MAXX ( FILTER ( dim_month, dim_month[is_actual] = 1 ), dim_month[month_end] )
+VAR units = CALCULATE ( SUM ( fact_inventory[closing_qty] ), REMOVEFILTERS ( dim_month ), dim_month[month_end] = d )
+VAR sold = CALCULATE ( SUM ( fact_inventory[out_qty] ), REMOVEFILTERS ( dim_month ), dim_month[month_end] > EOMONTH ( d, -3 ), dim_month[month_end] <= d )
+RETURN DIVIDE ( units, sold / 3 )
+Products With Most Months of Stock = IF ( RANKX ( ALLSELECTED ( dim_product[name] ), [Months of Stock], , DESC ) <= 8, [Months of Stock] )
+
+Lines Set Aside = COUNTROWS ( quarantine_sales )
+Value Set Aside = SUM ( quarantine_sales[raw_value] )

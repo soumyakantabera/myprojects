@@ -1,0 +1,1692 @@
+{
+  "name": "62a4bfd3-6340-5187-b83c-9b10d59d3921",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-GB",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-GB",
+    "tables": [
+      {
+        "name": "dim_month",
+        "lineageTag": "a959a73b-0088-5e96-b261-d6b55f573a9e",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "a81572cd-94c4-5af7-928d-999a8e3279d9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "lineageTag": "7abac0fb-e9ca-590d-8441-6aa0a0641efe",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "month_no",
+            "dataType": "int64",
+            "sourceColumn": "month_no",
+            "lineageTag": "7a7c3338-5525-56f6-b682-dd178c195ff9",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "month_end",
+            "dataType": "dateTime",
+            "sourceColumn": "month_end",
+            "lineageTag": "d6ae7be1-d93b-50de-a53e-d89495fa90c5",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "is_actual",
+            "dataType": "int64",
+            "sourceColumn": "is_actual",
+            "lineageTag": "59850565-a9d6-52b9-8b9e-c4577fd2271c",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Month name",
+            "dataType": "string",
+            "sourceColumn": "Month name",
+            "lineageTag": "eccdfae1-8eaa-5f45-8a2f-d04dc5ba759f",
+            "summarizeBy": "none",
+            "sortByColumn": "month"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_month",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"dim_month.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"month\", type text }, { \"year\", Int64.Type }, { \"month_no\", Int64.Type }, { \"month_end\", type date }, { \"is_actual\", Int64.Type } }, \"en-US\" ),",
+                "    Names = Table.AddColumn ( Types, \"Month name\", each Date.ToText ( [month_end], [ Format = \"MMM yy\", Culture = \"en-GB\" ] ), type text )",
+                "in",
+                "    Names"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "f6118ef2-ad21-5536-8720-b81d52dbde9e",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "eb395c02-28c7-5b40-9e03-86f5f1390e76",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "lineageTag": "810f4196-ce54-557d-80df-fb1b2ce7f6c8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "family",
+            "dataType": "string",
+            "sourceColumn": "family",
+            "lineageTag": "841cc77d-2c73-58c0-82cc-492507d7d691",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "lineageTag": "c13d40a4-4e13-5a4d-b2a6-b32f8c061e4d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "std_cost",
+            "dataType": "double",
+            "sourceColumn": "std_cost",
+            "lineageTag": "41ccc230-bd30-5af5-8c66-cb6c81d0550a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "list_price_2025",
+            "dataType": "double",
+            "sourceColumn": "list_price_2025",
+            "lineageTag": "6e19f1d6-1e8a-5af9-a6c4-2ababbbc88ba",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lead_time_months",
+            "dataType": "double",
+            "sourceColumn": "lead_time_months",
+            "lineageTag": "d3173530-029c-5b43-ba8e-0493caab9b08",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"dim_product.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"sku\", type text }, { \"name\", type text }, { \"family\", type text }, { \"type\", type text }, { \"std_cost\", type number }, { \"list_price_2025\", type number }, { \"lead_time_months\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "lineageTag": "bc96fae4-58f7-5887-b5d0-83edbcf01c44",
+        "columns": [
+          {
+            "name": "customer_code",
+            "dataType": "string",
+            "sourceColumn": "customer_code",
+            "lineageTag": "4572e8e4-8665-5cb4-99c6-f206c7da2829",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_name",
+            "dataType": "string",
+            "sourceColumn": "customer_name",
+            "lineageTag": "05fb8365-52a4-5080-be41-56a457f6ab6c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "lineageTag": "82454ad6-8585-593e-a3b7-e823bbf2ecc6",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "48a57322-2e96-5d49-a605-6b0464582b45",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "credit_limit",
+            "dataType": "double",
+            "sourceColumn": "credit_limit",
+            "lineageTag": "b0a60778-b2be-5a7d-8d7a-d97c68be1ae4",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_terms_days",
+            "dataType": "int64",
+            "sourceColumn": "payment_terms_days",
+            "lineageTag": "b0f5e6c8-9dd1-5561-a950-db22af3165a8",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"dim_customer.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"customer_code\", type text }, { \"customer_name\", type text }, { \"channel\", type text }, { \"region\", type text }, { \"credit_limit\", type number }, { \"payment_terms_days\", Int64.Type } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_channel",
+        "lineageTag": "6c682a02-c987-525a-976a-338dafa49d0b",
+        "columns": [
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "lineageTag": "3b2b9620-633e-5511-b3cf-eb45ce97e30f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel_it",
+            "dataType": "string",
+            "sourceColumn": "channel_it",
+            "lineageTag": "6b0592a2-a67c-5f3e-aa90-f42f8393f37f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel name",
+            "dataType": "string",
+            "sourceColumn": "Channel name",
+            "lineageTag": "9393f6e1-81e2-5dc6-8ccc-27173e6e235b",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_channel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"dim_channel.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"channel\", type text }, { \"channel_it\", type text } }, \"en-US\" ),",
+                "    Names = Table.AddColumn ( Types, \"Channel name\", each if [channel] = \"GDO\" then \"Supermarkets\" else if [channel] = \"Wholesaler\" then \"Wholesalers\" else \"Online shops\", type text )",
+                "in",
+                "    Names"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_sales",
+        "lineageTag": "5f1bab7e-df66-52e7-b13c-f6c56e6c0e35",
+        "columns": [
+          {
+            "name": "invoice_no",
+            "dataType": "string",
+            "sourceColumn": "invoice_no",
+            "lineageTag": "c401dc85-6e4f-50da-9a4d-ca6a510a1a6f",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "doc_type",
+            "dataType": "string",
+            "sourceColumn": "doc_type",
+            "lineageTag": "52010e96-986d-54ee-a513-c08e9fefeab1",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "invoice_date",
+            "dataType": "dateTime",
+            "sourceColumn": "invoice_date",
+            "lineageTag": "20317819-d8df-5e8d-b2f7-e2b6c5eb252c",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "customer_code",
+            "dataType": "string",
+            "sourceColumn": "customer_code",
+            "lineageTag": "59374a72-ce87-5d54-b3d6-3a58a62f9c12",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "69909e06-5983-54f3-99b5-c3141bc73234",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "qty",
+            "dataType": "double",
+            "sourceColumn": "qty",
+            "lineageTag": "97de32a0-6e4c-5604-8abd-6af22eef7f5f",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "list_price",
+            "dataType": "double",
+            "sourceColumn": "list_price",
+            "lineageTag": "ee340aba-b239-56e0-b420-7d4dd7d90d28",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_price",
+            "dataType": "double",
+            "sourceColumn": "net_price",
+            "lineageTag": "bdbe17ac-fd07-54e5-b813-afe02cc6cb82",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "dd1fb915-3f37-52ff-a86e-c69c2bd6ae95",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "lineageTag": "91a80101-8719-5b07-9213-a02153ee7a41",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "list_value",
+            "dataType": "double",
+            "sourceColumn": "list_value",
+            "lineageTag": "092f5114-a2e5-552d-a47f-466ef40be18b",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_cogs",
+            "dataType": "double",
+            "sourceColumn": "std_cogs",
+            "lineageTag": "0688eca4-d411-5b59-9fcd-200532b2e738",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "lineageTag": "0c294b5b-5c98-5b70-8b0b-a50875e87660",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_sales.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"invoice_no\", type text }, { \"doc_type\", type text }, { \"invoice_date\", type date }, { \"customer_code\", type text }, { \"sku\", type text }, { \"qty\", type number }, { \"list_price\", type number }, { \"net_price\", type number }, { \"month\", type text }, { \"revenue\", type number }, { \"list_value\", type number }, { \"std_cogs\", type number }, { \"channel\", type text } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_budget",
+        "lineageTag": "0aea7953-b297-5f37-a3d8-8303935e0bdb",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "84e2d563-7eaf-594e-a0c7-3753fe3630b4",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "lineageTag": "439bbe7d-aead-5914-a658-ba55dd0ed694",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "8189b661-474d-593a-a001-ec03f026867f",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_price",
+            "dataType": "double",
+            "sourceColumn": "net_price",
+            "lineageTag": "ab6ed959-eafc-5700-ae2f-5648ea9195b3",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "qty",
+            "dataType": "double",
+            "sourceColumn": "qty",
+            "lineageTag": "ec609317-a05a-5acc-9d5f-6370ead0daba",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "lineageTag": "7c1d404f-835e-5ad7-ba13-56e15bb5a377",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_cogs",
+            "dataType": "double",
+            "sourceColumn": "std_cogs",
+            "lineageTag": "e348dbdc-1908-52a2-b35d-01a9e76faa6c",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_budget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_budget.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"sku\", type text }, { \"channel\", type text }, { \"month\", type text }, { \"net_price\", type number }, { \"qty\", type number }, { \"revenue\", type number }, { \"std_cogs\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_production",
+        "lineageTag": "c648ca4a-fc8c-580a-abb1-1743de05a132",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "48628b34-675a-5031-9461-dd747809cf70",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "f5848914-5615-56ee-8b8a-ee4c47865775",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "qty_produced",
+            "dataType": "double",
+            "sourceColumn": "qty_produced",
+            "lineageTag": "1ade2aad-29d1-517f-bd54-faa7bc399853",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual_mat_kg",
+            "dataType": "double",
+            "sourceColumn": "actual_mat_kg",
+            "lineageTag": "582791a0-446f-514d-8e3e-6a86855ae7af",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual_mat_price",
+            "dataType": "double",
+            "sourceColumn": "actual_mat_price",
+            "lineageTag": "7c0bf6bc-2237-5664-8c72-27ddbf1ec44c",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_qty_mat",
+            "dataType": "double",
+            "sourceColumn": "std_qty_mat",
+            "lineageTag": "1315e2bf-4194-56a8-a915-ce49b4c67165",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_mat_price",
+            "dataType": "double",
+            "sourceColumn": "std_mat_price",
+            "lineageTag": "72f52cf4-d6b0-5b08-bb61-54bc0731a034",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual_hours",
+            "dataType": "double",
+            "sourceColumn": "actual_hours",
+            "lineageTag": "d9ba4576-d0e1-5038-ab9f-101188df2e5c",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual_rate",
+            "dataType": "double",
+            "sourceColumn": "actual_rate",
+            "lineageTag": "f9468e10-570f-5197-95d8-12491b660029",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_hours_allowed",
+            "dataType": "double",
+            "sourceColumn": "std_hours_allowed",
+            "lineageTag": "30c2582d-aa8b-5534-92bf-6e7ed3a3a012",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_rate",
+            "dataType": "double",
+            "sourceColumn": "std_rate",
+            "lineageTag": "095b201e-271d-5353-aac9-62b045148a51",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "overhead_per_hour",
+            "dataType": "double",
+            "sourceColumn": "overhead_per_hour",
+            "lineageTag": "26b7a82a-b65e-5205-8adc-4f9923051c78",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "mat_price_var",
+            "dataType": "double",
+            "sourceColumn": "mat_price_var",
+            "lineageTag": "c48723e3-a1df-5fae-b1e8-162506192078",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "mat_usage_var",
+            "dataType": "double",
+            "sourceColumn": "mat_usage_var",
+            "lineageTag": "a03ac501-fdf1-5d0d-8afa-cd5b8e1ae78f",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "lab_rate_var",
+            "dataType": "double",
+            "sourceColumn": "lab_rate_var",
+            "lineageTag": "3c98b0f8-5483-5a7f-ad43-948d5397cd82",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "lab_eff_var",
+            "dataType": "double",
+            "sourceColumn": "lab_eff_var",
+            "lineageTag": "90c33579-47de-51ec-807e-74b67b40c75f",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "oh_eff_var",
+            "dataType": "double",
+            "sourceColumn": "oh_eff_var",
+            "lineageTag": "a4f8766a-6334-546f-8260-8c6ad3b8ebf5",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "std_cost_total",
+            "dataType": "double",
+            "sourceColumn": "std_cost_total",
+            "lineageTag": "70a8e09e-6435-5794-926f-32b8778b2321",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual_cost_total",
+            "dataType": "double",
+            "sourceColumn": "actual_cost_total",
+            "lineageTag": "75e92706-5887-583e-a4ce-830942e9d77a",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_production",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_production.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"month\", type text }, { \"sku\", type text }, { \"qty_produced\", type number }, { \"actual_mat_kg\", type number }, { \"actual_mat_price\", type number }, { \"std_qty_mat\", type number }, { \"std_mat_price\", type number }, { \"actual_hours\", type number }, { \"actual_rate\", type number }, { \"std_hours_allowed\", type number }, { \"std_rate\", type number }, { \"overhead_per_hour\", type number }, { \"mat_price_var\", type number }, { \"mat_usage_var\", type number }, { \"lab_rate_var\", type number }, { \"lab_eff_var\", type number }, { \"oh_eff_var\", type number }, { \"std_cost_total\", type number }, { \"actual_cost_total\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_inventory",
+        "lineageTag": "ffec96ad-473b-5b2c-86cb-ea8b00f3f0a8",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "75e2fae1-1825-59a6-b4b7-9c527513a58d",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "9cd70422-a11a-542f-986b-f04cfb1addc4",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "opening_qty",
+            "dataType": "double",
+            "sourceColumn": "opening_qty",
+            "lineageTag": "ef9cd414-ff65-5990-bf6b-0daff1746892",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "in_qty",
+            "dataType": "double",
+            "sourceColumn": "in_qty",
+            "lineageTag": "4c1d9076-5cdc-5494-8f3d-8610ac874bd5",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "out_qty",
+            "dataType": "double",
+            "sourceColumn": "out_qty",
+            "lineageTag": "cc0b4733-688d-574c-b1e3-b5521f87b090",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "closing_qty",
+            "dataType": "double",
+            "sourceColumn": "closing_qty",
+            "lineageTag": "e7a503fe-34fd-5f36-b194-1e93398cd8ea",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "closing_value",
+            "dataType": "double",
+            "sourceColumn": "closing_value",
+            "lineageTag": "4e83ff4d-f026-5fff-a129-fe71ec1aa37f",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_inventory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_inventory.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"sku\", type text }, { \"month\", type text }, { \"opening_qty\", type number }, { \"in_qty\", type number }, { \"out_qty\", type number }, { \"closing_qty\", type number }, { \"closing_value\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_ar_ageing",
+        "lineageTag": "36544a4a-08e0-5836-b7b6-d500987333bd",
+        "columns": [
+          {
+            "name": "customer_code",
+            "dataType": "string",
+            "sourceColumn": "customer_code",
+            "lineageTag": "81b2e6e4-ee31-5fba-a89f-5b1168372dfc",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "bucket",
+            "dataType": "string",
+            "sourceColumn": "bucket",
+            "lineageTag": "fa821524-d361-573d-b9a2-115a6ae72692",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "gross_amount",
+            "dataType": "double",
+            "sourceColumn": "gross_amount",
+            "lineageTag": "f4d44da8-f83d-5d3d-b56e-8248a4abfc5c",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "0b48f28e-7727-5fea-9955-15a9936fc7ce",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ar_ageing",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_ar_ageing.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"customer_code\", type text }, { \"bucket\", type text }, { \"gross_amount\", type number }, { \"month\", type text } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_opex",
+        "lineageTag": "e75c93ed-5ee3-510d-9775-af58be8c9b42",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "60b19d98-e62c-5c58-b43b-d8f56086e7a2",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cost_centre",
+            "dataType": "string",
+            "sourceColumn": "cost_centre",
+            "lineageTag": "24057fee-0d18-50b4-a912-253b967806e2",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "budget",
+            "dataType": "double",
+            "sourceColumn": "budget",
+            "lineageTag": "c9636b1e-ac6d-5a91-adc5-93a47776d814",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "actual",
+            "dataType": "double",
+            "sourceColumn": "actual",
+            "lineageTag": "7da3f2a9-ecd6-5e99-89c5-3b8caf034274",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_opex",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"fact_opex.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"month\", type text }, { \"cost_centre\", type text }, { \"budget\", type number }, { \"actual\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "v_kpi_monthly",
+        "lineageTag": "7cc25ef4-36b7-595b-857c-cc3665b94fe2",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "lineageTag": "a7ae714a-cf9c-51ed-9c2c-071556287cf0",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "lineageTag": "9ad15e5c-ad10-5448-b3bc-8befa104f538",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "month_no",
+            "dataType": "int64",
+            "sourceColumn": "month_no",
+            "lineageTag": "6215aaa8-9753-5de4-9d11-ace20c9e8093",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "lineageTag": "86e779f6-0d08-519c-9979-eac98334adb2",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "bud_revenue",
+            "dataType": "double",
+            "sourceColumn": "bud_revenue",
+            "lineageTag": "78d48c2c-31bb-53f5-b866-9acddbf4cac4",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "revenue_vs_budget_pct",
+            "dataType": "double",
+            "sourceColumn": "revenue_vs_budget_pct",
+            "lineageTag": "f79517af-9461-53f9-882d-6d779be22ed5",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "volume_units",
+            "dataType": "double",
+            "sourceColumn": "volume_units",
+            "lineageTag": "69f6da09-83b3-5125-a21e-3289a083b9e4",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "avg_net_price",
+            "dataType": "double",
+            "sourceColumn": "avg_net_price",
+            "lineageTag": "af72e933-31bf-5b22-9c82-5dec65520469",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "gross_margin_pct",
+            "dataType": "double",
+            "sourceColumn": "gross_margin_pct",
+            "lineageTag": "6aa46f8f-6848-507c-9712-6463ea28d51b",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "production_cost_variance",
+            "dataType": "double",
+            "sourceColumn": "production_cost_variance",
+            "lineageTag": "b53daefa-fd68-5921-802a-b4d9c01959df",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "opex",
+            "dataType": "double",
+            "sourceColumn": "opex",
+            "lineageTag": "0c65bc6b-42d8-59a8-a37d-e77fecb996b1",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "bud_opex",
+            "dataType": "double",
+            "sourceColumn": "bud_opex",
+            "lineageTag": "1e41ced1-1151-5621-860e-345a1997aef2",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "opex_vs_budget_pct",
+            "dataType": "double",
+            "sourceColumn": "opex_vs_budget_pct",
+            "lineageTag": "cfd6ae36-2850-5c25-94f3-1614f3de01a6",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ebitda_margin_pct",
+            "dataType": "double",
+            "sourceColumn": "ebitda_margin_pct",
+            "lineageTag": "cc5bfcc8-4de7-55ec-aebc-064eefcf71ed",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "dso_days",
+            "dataType": "double",
+            "sourceColumn": "dso_days",
+            "lineageTag": "247c1792-1e63-5499-a844-803a8cfa8c66",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "overdue_60_pct",
+            "dataType": "double",
+            "sourceColumn": "overdue_60_pct",
+            "lineageTag": "5835f4ff-2c24-5c98-8319-4f84f4e496e0",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "dio_days",
+            "dataType": "double",
+            "sourceColumn": "dio_days",
+            "lineageTag": "ebe1cd8b-6208-57a4-8c6e-53864279ba79",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "inventory_value",
+            "dataType": "double",
+            "sourceColumn": "inventory_value",
+            "lineageTag": "dc0b4524-e4c8-5cb1-85a4-19f3e4104e46",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "revenue_yoy_pct",
+            "dataType": "double",
+            "sourceColumn": "revenue_yoy_pct",
+            "lineageTag": "a39aa89c-d430-5ec2-a053-4d456bb1498e",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_kpi_monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"v_kpi_monthly.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"month\", type text }, { \"year\", Int64.Type }, { \"month_no\", Int64.Type }, { \"revenue\", type number }, { \"bud_revenue\", type number }, { \"revenue_vs_budget_pct\", type number }, { \"volume_units\", type number }, { \"avg_net_price\", type number }, { \"gross_margin_pct\", type number }, { \"production_cost_variance\", type number }, { \"opex\", type number }, { \"bud_opex\", type number }, { \"opex_vs_budget_pct\", type number }, { \"ebitda_margin_pct\", type number }, { \"dso_days\", type number }, { \"overdue_60_pct\", type number }, { \"dio_days\", type number }, { \"inventory_value\", type number }, { \"revenue_yoy_pct\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "etl_dq_log",
+        "lineageTag": "489f7cbf-7349-5ac8-8e07-125fe8cb5b3f",
+        "columns": [
+          {
+            "name": "check",
+            "dataType": "string",
+            "sourceColumn": "check",
+            "lineageTag": "4dae04c5-7555-56c0-b581-0db9fb0f261d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rows_affected",
+            "dataType": "int64",
+            "sourceColumn": "rows_affected",
+            "lineageTag": "451b54c4-b866-58b6-934d-4a0949f8ea00",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "sourceColumn": "action",
+            "lineageTag": "194bc31b-b009-56d5-9778-ec33fa8b4c12",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "etl_dq_log",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"etl_dq_log.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Types = Table.TransformColumnTypes ( Blanks, { { \"check\", type text }, { \"rows_affected\", Int64.Type }, { \"action\", type text } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "quarantine_sales",
+        "lineageTag": "74f80406-5835-574d-80fa-68a9718f31f0",
+        "columns": [
+          {
+            "name": "invoice_no",
+            "dataType": "string",
+            "sourceColumn": "invoice_no",
+            "lineageTag": "0f91dda3-029c-5f4b-955c-5bb50131bc60",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "doc_type",
+            "dataType": "string",
+            "sourceColumn": "doc_type",
+            "lineageTag": "484a8530-59c7-5636-847e-b67e4b1da35f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "invoice_date",
+            "dataType": "dateTime",
+            "sourceColumn": "invoice_date",
+            "lineageTag": "cf7cd35c-b90d-5a03-a348-27096618ce3e",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "customer_code",
+            "dataType": "string",
+            "sourceColumn": "customer_code",
+            "lineageTag": "bb81a05d-fff4-54b0-8293-2917d003445d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "lineageTag": "b51c42b2-5131-5792-9e73-8b4874778db8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "qty",
+            "dataType": "double",
+            "sourceColumn": "qty",
+            "lineageTag": "414e1530-bc94-5632-ada5-662836e09f8a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "list_price",
+            "dataType": "double",
+            "sourceColumn": "list_price",
+            "lineageTag": "e4ec55db-5fdb-5404-ac2f-09d141b7831c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_price",
+            "dataType": "double",
+            "sourceColumn": "net_price",
+            "lineageTag": "d6049be2-55f5-5ea3-a5f2-b29c58c2168e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "raw_value",
+            "dataType": "double",
+            "sourceColumn": "raw_value",
+            "lineageTag": "11d87489-79ae-52ab-b396-8a29b7b92a6e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "lineageTag": "55aa0882-eaa4-5d9a-a38f-2397fa32060b",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "quarantine_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document ( File.Contents ( DataFolder & \"quarantine_sales.csv\" ), [ Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),",
+                "    Headers = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+                "    Blanks = Table.ReplaceValue ( Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames ( Headers ) ),",
+                "    Dates = Table.TransformColumns ( Blanks, { { \"invoice_date\", each Text.Start ( _, 10 ), type text } } ),",
+                "    Types = Table.TransformColumnTypes ( Dates, { { \"invoice_no\", type text }, { \"doc_type\", type text }, { \"invoice_date\", type date }, { \"customer_code\", type text }, { \"sku\", type text }, { \"qty\", type number }, { \"list_price\", type number }, { \"net_price\", type number }, { \"raw_value\", type number }, { \"reason\", type text } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "b82b3dd4-9458-5f5a-815d-9462fe07bb13",
+        "columns": [
+          {
+            "name": "Note",
+            "dataType": "string",
+            "sourceColumn": "Note",
+            "isHidden": true,
+            "lineageTag": "a1e2a994-c8db-57ec-a905-dc27dc98d9a7",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM ( fact_sales[revenue] )",
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "lineageTag": "e58060e3-2ddd-51e1-b423-8951463862b6"
+          },
+          {
+            "name": "Budget Revenue",
+            "expression": "CALCULATE ( SUM ( fact_budget[revenue] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )",
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "lineageTag": "e5b341bd-c165-5577-89bb-90cdc899b2a7"
+          },
+          {
+            "name": "Revenue vs Budget",
+            "expression": "SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Budget Revenue] ) ), [Revenue] - [Budget Revenue] )",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Sales",
+            "lineageTag": "b2009911-68d5-5c41-890b-1aa783211cc6"
+          },
+          {
+            "name": "Revenue vs Budget %",
+            "expression": "DIVIDE ( [Revenue vs Budget], [Budget Revenue] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales",
+            "lineageTag": "ba97b3d2-3b3a-524e-91d4-692e9627b8f7"
+          },
+          {
+            "name": "Std COGS",
+            "expression": "SUM ( fact_sales[std_cogs] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "af1c5105-f5d7-571b-a1bc-1b787d65c40b"
+          },
+          {
+            "name": "Budget COGS",
+            "expression": "CALCULATE ( SUM ( fact_budget[std_cogs] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "11e7d705-73b7-57e7-851d-2b343e78c3e9"
+          },
+          {
+            "name": "Production Variance",
+            "expression": "SUMX ( fact_production, fact_production[mat_price_var] + fact_production[mat_usage_var] + fact_production[lab_rate_var] + fact_production[lab_eff_var] + fact_production[oh_eff_var] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "283b8937-7713-5e2c-9cd2-505678d460dd"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": "DIVIDE ( [Revenue] - [Std COGS] - [Production Variance], [Revenue] )",
+            "formatString": "0.0%",
+            "displayFolder": "Production and margin",
+            "lineageTag": "bae8f12f-9f0e-5578-b034-bcc3165fd4f0"
+          },
+          {
+            "name": "Contribution %",
+            "expression": "DIVIDE ( [Revenue] - [Std COGS], [Revenue] )",
+            "formatString": "0.0%",
+            "displayFolder": "Sales",
+            "lineageTag": "e6f0b305-c910-5030-9e19-9a71e849b0e2"
+          },
+          {
+            "name": "Opex",
+            "expression": "SUM ( fact_opex[actual] )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "9e66020b-d9d2-5696-a2ba-3f61f391e0bb"
+          },
+          {
+            "name": "Budget Opex",
+            "expression": "CALCULATE ( SUM ( fact_opex[budget] ), KEEPFILTERS ( dim_month[is_actual] = 1 ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "4b2c5f79-b351-528e-9d40-556de73a295c"
+          },
+          {
+            "name": "EBITDA",
+            "expression": "[Revenue] - [Std COGS] - [Production Variance] - [Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "a13a612c-af30-5e70-b5a0-689c63940a8d"
+          },
+          {
+            "name": "Budget EBITDA",
+            "expression": "[Budget Revenue] - [Budget COGS] - [Budget Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "d905309c-abb4-5d28-bf7c-45fa1a314f5f"
+          },
+          {
+            "name": "EBITDA vs Budget",
+            "expression": "SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Budget Revenue] ) ), [EBITDA] - [Budget EBITDA] )",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Results",
+            "lineageTag": "0bcef3d3-a07c-5cfb-9a7e-723098bc2809"
+          },
+          {
+            "name": "EBITDA %",
+            "expression": "DIVIDE ( [EBITDA], [Revenue] )",
+            "formatString": "0.0%",
+            "displayFolder": "Results",
+            "lineageTag": "7cc984a9-2253-5048-b7eb-863672bb72ca"
+          },
+          {
+            "name": "Inventory Value",
+            "expression": "CALCULATE ( SUM ( fact_inventory[closing_value] ), LASTNONBLANK ( dim_month[month_end], CALCULATE ( SUM ( fact_inventory[closing_value] ) ) ) )",
+            "formatString": "#,0",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "13664f5c-1272-5c7b-957b-232cdc506ffe"
+          },
+          {
+            "name": "Revenue LY",
+            "expression": [
+              "SUMX (",
+              "    SUMMARIZE ( FILTER ( dim_month, dim_month[is_actual] = 1 ), dim_month[year], dim_month[month_no] ),",
+              "    VAR y = dim_month[year]",
+              "    VAR m = dim_month[month_no]",
+              "    RETURN CALCULATE ( [Revenue], REMOVEFILTERS ( dim_month ), dim_month[year] = y - 1, dim_month[month_no] = m )",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "lineageTag": "52df039d-d1a4-5c02-aa39-2655fa117bb3"
+          },
+          {
+            "name": "Revenue vs LY %",
+            "expression": "DIVIDE ( SUMX ( FILTER ( VALUES ( dim_month[month] ), NOT ISBLANK ( [Revenue LY] ) ), [Revenue] ), [Revenue LY] ) - 1",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales",
+            "lineageTag": "0f734a6a-cea6-5635-bcdc-9138468b0b76"
+          },
+          {
+            "name": "EBITDA vs Budget YTD",
+            "expression": [
+              "VAR y = MAX ( dim_month[year] )",
+              "VAR m = MAX ( dim_month[month_no] )",
+              "RETURN IF ( NOT ISBLANK ( [EBITDA vs Budget] ), CALCULATE ( [EBITDA vs Budget], REMOVEFILTERS ( dim_month ), dim_month[year] = y, dim_month[month_no] <= m ) )"
+            ],
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Results",
+            "lineageTag": "bc5ab06b-a2f5-5388-94f7-e315643b3fec"
+          },
+          {
+            "name": "Average Discount %",
+            "expression": "1 - DIVIDE ( SUM ( fact_sales[revenue] ), SUM ( fact_sales[list_value] ) )",
+            "formatString": "0.0%",
+            "displayFolder": "Sales",
+            "lineageTag": "186d8367-62ad-5fb8-989a-9e6cf45b72c6"
+          },
+          {
+            "name": "Average Discount LY %",
+            "expression": [
+              "VAR y = MAX ( dim_month[year] )",
+              "RETURN CALCULATE ( [Average Discount %], REMOVEFILTERS ( dim_month ), dim_month[year] = y - 1, dim_month[month_no] <= 9 )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Sales",
+            "lineageTag": "f98b1830-02ba-5d68-9d80-f1186c0e3d23"
+          },
+          {
+            "name": "Products Furthest Below Budget",
+            "expression": "IF ( RANKX ( ALLSELECTED ( dim_product[name] ), [Revenue vs Budget], , ASC ) <= 8, [Revenue vs Budget] )",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Sales",
+            "lineageTag": "d8d2a355-1ec6-5999-b214-5cd829ed8883"
+          },
+          {
+            "name": "Material Price Variance",
+            "expression": "SUM ( fact_production[mat_price_var] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "df7f183b-6013-56cb-b1dc-b156558d3721"
+          },
+          {
+            "name": "Material Usage Variance",
+            "expression": "SUM ( fact_production[mat_usage_var] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "c7c4b5c2-e97f-567e-910b-1be6d69d48d2"
+          },
+          {
+            "name": "Labour Variance",
+            "expression": "SUM ( fact_production[lab_rate_var] ) + SUM ( fact_production[lab_eff_var] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "019c792c-8521-580e-a667-61cbff7951e9"
+          },
+          {
+            "name": "Overhead Variance",
+            "expression": "SUM ( fact_production[oh_eff_var] )",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "52ca83bc-d1e9-5ba4-a6dd-37863bb93039"
+          },
+          {
+            "name": "Other Production Variance",
+            "expression": "[Material Usage Variance] + [Labour Variance] + [Overhead Variance]",
+            "formatString": "#,0",
+            "displayFolder": "Production and margin",
+            "lineageTag": "df1f61a5-1bd6-5211-adc2-b70475f30b6c"
+          },
+          {
+            "name": "DSO",
+            "expression": "LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[dso_days] ) )",
+            "formatString": "0",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "114a6042-3275-5c19-96a9-dede4f0b4875"
+          },
+          {
+            "name": "DIO",
+            "expression": "LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[dio_days] ) )",
+            "formatString": "0",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "de6f0f1f-bec9-5cc5-8733-383e06b7ce18"
+          },
+          {
+            "name": "Overdue 60 Days %",
+            "expression": "LASTNONBLANKVALUE ( dim_month[month_end], SUM ( v_kpi_monthly[overdue_60_pct] ) ) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "5b7bd1f1-dbe6-53d2-940c-1c19f98ff738"
+          },
+          {
+            "name": "Months of Stock",
+            "expression": [
+              "VAR d = MAXX ( FILTER ( dim_month, dim_month[is_actual] = 1 ), dim_month[month_end] )",
+              "VAR units = CALCULATE ( SUM ( fact_inventory[closing_qty] ), REMOVEFILTERS ( dim_month ), dim_month[month_end] = d )",
+              "VAR sold = CALCULATE ( SUM ( fact_inventory[out_qty] ), REMOVEFILTERS ( dim_month ), dim_month[month_end] > EOMONTH ( d, -3 ), dim_month[month_end] <= d )",
+              "RETURN DIVIDE ( units, sold / 3 )"
+            ],
+            "formatString": "0.0",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "0de45f26-260e-5fff-9052-b01fd1f5d658"
+          },
+          {
+            "name": "Products With Most Months of Stock",
+            "expression": "IF ( RANKX ( ALLSELECTED ( dim_product[name] ), [Months of Stock], , DESC ) <= 8, [Months of Stock] )",
+            "formatString": "0.0",
+            "displayFolder": "Stock and customers",
+            "lineageTag": "675e11c4-186e-5e1c-bf31-3c31b5910265"
+          },
+          {
+            "name": "Lines Set Aside",
+            "expression": "COUNTROWS ( quarantine_sales )",
+            "formatString": "#,0",
+            "displayFolder": "Data quality",
+            "lineageTag": "5af03b58-1aa8-5115-bace-1c9ea8d97587"
+          },
+          {
+            "name": "Value Set Aside",
+            "expression": "SUM ( quarantine_sales[raw_value] )",
+            "formatString": "#,0",
+            "displayFolder": "Data quality",
+            "lineageTag": "7ca90f7b-f712-5d32-8fcf-f5e4b521264a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ Note = text ], { { \"This table only holds the formulas\" } } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "dd1fb915-3f37-52ff-a86e-c69c2bd6ae95",
+        "fromTable": "fact_sales",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "8189b661-474d-593a-a001-ec03f026867f",
+        "fromTable": "fact_budget",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "48628b34-675a-5031-9461-dd747809cf70",
+        "fromTable": "fact_production",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "9cd70422-a11a-542f-986b-f04cfb1addc4",
+        "fromTable": "fact_inventory",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "0b48f28e-7727-5fea-9955-15a9936fc7ce",
+        "fromTable": "fact_ar_ageing",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "60b19d98-e62c-5c58-b43b-d8f56086e7a2",
+        "fromTable": "fact_opex",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "a7ae714a-cf9c-51ed-9c2c-071556287cf0",
+        "fromTable": "v_kpi_monthly",
+        "fromColumn": "month",
+        "toTable": "dim_month",
+        "toColumn": "month"
+      },
+      {
+        "name": "69909e06-5983-54f3-99b5-c3141bc73234",
+        "fromTable": "fact_sales",
+        "fromColumn": "sku",
+        "toTable": "dim_product",
+        "toColumn": "sku"
+      },
+      {
+        "name": "84e2d563-7eaf-594e-a0c7-3753fe3630b4",
+        "fromTable": "fact_budget",
+        "fromColumn": "sku",
+        "toTable": "dim_product",
+        "toColumn": "sku"
+      },
+      {
+        "name": "f5848914-5615-56ee-8b8a-ee4c47865775",
+        "fromTable": "fact_production",
+        "fromColumn": "sku",
+        "toTable": "dim_product",
+        "toColumn": "sku"
+      },
+      {
+        "name": "75e2fae1-1825-59a6-b4b7-9c527513a58d",
+        "fromTable": "fact_inventory",
+        "fromColumn": "sku",
+        "toTable": "dim_product",
+        "toColumn": "sku"
+      },
+      {
+        "name": "0c294b5b-5c98-5b70-8b0b-a50875e87660",
+        "fromTable": "fact_sales",
+        "fromColumn": "channel",
+        "toTable": "dim_channel",
+        "toColumn": "channel"
+      },
+      {
+        "name": "439bbe7d-aead-5914-a658-ba55dd0ed694",
+        "fromTable": "fact_budget",
+        "fromColumn": "channel",
+        "toTable": "dim_channel",
+        "toColumn": "channel"
+      },
+      {
+        "name": "59374a72-ce87-5d54-b3d6-3a58a62f9c12",
+        "fromTable": "fact_sales",
+        "fromColumn": "customer_code",
+        "toTable": "dim_customer",
+        "toColumn": "customer_code"
+      },
+      {
+        "name": "81b2e6e4-ee31-5fba-a89f-5b1168372dfc",
+        "fromTable": "fact_ar_ageing",
+        "fromColumn": "customer_code",
+        "toTable": "dim_customer",
+        "toColumn": "customer_code"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "572534cd-4747-5427-8653-f7763064eceb",
+        "description": "Folder with the exported tables. It must end with a backslash.",
+        "expression": "\"C:\\Navaro\\data\\export\\\" meta [ IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true ]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"dim_month\", \"dim_product\", \"dim_customer\", \"dim_channel\", \"fact_sales\", \"fact_budget\", \"fact_production\", \"fact_inventory\", \"fact_ar_ageing\", \"fact_opex\", \"v_kpi_monthly\", \"etl_dq_log\", \"quarantine_sales\", \"_Measures\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Navaro_Theme.json",
+  "dataColors": [
+    "#88B7E5",
+    "#F38B71",
+    "#7FCFAF",
+    "#B9C0CF",
+    "#F9DB7A",
+    "#8E9BC9",
+    "#C9A6D6",
+    "#7A8093"
+  ],
+  "foreground": "#33384D",
+  "background": "#FFFFFF",
+  "tableAccent": "#F38B71",
+  "good": "#7FCFAF",
+  "neutral": "#F9DB7A",
+  "bad": "#F38B71",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Calibri",
+      "fontSize": 24,
+      "color": "#33384D"
+    },
+    "title": {
+      "fontFace": "Calibri",
+      "fontSize": 13,
+      "color": "#33384D"
+    },
+    "header": {
+      "fontFace": "Calibri",
+      "fontSize": 12,
+      "color": "#33384D"
+    },
+    "label": {
+      "fontFace": "Calibri",
+      "fontSize": 11,
+      "color": "#33384D"
+    }
+  }
+}

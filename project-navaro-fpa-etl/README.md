@@ -2,7 +2,7 @@
 
 Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, and the budget was EUR 4.44m. This project finds out where the other EUR 1.29m went, and whether there is enough cash for December.
 
-Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (3 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
+Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (4 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
 
 ## Main findings
 
@@ -37,6 +37,20 @@ python tests/audit_project.py
 
 This one builds everything again in two temporary folders, compares the results, and checks the figures in the one-pagers, the brochure, the presentation and this page. To repeat it more times, add for example `--runs 100`.
 
+## Power BI report
+
+![Summary page](powerbi/preview/1_Summary.png)
+
+The report has five pages: summary, sales, production and margin, stock and customers, data quality. The images in `powerbi/preview` were drawn with Python from the files of the report and are not screenshots of Power BI.
+
+To open it, you need Power BI Desktop on Windows:
+
+1. Download this folder and place it at `C:\Navaro`, because the report reads the tables from `C:\Navaro\data\export`.
+2. Open `powerbi\Navaro.pbip`. If an older version of Power BI does not open it, switch on "Power BI Project (.pbip)" in the preview features first.
+3. Select Refresh to load the data.
+
+For a different folder, change the parameter `DataFolder` under Transform data, Edit parameters. To get a single file, save the report as `.pbix`.
+
 ## Contents
 
 - `one_pager`, `brochure` and `deck`: the documents that present the results
@@ -44,13 +58,13 @@ This one builds everything again in two temporary folders, compares the results,
 - `src`: the Python steps
 - `sql`: the KPI queries
 - `docs`: requirements, user stories, KPI definitions, test results and two maps of the process from order to payment
-- `tests`: the acceptance tests, the audit and a check of the Power BI formulas
+- `tests`: the acceptance tests, the audit and a check of the Power BI files
 - `data`: source files and cleaned tables
-- `powerbi`: formulas only, without a report
+- `powerbi`: the report (`Navaro.pbip`), its formulas and a preview of the pages
 
 ## Limitations
 
-The workbook was calculated in LibreOffice and has not yet been tested in desktop Excel. The Power BI report has not been built. Its formulas give the right results when they are worked out again in Python, but that is not the same as a test in Power BI.
+The workbook was calculated in LibreOffice and has not yet been tested in desktop Excel. The Power BI report has not yet been opened in Power BI Desktop. Its formulas give the right results when they are worked out again in Python, and its files pass the checks of the Microsoft report tool, but that is not the same as a test in Power BI.
 
 EBITDA is approximate, because production overheads are counted at standard cost. The cash forecast depends on assumptions about payment times, purchases and tax, all listed in the workbook. The three hours a month mentioned in the process map are an estimate and have not been measured.
 
