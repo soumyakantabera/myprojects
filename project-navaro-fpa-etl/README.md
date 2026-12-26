@@ -2,7 +2,7 @@
 
 Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, and the budget was EUR 4.44m. This project finds out where the other EUR 1.29m went, and whether there is enough cash for December.
 
-Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (3 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
+Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (4 pages) and the [presentation](deck/Navaro_Deck.pdf) (17 slides) go further.
 
 ## Main findings
 
@@ -13,6 +13,20 @@ Supermarkets got an average discount of 26.6%, while the budget planned 24%. Thi
 Three products out of 30 make up 72% of the missing revenue. The company went on making and buying them at the usual rate, so their stock grew from EUR 198k to EUR 761k in a year. At the current pace it would take about 23 months to sell.
 
 In the cash forecast, December ends at EUR 533k against a minimum of EUR 1.00m. The extra month of salary, the VAT advance and a loan repayment all fall in that month. January is back above the minimum.
+
+## Method
+
+```mermaid
+flowchart LR
+    A[Sales, operations, budget] --> B[Python: read and clean]
+    B --> Q[Lines set aside]
+    B --> C[(SQLite)]
+    C --> D[SQL: margins, variances, stock]
+    D --> E[Excel workbook and checks]
+    D --> F[Power BI report]
+```
+
+The cash forecast uses Italian payment dates, including the extra month of salary in December [2] and the VAT advance [1].
 
 ## Data quality
 
@@ -54,7 +68,8 @@ For a different folder, change the parameter `DataFolder` under Transform data, 
 ## Contents
 
 - `one_pager`, `brochure` and `deck`: the documents that present the results
-- `excel`: the workbook, with the P&L, price and volume effects, production costs, stock, cash forecast, KPIs, checks and a month-end closing list
+- `excel`: `Navaro_Charts.xlsx` has the charts used in the documents. The main workbook has the P&L, price and volume effects, production costs, stock, cash forecast, KPIs, checks and a month-end closing list
+- `screenshots`: pictures of the workbook and the code, still to be added
 - `src`: the Python steps
 - `sql`: the KPI queries
 - `docs`: requirements, user stories, KPI definitions, test results and two maps of the process from order to payment
@@ -69,3 +84,8 @@ The workbook was calculated in LibreOffice and has not yet been tested in deskto
 EBITDA is approximate, because production overheads are counted at standard cost. The cash forecast depends on assumptions about payment times, purchases and tax, all listed in the workbook. The three hours a month mentioned in the process map are an estimate and have not been measured.
 
 The company and all its figures are made up.
+
+## References
+
+1. Guarasci, G. (2025, 27 December). [Calcolo e scadenza dell'acconto IVA 2025](https://www.informazionefiscale.it/Calcolo-acconto-IVA-metodo-storico). Informazione Fiscale, with reference to Agenzia delle Entrate, Resolution 157/E of 23 December 2004.
+2. Confcommercio. [CCNL Commercio: Contratto Collettivo Nazionale di Lavoro](https://www.confcommercio.it/approfondimenti/contratto-nazionale-commercio-terziario) (Terziario, Distribuzione e Servizi).

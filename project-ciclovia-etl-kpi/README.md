@@ -2,7 +2,7 @@
 
 Ciclovia is a made-up bike retailer with six shops in Lombardy and a web shop. The tills, the web shop and the weather data come in different formats and don't agree with each other. Python and SQL turn them into one set of figures by shop, channel and product.
 
-Start with the [one-pager](one_pager/Ciclovia_One_Pager.pdf), or the [brochure](brochure/Ciclovia_Brochure.pdf) if you have five minutes. For the [dashboard](dashboard/Ciclovia_Dashboard.html), download the file and open it in a browser. It works offline.
+Start with the [one-pager](one_pager/Ciclovia_One_Pager.pdf), or the [brochure](brochure/Ciclovia_Brochure.pdf) if you have five minutes. The [presentation](deck/Ciclovia_Deck.pdf) has 14 slides. For the [dashboard](dashboard/Ciclovia_Dashboard.html), download the file and open it in a browser. It works offline.
 
 ## Main findings
 
@@ -11,6 +11,18 @@ Net sales increased from EUR 12.33m to EUR 12.97m, a growth of 5.2%. Five of the
 The web shop grew by 10.6%, but it is less profitable than the shops. Its gross margin is 29%, compared with 37% in the shops, and customers return about 10% of what they buy. Among the products, sales of e-bikes increased by 10.9% and sales of traditional bikes decreased by 3.2%.
 
 On Saturday 7 June 2025 the Monza shop sold only 35% of its usual amount. There was very little rain and it was not a public holiday. Nothing in the data explains it. Someone has to ask the shop.
+
+## Method
+
+```mermaid
+flowchart LR
+    A[Till files, web orders] --> B[Python: read and clean]
+    W[Daily weather] --> B
+    B --> C[(SQLite)]
+    C --> D[Twelve checks]
+    D --> E[SQL: metrics]
+    E --> F[Dashboard and tables]
+```
 
 ## Notes on the method
 
@@ -34,7 +46,9 @@ To get the figures above, set `CICLOVIA_OFFLINE=1` first so it uses the saved we
 
 ## Contents
 
-- `one_pager`, `brochure` and `dashboard`: the documents that present the results
+- `one_pager`, `brochure`, `deck` and `dashboard`: the documents that present the results
+- `charts`: the charts used in the documents, drawn by `src/make_charts.py`
+- `screenshots`: pictures of the dashboard and the code, still to be added
 - `src`: the Python steps, with the business rules in `config.py`
 - `sql`: tables, metrics and some additional queries
 - `docs`: requirements, metric definitions, field mapping and test results
@@ -46,4 +60,9 @@ To get the figures above, set `CICLOVIA_OFFLINE=1` first so it uses the saved we
 
 In the saved weather data, Bergamo and Como use the weather recorded in Milan. A complete run with live weather has not been done yet. The hours saved that are mentioned in `docs` are estimates and have not been measured.
 
-The company and its sales are made up. The weather data is real and comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+The company and its sales are made up. The weather data is real and comes from Open-Meteo.
+
+## References
+
+1. Zippenfenig, P. (2023). Open-Meteo.com Weather API [Computer software]. Zenodo. [doi.org/10.5281/zenodo.7970649](https://doi.org/10.5281/zenodo.7970649)
+2. Open-Meteo. [Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): daily precipitation for Milan, Monza and Brescia. Licence CC BY 4.0.
