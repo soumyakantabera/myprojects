@@ -4,8 +4,8 @@ Fictional company, synthetic data. Run each test after the build; write PASS or 
 
 | # | Test | How | Expected result | Result |
 |---|---|---|---|---|
-| 1 | First full refresh | Data > Refresh All with all files in place | Checks 1, 3-7 = OK; check 2 = CHECK (account 620950 is not mapped yet) | |
-| 2 | Fix the unmapped account | Add 620950, Fee selezione personale, Recruiting fees, Other opex, 5 to tMapAccounts; Refresh All | Check 2 = OK; FY Other opex rises from EUR 2,416,945 to EUR 2,486,281 (+EUR 69,336) | |
+| 1 | First full refresh | Data > Refresh All with all files in place | Checks 1-7 = OK | |
+| 2 | Unmapped account caught | Delete the row 620950 from tMapAccounts; Refresh All; then add it back (620950, Fee selezione personale, Recruiting fees, Other opex, 5) and refresh again | Check 2 = CHECK and FY Other opex = EUR 2,416,945; then check 2 = OK and EUR 2,486,281 | |
 | 3 | Duplicate file ignored | Look at qFiles | "GL_export_2025-03 (1).csv" shows Used = FALSE; check 1 stays OK | |
 | 4 | Missing month caught | Move GL_export_2025-10.csv out of the folder; Refresh All | Check 1 = CHECK for 2025-10 (0 rows vs 51.0 in the ERP control totals); put it back | |
 | 5 | Month selector | Selected_Month = 2025-09 | Revenue YTD EUR 13,401,207 vs EUR 13,579,861; EBITDA YTD EUR 1,801,759 vs EUR 2,094,954; FX effect EUR -58,245; K11 EUR 2,472,295 | |
