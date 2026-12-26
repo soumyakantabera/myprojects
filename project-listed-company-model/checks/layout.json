@@ -2,13 +2,10 @@
  "control": {
   "Company_Name": "C5",
   "Ticker": "C6",
-  "Index_Ticker": "C7",
   "Currency": "C8",
   "Units": "C9",
   "Last_FY": "C10",
   "Valuation_Date": "C11",
-  "Price_Start": "C12",
-  "Data_Source": "C13",
   "Scenario": "C14",
   "Rf": "C22",
   "ERP": "C23",
@@ -89,11 +86,9 @@
    "ccy": "O"
   },
   "PR0": 50,
-  "NPEERS": 5,
-  "PX0": 59,
-  "NPX": 157
+  "NPEERS": 5
  },
- "tie_status": "AR_Tieout!L5:L12",
+ "tie_status": "Report_Check!L5:L12",
  "ratios": {},
  "drivers": {
   "g": {
@@ -216,7 +211,7 @@
   "ccc_fy0",
   "rev_cagr",
   "peer_median_ev_ebitda",
-  "beta_reg",
+  "beta_ind",
   "wacc",
   "rev_fy5",
   "ebitda_fy5",
@@ -250,7 +245,7 @@
   "ccc_fy0": "Ratios_Peers!I23",
   "rev_cagr": "Ratios_Peers!I32",
   "peer_median_ev_ebitda": "Ratios_Peers!G44",
-  "beta_reg": "Beta!C5",
+  "beta_ind": "Beta!C5",
   "wacc": "Valuation!C26",
   "rev_fy5": "Forecast!K63",
   "ebitda_fy5": "Forecast!K64",
@@ -360,5 +355,6 @@
   "cons_rev1",
   "cons_ebitda1",
   "cons_ni1"
- ]
+ ],
+ "beta_unlevered": "C6"
 }

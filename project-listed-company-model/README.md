@@ -1,96 +1,101 @@
-# Listed company model (draft)
+# Interpump: debt, forecast and value
 
-An Excel model for one listed Italian company: financial statements, comparison with five peers, a five-year forecast and a valuation. The company is Interpump Group, compared with Bucher, Alfa Laval, GEA, Aalberts and Sulzer. **The workbook is ready, but has no market data in it yet.** The documents show the published results for 2023 to 2025. The peers, the forecast and the value per share are still to be added.
+Interpump Group makes high-pressure pumps and hydraulic parts and is listed in Milan. Can it carry its debt, how does it compare with five peers, and what is a share worth?
 
-Project question: can Interpump carry its debt, how does it compare with five peers, and what is a share worth?
+The debt is easy to carry: 0.6 times EBITDA at the end of 2025. Interpump also has the highest margin of the six companies. The value per share is less clear. My forecast gives EUR 31.0, the multiples of the peers give EUR 47 to 54, and the price was EUR 41.54 on 23 December 2026.
 
 Documents: [one-pager](one_pager/Interpump_One_Pager.pdf), [brochure](brochure/Interpump_Brochure.pdf), [presentation](deck/Interpump_Deck.pdf)
 
-## Published results
+## Main figures
 
 | EUR million | 2023 | 2024 | 2025 |
 |---|---|---|---|
 | Revenue | 2,240.0 | 2,078.4 | 2,070.7 |
-| EBITDA | 536.7 | 456.2 | 462.0 |
+| EBITDA | 536.7 | 456.6 | 462.0 |
 | Net profit | 277.5 | 228.5 | 209.7 |
 | Net debt | 486.5 | 409.0 | 291.1 |
 
-Source: Interpump [1, 2]. In 2025 sales were flat and net debt fell to 0.6 times EBITDA.
+Source: Interpump [1, 2].
+
+| Company | EBITDA margin | Sales growth a year, 2023 to 2025 | EV/EBITDA |
+|---|---|---|---|
+| Interpump | 22.3% | -3.9% | 10.4 |
+| Alfa Laval | 20.5% | +4.7% | 16.8 |
+| Aalberts | 17.1% | -3.6% | 10.3 |
+| Sulzer | 15.6% | +4.1% | 11.8 |
+| GEA | 15.6% | +1.1% | 13.3 |
+| Bucher | 12.8% | -9.7% | 7.7 |
+
+Reported EBITDA, with one-off items included [5]. Prices of 23 December 2026 [6].
+
+| Scenario | EBITDA 2030, EUR million | Value per share, EUR |
+|---|---|---|
+| Upside | 619 | 34.3 |
+| Base | 553 | 31.0 |
+| Downside | 445 | 25.6 |
 
 ## Method
 
 ```mermaid
 flowchart LR
-    A[FactSet] --> B[Excel: load and save a copy]
-    R[Annual report] --> C[Check eight lines]
-    B --> C
-    C --> D[Reclassified accounts and peers]
+    A[Annual reports] --> B[Excel: Data]
+    P[Prices, ECB, Damodaran] --> B
+    B --> C[Eight totals against the report]
+    C --> D[Accounts and peers]
     D --> E[Forecast, three scenarios]
     E --> F[Value per share]
     F --> G[Python: second calculation]
 ```
 
-## What the model covers
+Every number on the `Data` sheet has the page it comes from. The addresses of all the documents are on the `Sources` sheet.
 
-- Italian reclassified statements (invested capital, net financial position, equity)
-- Ratios against five peers
-- Forecast for five years in three scenarios
-- WACC, DCF and comparable companies
-- Checks in Excel, plus a second calculation in Python
+**Risk-free rate.** The Italian ten-year bond paid 4.5% in November 2026 [8]. Part of that is the risk of Italy, which is also in the risk premium [7]. Taking it off the bond yield avoids counting it twice. It lowers the cost of capital from about 11.2% to 9.6%. Interpump used 9.12% in its own impairment test [1].
 
-To see how it looks when filled in, open `example/TESTCO_filled_example.xlsx`. TESTCO is a made-up company.
+**Beta.** The average of 210 European machinery companies [7], adjusted to the debt of Interpump.
 
-## How to load the data
-
-1. Open `excel/P2_Interpump_START.xlsx` in desktop Excel with FactSet, and save it straight away as `excel/P2_Interpump.xlsm`. Git ignores that name, so licensed data stays private.
-2. Press Refresh on the FactSet ribbon. The formulas are already in place. Column I of `FactSet_Codes` shows any code that returns nothing.
-3. If the connection test in `FactSet_Codes` D49 shows `#NAME?`, import `vba/P2Macros.bas` and run `LoadFactSetFormulas`.
-4. Run `TakeSnapshot`, then type the annual report figures on `AR_Tieout`.
-5. Replace everything marked STARTER on `Control` and `Forecast`. Those are placeholders, not a view on the company.
-
-## How to run the Python check
+## How to run it
 
 ```
 pip install -r requirements.txt
-python checks/p2_check.py example/TESTCO_filled_example.xlsx
+python checks/p2_check.py excel/Interpump_Model.xlsx
+python checks/make_charts.py
 ```
 
-With the example, all 32 values agree.
-
-To draw the charts, run `python checks/make_charts.py` with the filled workbook. It also works with the example.
+The first script works out 32 results a second time, and all of them agree. The second draws the charts. After a change in the workbook, save it in Excel before running them.
 
 ## Screenshots
 
 ![Control sheet](screenshots/1_control.png)
 
-All of them, with the list of what is still missing, are in [screenshots](screenshots/README.md).
+All of them are in [screenshots](screenshots/README.md).
 
 ## Contents
 
-- `excel`: the Interpump workbook and the empty model for any company
-- `example`: the same model filled in for TESTCO
-- `vba`: macros to load the FactSet formulas, save a copy of the data and run the Python check
-- `powerquery`: loads the Python results into the workbook
-- `checks`: the Python check and the script that draws the charts
+- `excel`: the model
 - `one_pager`, `brochure` and `deck`: the documents
+- `charts`: the charts used in the documents, drawn by `checks/make_charts.py`
 - `screenshots`: pictures of the workbook and the code, still to be added
-
-The workbook finds the Python results by itself when it is saved in the `excel` folder. If it doesn't, type the path in cell C41 of the `Control` sheet.
-
-## Valuation date
-
-The DCF is worked out at the end of the last full fiscal year, then rolled forward to the valuation date at the cost of equity. Dividends paid in between are not deducted, so the value is slightly high.
+- `checks`: the Python check and the script for the charts
+- `powerquery`: loads the Python results into the `Checks` sheet
+- `vba`: a macro that runs the Python check from Excel
 
 ## Limitations
 
-The macros, the Power Query file and the FactSet formulas have not been tested, because they need desktop Excel and a FactSet login. The FactSet codes are likely codes, still to be confirmed. The template was generated with an AI assistant.
+- The assumptions of the forecast are mine. The reason for each one is on the `Forecast` sheet.
+- New acquisitions and share buybacks are not in the forecast, so its net debt falls faster than in reality.
+- Dividends paid in 2026 are not taken off the value per share, so it is slightly high.
+- The macro and the Power Query file have not been tested in desktop Excel yet.
+- The template of the workbook was generated with an AI assistant.
 
-FactSet data is licensed, so a filled workbook will not be published here. This is a learning exercise and not investment advice.
+This is a learning exercise and not investment advice.
 
 ## References
 
-1. Interpump Group S.p.A. (2026, 20 March). Approval of the 2025 consolidated financial statements. <https://www.emarketstorage.it/sites/default/files/comunicati/2026-03/20260320_179388.pdf>
+1. Interpump Group S.p.A. (2026). Annual Financial Report 2025. <https://interpumpgroup.it/sites/default/files/documents/ip_annual_report_2025_30_april_2026.pdf>
 2. Interpump Group S.p.A. (2024). Annual Financial Report at 31 December 2023. <https://www.interpumpgroup.it/sites/default/files/documents/ip_annual_report_2023_15_april_2024.pdf>
-3. Damodaran, A. (2026, 5 January). Country default spreads and risk premiums. NYU Stern. <https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html>
-4. European Central Bank. Long-term interest rate statistics for EU Member States. <https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/long_term_interest_rates/html/index.en.html>
-5. Interpump Group S.p.A. (2026). Annual Financial Report 2025. <https://interpumpgroup.it/sites/default/files/documents/ip_annual_report_2025_30_april_2026.pdf>
+3. Interpump Group S.p.A. (2026, 20 March). Approval of the 2025 consolidated financial statements, with the 2028 targets. <https://www.emarketstorage.it/sites/default/files/comunicati/2026-03/20260320_179388.pdf>
+4. Interpump Group S.p.A. (2026, 13 November). Third quarter 2026 results. <https://www.interpumpgroup.it/sites/default/files/documents/ip_2026_3q_presentation.pdf>
+5. Annual reports 2025 of Bucher Industries, Alfa Laval, GEA Group, Aalberts and Sulzer. Addresses and pages are in the Sources sheet of the workbook.
+6. Closing prices of 23 December 2026 from Borsa Italiana, SIX Swiss Exchange, Xetra and Euronext. Alfa Laval from Swedbank Aktiellt.
+7. Damodaran, A. (2026, January). Country risk premiums, and betas by industry for Western Europe. NYU Stern. <https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html>
+8. European Central Bank. Long-term interest rate for Italy, November 2026. <https://data.ecb.europa.eu/data/datasets/IRS>
