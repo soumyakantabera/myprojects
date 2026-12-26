@@ -3,6 +3,7 @@ Run after saving the workbook in Excel:   python checks/p2_check.py excel/P2_You
 Writes checks/python_results.csv (load it into the Checks sheet: Data > Refresh All) and checks/python_report.md.
 Exit code 0 = Python agrees with every Excel number it can read; 1 = at least one difference."""
 import csv, json, sys
+from datetime import datetime
 from pathlib import Path
 from statistics import median
 import numpy as np
@@ -128,9 +129,11 @@ def run(path):
         disc = [t + 1 - (0.5 if ctl["Mid_Year"] == "Yes" else 0) for t in range(5)]
         pv_fcff = sum(c / (1 + wacc) ** d for c, d in zip(fcff, disc))
         if tg is not None and wacc > tg:
-            pv_tv = fcff[-1] * (1 + tg) / (wacc - tg) / (1 + wacc) ** 5
+            pv_tv = fcff[-1] * (1 + tg) / (wacc - tg) / (1 + wacc) ** disc[-1]      # same timing as the last cash flow
             ev = pv_fcff + pv_tv
-            vps = (ev - nfp[2] - f["mino"][2] - debt_like) / shares if shares > 0 else None
+            vd, fy = ctl["Valuation_Date"], ctl["Last_FY"]                       # roll the equity value from FY0 year end to the valuation date
+            roll = 0.0 if blank(vd) or blank(fy) else max(0.0, (vd - datetime(int(fy), 12, 31)).days / 365)
+            vps = (ev - nfp[2] - f["mino"][2] - debt_like) * (1 + ke) ** roll / shares if shares > 0 else None
             upside = vps / price - 1 if vps is not None and price > 0 else None
     out.update({"pv_fcff": pv_fcff, "pv_tv": pv_tv, "ev_dcf": ev, "vps_dcf": vps})
     out["vps_ev_ebitda"] = (med_evm * ebitda0 - nfp[2] - f["mino"][2] - debt_like) / shares if med_evm is not None and ebitda0 > 0 and shares > 0 else None
