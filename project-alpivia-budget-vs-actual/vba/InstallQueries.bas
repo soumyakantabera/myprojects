@@ -1,7 +1,7 @@
 Attribute VB_Name = "InstallQueries"
 Option Explicit
 ' Backup only. Alpivia_BvA_Pack.xlsm already contains the queries.
-' Use this if Excel ever loses them, or if you start again from the STARTER file.
+' Use this only if Excel ever loses them.
 ' It turns on "Ignore the Privacy Levels" for this workbook, adds queries 01 to 15,
 ' loads the seven result tables, and compares the row counts with what they should be.
 ' Running it twice is safe: existing tables are refreshed, not rebuilt.
