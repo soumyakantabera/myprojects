@@ -1,0 +1,7 @@
+# licensed data: never publish a filled workbook
+*.xlsm
+excel/*
+!excel/P2_Company_Model_SKELETON.xlsx
+checks/python_results.csv
+checks/python_report.md
+__pycache__/
