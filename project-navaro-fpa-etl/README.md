@@ -2,7 +2,7 @@
 
 Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, and the budget was EUR 4.44m. This project finds out where the other EUR 1.29m went, and whether there is enough cash for December.
 
-Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (4 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
+Start with the [one-pager](one_pager/Navaro_One_Pager.pdf), also [in Italian](one_pager/Navaro_One_Pager_IT.pdf). The [brochure](brochure/Navaro_Brochure.pdf) (3 pages) and the [presentation](deck/Navaro_Deck.pdf) (13 slides) go further.
 
 ## Main findings
 
@@ -64,7 +64,7 @@ For a different folder, change the parameter `DataFolder` under Transform data, 
 
 ## Limitations
 
-The workbook was calculated in LibreOffice and has not yet been tested in desktop Excel. The Power BI report has not yet been opened in Power BI Desktop. Its formulas give the right results when they are worked out again in Python, and its files pass the checks of the Microsoft report tool, but that is not the same as a test in Power BI.
+The workbook was calculated in LibreOffice and has not yet been tested in desktop Excel. The Power BI report has not yet been opened in Power BI Desktop. Its formulas give the right results when they are worked out again in Python, and its files pass the checks of the Microsoft report tool, but that is not the same as a test in Power BI. The list of what is left to check is in [TODO.md](TODO.md).
 
 EBITDA is approximate, because production overheads are counted at standard cost. The cash forecast depends on assumptions about payment times, purchases and tax, all listed in the workbook. The three hours a month mentioned in the process map are an estimate and have not been measured.
 

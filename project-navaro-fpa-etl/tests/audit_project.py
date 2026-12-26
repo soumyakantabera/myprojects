@@ -12,7 +12,7 @@ import openpyxl, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED_MD = ("key_numbers.md", "kpi_dictionary.md", "requirements.md", "user_stories.md", "uat_results.md")
-REPORTS = {"one_pager/Navaro_One_Pager.docx": 1, "one_pager/Navaro_One_Pager_IT.docx": 1, "brochure/Navaro_Brochure.docx": 4, "deck/Navaro_Deck.pptx": 13}
+REPORTS = {"one_pager/Navaro_One_Pager.docx": 1, "one_pager/Navaro_One_Pager_IT.docx": 1, "brochure/Navaro_Brochure.docx": 3, "deck/Navaro_Deck.pptx": 13}
 UNTESTED = re.compile(r"Power BI report has not (yet )?been opened|report Power BI non è ancora stato aperto|not been tested in Power BI")
 TESTED = re.compile(r"(Power BI report|report Power BI) (is|has been|was|è)\b|opens in Power BI|tested in Power BI Desktop and", re.I)
 DASH = re.compile("[" + chr(0x2013) + chr(0x2014) + "]")
