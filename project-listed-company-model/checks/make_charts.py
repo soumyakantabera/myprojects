@@ -1,6 +1,6 @@
 """Draws the six charts used in the one-pager, the brochure and the presentation.
 
-Save the workbook in Excel first, then:   python checks/make_charts.py excel/P2_Interpump.xlsm
+Save the workbook in Excel first, then:   python checks/make_charts.py
 The pictures are saved in the charts folder. It needs matplotlib:  pip install matplotlib
 """
 import sys
@@ -12,7 +12,7 @@ from matplotlib import font_manager
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "excel" / "P2_Interpump.xlsm"
+BOOK = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "excel" / "Interpump_Model.xlsx"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "charts"
 GREY, BLUE, RED, GREEN, DARK = "#BFC5D2", "#85B4E3", "#F28B71", "#7FCBAC", "#33384D"
 INSTALLED = {f.name for f in font_manager.fontManager.ttflist}
@@ -33,7 +33,7 @@ def columns(name, labels, values, tops, colour, size):
 
 years = row("Financials", "G5:I5"); revenue = row("Financials", "G6:I6")
 if not ok(revenue) or not revenue[2]:
-    sys.exit("The workbook has no data yet. Load FactSet, save the file in Excel and run this again.")
+    sys.exit("The workbook has no saved results. Open it in Excel, save it and run this again.")
 
 margin = row("Ratios_Peers", "G6:I6")
 columns("1_revenue_and_margin", years, revenue, [f"{r:,.0f}\nEBITDA margin {m:.1%}" for r, m in zip(revenue, margin)], BLUE, (12, 4.5))
@@ -41,9 +41,9 @@ columns("1_revenue_and_margin", years, revenue, [f"{r:,.0f}\nEBITDA margin {m:.1
 debt, times = row("Reclassified", "G13:I13"), row("Ratios_Peers", "G13:I13")
 columns("2_net_debt", years, debt, [f"{d:,.0f}\n{t:.1f}x EBITDA" for d, t in zip(debt, times)], GREEN, (8, 4.9))
 
-peers = [(n, v) for n, v in zip(col("Ratios_Peers", "D37:D42"), col("Ratios_Peers", "J37:J42")) if isinstance(v, (int, float))]
+peers = [(n, v) for n, v in zip([*col("Ratios_Peers", "D37:D41"), "Interpump"], col("Ratios_Peers", "J37:J42")) if isinstance(v, (int, float))]
 if len(peers) > 1:
-    company = wb["Ratios_Peers"]["D42"].value; peers.sort(key=lambda p: -p[1])
+    company = "Interpump"; peers.sort(key=lambda p: -p[1])
     fig, ax = plt.subplots(figsize=(9, 5.5)); b = ax.barh([p[0] for p in peers], [p[1] for p in peers], color=[BLUE if p[0] == company else GREY for p in peers])
     ax.bar_label(b, labels=[f"{p[1]:.1%}" for p in peers], padding=4); ax.invert_yaxis(); ax.set_xticks([]); ax.spines["bottom"].set_visible(False); ax.tick_params(length=0); ax.margins(x=0.12)
     save(fig, "3_margin_against_peers")
@@ -64,14 +64,16 @@ if ok([start] + sum(growth.values(), []) + sum(rate.values(), [])):
     ax.set_xticks(x); ax.set_yticks([]); ax.tick_params(length=0); ax.set_xlim(x[0] - 0.3, x[-1] + 1.4); ax.margins(y=0.2); save(fig, "4_forecast")
 else: skip("4_forecast")
 
-pairs = [(a, b) for a, b in zip(col("Beta", "F15:F170"), col("Beta", "E15:E170")) if ok([a, b])]
-if len(pairs) >= 20:
-    px, py = zip(*pairs); beta = wb["Beta"]["C5"].value; base = sum(py) / len(py) - beta * sum(px) / len(px)
-    fig, ax = plt.subplots(figsize=(8, 5)); ax.scatter([v * 100 for v in px], [v * 100 for v in py], s=22, color=BLUE)
-    ends = [min(px), max(px)]; ax.plot([v * 100 for v in ends], [(base + beta * v) * 100 for v in ends], color=RED, lw=2.5)
-    ax.set_xlabel("Weekly return of the index, %"); ax.set_ylabel("Weekly return of the share, %"); ax.spines["left"].set_visible(True)
-    ax.text(0.03, 0.95, f"Beta {beta:.2f}", transform=ax.transAxes, va="top", fontsize=16, fontweight="bold", color=DARK); save(fig, "5_beta")
-else: skip("5_beta")
+V = wb["Valuation"]; rf, erp, beta, ke, kd, wacc = (V[c].value for c in ("C14", "C15", "C18", "C20", "C23", "C26"))
+if ok([rf, erp, beta, ke, kd, wacc]):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.bar(0, rf * 100, 0.6, color=GREY); ax.bar(0, beta * erp * 100, 0.6, bottom=rf * 100, color=BLUE)
+    ax.text(0, rf * 50, f"Risk-free rate {rf:.1%}", ha="center", va="center"); ax.text(0, (rf + beta * erp / 2) * 100, f"Beta {beta:.2f} x\nrisk premium {erp:.2%}", ha="center", va="center")
+    for x, v, colour in ((1, kd, RED), (2, wacc, GREEN)): ax.bar(x, v * 100, 0.6, color=colour)
+    for x, v in ((0, ke), (1, kd), (2, wacc)): ax.text(x, v * 100 + 0.15, f"{v:.1%}", ha="center", va="bottom", fontsize=16, fontweight="bold", color=DARK)
+    ax.set_xticks([0, 1, 2], ["Cost of equity", "Cost of debt\nafter tax", "Cost of capital\n(WACC)"]); ax.set_yticks([]); ax.tick_params(length=0); ax.axhline(0, color="#8A94A6", lw=0.8); ax.margins(y=0.12)
+    save(fig, "5_cost_of_capital")
+else: skip("5_cost_of_capital")
 
 ranges = [(n.replace("+/-", "±"), a, b) for n, a, b in ((r[0].value, r[1].value, r[2].value) for r in wb["Valuation"]["B68:D72"]) if ok([a, b])]
 price = wb["Valuation"]["C46"].value

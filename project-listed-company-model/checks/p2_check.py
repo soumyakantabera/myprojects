@@ -1,7 +1,7 @@
-"""P2 check layer: recomputes the key numbers of the Excel model on its own, from the model's inputs only.
-Run after saving the workbook in Excel:   python checks/p2_check.py excel/P2_YourCompany.xlsx
-Writes checks/python_results.csv (load it into the Checks sheet: Data > Refresh All) and checks/python_report.md.
-Exit code 0 = Python agrees with every Excel number it can read; 1 = at least one difference."""
+"""Works out the main results of the Excel model a second time, from the typed numbers only.
+Save the workbook in Excel first, then:   python checks/p2_check.py excel/Interpump_Model.xlsx
+Writes checks/python_results.csv (the Checks sheet reads it: Data > Refresh All) and checks/python_report.md.
+Exit code 0 = Python agrees with every Excel number; 1 = at least one difference."""
 import csv, json, sys
 from datetime import datetime
 from pathlib import Path
@@ -76,22 +76,16 @@ def run(path):
     med_cagr = median(pcg) if pcg else None
     out["peer_median_ev_ebitda"] = med_evm
 
-    # beta from weekly prices
-    px0, n = LAY["data"]["PX0"], LAY["data"]["NPX"]
-    cp = [D[f"E{px0 + i}"].value for i in range(n)]; ix = [D[f"F{px0 + i}"].value for i in range(n)]
-    yr, xr = [], []
-    for i in range(1, n):
-        if all(isnum(v) for v in (cp[i], cp[i - 1], ix[i], ix[i - 1])) and cp[i - 1] != 0 and ix[i - 1] != 0:
-            yr.append(cp[i] / cp[i - 1] - 1); xr.append(ix[i] / ix[i - 1] - 1)
-    beta_reg = float(np.polyfit(xr, yr, 1)[0]) if len(xr) >= 2 and np.var(xr) > 0 else None
-    out["beta_reg"] = beta_reg
-
-    # WACC
+    # beta: industry average, adjusted to the debt of the company
     price, shares = num(mk["price"]), num(mk["shares"])
     mcap_c = price * shares if price > 0 and shares > 0 else None
+    bu = wb["Beta"][LAY["beta_unlevered"]].value
+    beta_ind = bu * (1 + (1 - tax_rate) * max(nfp[2], 0) / mcap_c) if isnum(bu) and mcap_c else None
+    out["beta_ind"] = beta_ind
+
+    # WACC
     meth = ctl["Beta_Method"]
-    if meth == "Regression": braw = beta_reg
-    elif meth == "FactSet": braw = num(mk["beta_fds"]) if num(mk["beta_fds"]) != 0 else None
+    if meth == "Industry": braw = beta_ind
     else: braw = num(ctl["Beta_Manual"]) if num(ctl["Beta_Manual"]) != 0 else None
     bused = None if braw is None else (0.67 * braw + 0.33 if ctl["Beta_Adjust"] == "Yes" else braw)
     ke = None if blank(ctl["Rf"]) or blank(ctl["ERP"]) or bused is None else num(ctl["Rf"]) + bused * num(ctl["ERP"]) + num(ctl["Size_Premium"])
@@ -200,7 +194,7 @@ def compare(wb, out):
     return rows, bad
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2: sys.exit("usage: python checks/p2_check.py excel/P2_YourCompany.xlsx")
+    if len(sys.argv) < 2: sys.exit("usage: python checks/p2_check.py excel/Interpump_Model.xlsx")
     wb, out = run(sys.argv[1])
     with open(HERE / "python_results.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["key", "num_value", "text_value"])
@@ -211,7 +205,7 @@ if __name__ == "__main__":
             else: w.writerow([k, repr(round(float(val), 10)), ""])
     rows, bad = compare(wb, out)
     fmt = lambda x: "" if x is None else (f"{x:,.4f}" if isnum(x) else str(x))
-    rep = ["# P2 check layer report", "", f"Workbook: {sys.argv[1]}", "", f"**{len(rows) - bad} of {len(rows)} agree** (Excel values as last saved).", "",
+    rep = ["# Python check", "", f"Workbook: {sys.argv[1]}", "", f"**{len(rows) - bad} of {len(rows)} agree** (Excel values as last saved).", "",
            "| Key | Python | Excel | Status |", "|---|---|---|---|"] + [f"| {k} | {fmt(p)} | {fmt(e)} | {s} |" for k, p, e, s in rows]
     (HERE / "python_report.md").write_text("\n".join(rep) + "\n")
     print(f"{len(rows) - bad}/{len(rows)} agree | results: checks/python_results.csv | report: checks/python_report.md")
