@@ -20,7 +20,7 @@ The page images in `powerbi/preview` are drawings made with Python. They go as s
 
 ## 3. Add them to the documents
 
-The Word and PowerPoint files have a grey box for each chart and screenshot. The PDFs still show the old charts and have no boxes.
+The Word and PowerPoint files have a grey box for each chart and screenshot. The PDFs show the same boxes until they are exported again.
 
 - [ ] Charts: open `excel/Navaro_Charts.xlsx`, copy the chart with the number written in the box, and paste it in.
 - [ ] Screenshots: save them with the file name written in the box, then insert them.

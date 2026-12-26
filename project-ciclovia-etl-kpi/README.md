@@ -2,7 +2,7 @@
 
 Ciclovia is a made-up bike retailer with six shops in Lombardy and a web shop. The tills, the web shop and the weather data come in different formats and don't agree with each other. Python and SQL turn them into one set of figures by shop, channel and product.
 
-Start with the [one-pager](one_pager/Ciclovia_One_Pager.pdf), or the [brochure](brochure/Ciclovia_Brochure.pdf) if you have five minutes. The [presentation](deck/Ciclovia_Deck.pdf) has 14 slides. For the [dashboard](dashboard/Ciclovia_Dashboard.html), download the file and open it in a browser. It works offline.
+Start with the [one-pager](one_pager/Ciclovia_One_Pager.pdf), or the [brochure](brochure/Ciclovia_Brochure.pdf) if you have five minutes. The [presentation](deck/Ciclovia_Deck.pdf) has 17 slides. For the [dashboard](dashboard/Ciclovia_Dashboard.html), download the file and open it in a browser. It works offline.
 
 ## Main findings
 
@@ -43,6 +43,14 @@ python tests/test_functional.py
 The process takes a few seconds. It carries out 12 checks on every run, and there are 18 separate tests.
 
 To get the figures above, set `CICLOVIA_OFFLINE=1` first so it uses the saved weather. Otherwise the script asks Open-Meteo, and falls back to the saved copy if that fails.
+
+## Screenshots
+
+![Dashboard](screenshots/1_dashboard.png)
+
+![SQL query](screenshots/3_sql_query.png)
+
+All of them are in [screenshots](screenshots/README.md).
 
 ## Contents
 
