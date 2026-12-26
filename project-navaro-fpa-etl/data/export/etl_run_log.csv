@@ -1,0 +1,13 @@
+step,rows_in,rows_out,note
+E extract erp_sales.csv,0,20370,
+E extract erp_operations.xlsx (6 sheets),0,20815,
+E extract finance_budget.xlsx (2 sheets),0,276,
+V clean sales,20370,20228,41 quarantined
+T fact_sales,20228,20228,
+T fact_budget (unpivot),180,1080,
+T fact_production (standard cost variances),420,420,
+T fact_inventory (roll-forward),30,630,30 SKUs x 21 months
+T fact_ar_ageing (open items at each month end),20036,3570,
+L load SQLite (12 tables),26181,26181,
+L run sql/kpi.sql (views),0,0,
+R reconcile,0,0,"{""source_raw"": 64803474.84, ""duplicates_removed"": 290080.45, ""quarantined"": 116548.56, ""warehouse"": 64396845.83, ""difference"": 0.0}"
