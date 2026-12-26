@@ -20,9 +20,11 @@ The page images in `powerbi/preview` are drawings made with Python. They go as s
 
 ## 3. Add them to the documents
 
-- [ ] One-pager, English and Italian: the Summary page, small, if everything still fits on one page.
-- [ ] Presentation: one slide with the Summary page and one with the Sales page.
-- [ ] Brochure: one page with all five.
+The Word and PowerPoint files have a grey box for each chart and screenshot. The PDFs still show the old charts and have no boxes.
+
+- [ ] Charts: open `excel/Navaro_Charts.xlsx`, copy the chart with the number written in the box, and paste it in.
+- [ ] Screenshots: save them with the file name written in the box, then insert them.
+- [ ] Check that the one-pagers still fit on one page, then save each file as PDF again.
 - [ ] README: say that the images are now real screenshots.
 - [ ] Take out the sentence that says the Power BI report has not yet been opened in Power BI Desktop. It is in the README, the one-pagers, the brochure and the presentation.
 - [ ] Update `tests/audit_project.py`, which looks for that sentence and counts the pages and slides.
