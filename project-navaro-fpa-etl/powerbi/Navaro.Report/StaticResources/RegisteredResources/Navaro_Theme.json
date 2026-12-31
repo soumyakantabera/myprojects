@@ -1,0 +1,41 @@
+{
+  "name": "Navaro_Theme.json",
+  "dataColors": [
+    "#2F6EB5",
+    "#AEB6C4",
+    "#3A9D78",
+    "#D65A4A",
+    "#2A8C93",
+    "#E0A33A",
+    "#5B6F9A",
+    "#8A94A6"
+  ],
+  "foreground": "#33384D",
+  "background": "#FFFFFF",
+  "tableAccent": "#F38B71",
+  "good": "#7FCFAF",
+  "neutral": "#F9DB7A",
+  "bad": "#F38B71",
+  "textClasses": {
+    "callout": {
+      "fontFace": "'IBM Plex Sans Condensed', 'Segoe UI', sans-serif",
+      "fontSize": 24,
+      "color": "#33384D"
+    },
+    "title": {
+      "fontFace": "'IBM Plex Sans Condensed', 'Segoe UI', sans-serif",
+      "fontSize": 13,
+      "color": "#33384D"
+    },
+    "header": {
+      "fontFace": "'IBM Plex Sans Condensed', 'Segoe UI', sans-serif",
+      "fontSize": 12,
+      "color": "#33384D"
+    },
+    "label": {
+      "fontFace": "'IBM Plex Sans Condensed', 'Segoe UI', sans-serif",
+      "fontSize": 11,
+      "color": "#33384D"
+    }
+  }
+}

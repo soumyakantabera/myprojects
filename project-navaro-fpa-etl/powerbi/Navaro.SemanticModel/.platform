@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Navaro"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b05efb9-74fa-5f95-85a2-0ff6ea5d2b2f"
+  }
+}

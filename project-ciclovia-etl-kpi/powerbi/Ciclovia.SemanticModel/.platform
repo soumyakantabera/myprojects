@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Ciclovia"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "79bae049-4686-56b6-bdfa-2986cc74a77d"
+  }
+}

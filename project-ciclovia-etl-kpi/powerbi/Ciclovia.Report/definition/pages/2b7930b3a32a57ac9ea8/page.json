@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2b7930b3a32a57ac9ea8",
+  "displayName": "Shops",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

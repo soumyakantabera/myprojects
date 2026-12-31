@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Navaro"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "80150cb2-1d24-5851-8cdc-97713fcaa07b"
+  }
+}

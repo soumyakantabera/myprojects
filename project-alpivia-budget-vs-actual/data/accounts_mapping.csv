@@ -1,0 +1,25 @@
+account,account_name_it,account_name_en,pnl_line,line_order
+410100,Ricavi consulenza,Consulting fees,Revenue,1
+410200,Ricavi servizi gestiti,Managed services fees,Revenue,1
+410300,Ricavi abbonamenti software,Subscription revenue,Revenue,1
+410400,Altri ricavi,Other revenue,Revenue,1
+510100,Salari personale delivery,Delivery salaries,Direct costs,2
+510200,Contributi personale delivery,Delivery social charges,Direct costs,2
+510300,Subappalti e consulenti esterni,Subcontractors,Direct costs,2
+510400,Hosting cloud,Cloud hosting,Direct costs,2
+510500,Licenze software rivendute,Resold software licences,Direct costs,2
+610100,Salari personale indiretto,Indirect salaries,Personnel,4
+610200,Contributi personale indiretto,Indirect social charges,Personnel,4
+610300,Accantonamento TFR,TFR accrual,Personnel,4
+610400,Rateo 13a e 14a,13th and 14th month accrual,Personnel,4
+620100,Affitti,Rent,Other opex,5
+620200,Utenze,Utilities,Other opex,5
+620300,Viaggi e trasferte,Travel,Other opex,5
+620400,Marketing ed eventi,Marketing and events,Other opex,5
+620500,Consulenze professionali,Professional fees,Other opex,5
+620600,Formazione,Training,Other opex,5
+620700,Software e IT interni,Internal software and IT,Other opex,5
+620800,Assicurazioni,Insurance,Other opex,5
+620900,Altri costi operativi,Other operating costs,Other opex,5
+710100,Ammortamenti materiali,Depreciation,D&A,7
+710200,Ammortamenti immateriali,Amortisation,D&A,7

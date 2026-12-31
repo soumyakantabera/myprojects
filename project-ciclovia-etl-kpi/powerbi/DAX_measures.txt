@@ -1,0 +1,371 @@
+Formulas of the Power BI report (Ciclovia.pbip). They are already in the report.
+The tables come from data/export, which run_all.py writes. The filter at the top right of each page chooses the year. With no choice, the report shows 2025.
+
+Expected values for 2025: Net Sales 12,972,999 | Growth % 5.2% | Gross Margin % 35.9% | Online Share % 14.2% | Sales per Category Purchase 119.8 | Like-for-like Growth % 5.0% | Rain Effect % -13.7% | Points to Check 28
+Expected values for 2024: Net Sales 12,329,737 | Gross Margin % 36.1% | Online Share % 13.5%
+
+Report Year =
+    SELECTEDVALUE ( dim_date[year], 2025 )
+
+Net Sales =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[net_sales] ), dim_date[year] = y )
+
+Net Sales Last Year =
+    VAR y = [Report Year] - 1
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[net_sales] ), dim_date[year] = y )
+
+Growth % =
+    DIVIDE ( [Net Sales] - [Net Sales Last Year], [Net Sales Last Year] )
+
+Cost =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[cost] ), dim_date[year] = y )
+
+Gross Margin % =
+    DIVIDE ( [Net Sales] - [Cost], [Net Sales] )
+
+Gross Sales =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[gross] ), dim_date[year] = y )
+
+Returns =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[returns] ), dim_date[year] = y )
+
+Return Rate % =
+    DIVIDE ( [Returns], [Gross Sales] )
+
+Online Net Sales =
+    CALCULATE (
+        [Net Sales],
+        KEEPFILTERS ( fact_sales_daily[channel] = "Online" )
+    )
+
+Online Share % =
+    DIVIDE ( [Online Net Sales], [Net Sales] )
+
+Category Purchases =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE ( SUM ( fact_sales_daily[transactions] ), dim_date[year] = y )
+
+Sales per Category Purchase =
+    DIVIDE ( [Net Sales], [Category Purchases] )
+
+Sales per Shop and Day =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE (
+            DIVIDE (
+                SUM ( v_store_day[net_sales] ),
+                COUNTROWS ( v_store_day )
+            ),
+            dim_date[year] = y
+        )
+
+Like-for-like Growth % =
+    VAR thisYear =
+        CALCULATE (
+            SUM ( v_lfl_store_month[net_cy] ),
+            KEEPFILTERS ( v_lfl_store_month[is_lfl] = 1 )
+        )
+    VAR lastYear =
+        CALCULATE (
+            SUM ( v_lfl_store_month[net_py] ),
+            KEEPFILTERS ( v_lfl_store_month[is_lfl] = 1 )
+        )
+    RETURN
+        IF ( [Report Year] = 2025, DIVIDE ( thisYear - lastYear, lastYear ) )
+
+Growth by Shop % =
+    IF (
+        SELECTEDVALUE ( dim_store[store_id] ) = "ECOM",
+        [Growth %],
+        [Like-for-like Growth %]
+    )
+
+Rain Effect % =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE (
+            DIVIDE (
+                SUM ( v_rain_effect[rain_net] ) - SUM ( v_rain_effect[expected_net] ),
+                SUM ( v_rain_effect[expected_net] )
+            ),
+            dim_date[year] = y
+        )
+
+Rain, Simple Average % =
+    VAR y = [Report Year]
+    VAR rain =
+        CALCULATE (
+            AVERAGE ( v_store_day[net_sales] ),
+            dim_date[year] = y,
+            KEEPFILTERS ( v_store_day[rain_day] = 1 )
+        )
+    VAR dry =
+        CALCULATE (
+            AVERAGE ( v_store_day[net_sales] ),
+            dim_date[year] = y,
+            KEEPFILTERS ( v_store_day[rain_day] = 0 )
+        )
+    RETURN
+        DIVIDE ( rain - dry, dry )
+
+Rainy Days =
+    VAR y = [Report Year]
+    RETURN
+        CALCULATE (
+            CALCULATE (
+                DISTINCTCOUNT ( v_store_day[date] ),
+                KEEPFILTERS ( v_store_day[rain_day] = 1 )
+            ),
+            dim_date[year] = y
+        )
+
+Points to Check =
+    COUNTROWS ( v_exceptions )
+
+Colour of Growth % =
+VAR v = [Growth %]
+VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( fact_sales_daily[category] ), ABS ( [Growth %] ) ) )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#C44E36",
+                share > 0.4, "#E37A61",
+                share > 0.15, "#EF9F8B",
+                "#F6BBA9"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#3E8F5E",
+                share > 0.4, "#6BB182",
+                share > 0.15, "#98CBA6",
+                "#BFDFC8"
+            )
+        )
+    )
+
+Colour of Growth by Shop % =
+VAR v = [Growth by Shop %]
+VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( dim_store ), ABS ( [Growth by Shop %] ) ) )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#C44E36",
+                share > 0.4, "#E37A61",
+                share > 0.15, "#EF9F8B",
+                "#F6BBA9"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#3E8F5E",
+                share > 0.4, "#6BB182",
+                share > 0.15, "#98CBA6",
+                "#BFDFC8"
+            )
+        )
+    )
+
+Shade of Growth % =
+VAR v = [Growth %]
+VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( fact_sales_daily[category] ), ABS ( [Growth %] ) ) )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#E2745E",
+                share > 0.4, "#EE9C8A",
+                share > 0.15, "#F6C3B7",
+                "#FBE4DE"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#66B274",
+                share > 0.4, "#95CC9D",
+                share > 0.15, "#C2E2C5",
+                "#E4F2E4"
+            )
+        )
+    )
+
+Shade of Growth by Shop % =
+VAR v = [Growth by Shop %]
+VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( dim_store ), ABS ( [Growth by Shop %] ) ) )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#E2745E",
+                share > 0.4, "#EE9C8A",
+                share > 0.15, "#F6C3B7",
+                "#FBE4DE"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#66B274",
+                share > 0.4, "#95CC9D",
+                share > 0.15, "#C2E2C5",
+                "#E4F2E4"
+            )
+        )
+    )
+
+Colour of Rain Effect % =
+VAR v = [Rain Effect %]
+VAR share = DIVIDE ( ABS ( v ) - 0.1, 0.08 )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#C44E36",
+                share > 0.4, "#E37A61",
+                share > 0.15, "#EF9F8B",
+                "#F6BBA9"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#3E8F5E",
+                share > 0.4, "#6BB182",
+                share > 0.15, "#98CBA6",
+                "#BFDFC8"
+            )
+        )
+    )
+
+Shade of Rain Effect % =
+VAR v = [Rain Effect %]
+VAR share = DIVIDE ( ABS ( v ) - 0.1, 0.08 )
+RETURN
+    IF (
+        NOT ISBLANK ( v ) && v <> 0,
+        IF (
+            v < 0,
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#E2745E",
+                share > 0.4, "#EE9C8A",
+                share > 0.15, "#F6C3B7",
+                "#FBE4DE"
+            ),
+            SWITCH (
+                TRUE (),
+                share > 0.75, "#66B274",
+                share > 0.4, "#95CC9D",
+                share > 0.15, "#C2E2C5",
+                "#E4F2E4"
+            )
+        )
+    )
+
+Colour of Net Sales by Category =
+VAR v = [Net Sales]
+VAR lowest = MINX ( ALLSELECTED ( fact_sales_daily[category] ), [Net Sales] )
+VAR highest = MAXX ( ALLSELECTED ( fact_sales_daily[category] ), [Net Sales] )
+VAR share = DIVIDE ( v - lowest, highest - lowest, 1 )
+RETURN
+    SWITCH (
+        TRUE (),
+        share >= 0.75, "#2F75B5",
+        share >= 0.5, "#6FA8DC",
+        share >= 0.25, "#A3C8EA",
+        "#CFE1F4"
+    )
+
+Colour of Gross Margin % =
+VAR v = [Gross Margin %]
+VAR lowest = MINX ( ALLSELECTED ( fact_sales_daily[category] ), [Gross Margin %] )
+VAR highest = MAXX ( ALLSELECTED ( fact_sales_daily[category] ), [Gross Margin %] )
+VAR share = DIVIDE ( v - lowest, highest - lowest, 1 )
+RETURN
+    SWITCH (
+        TRUE (),
+        share >= 0.75, "#2F75B5",
+        share >= 0.5, "#6FA8DC",
+        share >= 0.25, "#A3C8EA",
+        "#CFE1F4"
+    )
+
+Colour of Net Sales by Month =
+VAR v = [Net Sales] - [Net Sales Last Year]
+VAR largest = MAXX ( ALLSELECTED ( dim_date[Month], dim_date[month no] ), ABS ( [Net Sales] - [Net Sales Last Year] ) )
+VAR share = DIVIDE ( ABS ( v ), largest )
+RETURN
+    IF (
+        ISBLANK ( [Net Sales Last Year] ),
+        "#A3C8EA",
+        IF (
+            NOT ISBLANK ( v ) && v <> 0,
+            IF (
+                v < 0,
+                SWITCH (
+                    TRUE (),
+                    share > 0.75, "#C44E36",
+                    share > 0.4, "#E37A61",
+                    share > 0.15, "#EF9F8B",
+                    "#F6BBA9"
+                ),
+                SWITCH (
+                    TRUE (),
+                    share > 0.75, "#3E8F5E",
+                    share > 0.4, "#6BB182",
+                    share > 0.15, "#98CBA6",
+                    "#BFDFC8"
+                )
+            )
+        )
+    )
+
+Colour of Net Sales by Shop =
+VAR v = [Net Sales] - [Net Sales Last Year]
+VAR largest = MAXX ( ALLSELECTED ( dim_store ), ABS ( [Net Sales] - [Net Sales Last Year] ) )
+VAR share = DIVIDE ( ABS ( v ), largest )
+RETURN
+    IF (
+        ISBLANK ( [Net Sales Last Year] ),
+        "#A3C8EA",
+        IF (
+            NOT ISBLANK ( v ) && v <> 0,
+            IF (
+                v < 0,
+                SWITCH (
+                    TRUE (),
+                    share > 0.75, "#C44E36",
+                    share > 0.4, "#E37A61",
+                    share > 0.15, "#EF9F8B",
+                    "#F6BBA9"
+                ),
+                SWITCH (
+                    TRUE (),
+                    share > 0.75, "#3E8F5E",
+                    share > 0.4, "#6BB182",
+                    share > 0.15, "#98CBA6",
+                    "#BFDFC8"
+                )
+            )
+        )
+    )

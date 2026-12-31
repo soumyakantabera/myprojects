@@ -1,0 +1,1282 @@
+{
+  "name": "5fe29a37-26fa-5cfb-a516-086101b891ac",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-GB",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-GB",
+    "tables": [
+      {
+        "name": "Facts",
+        "lineageTag": "757c7029-8169-5790-b24b-52cacc03f03a",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "lineageTag": "e9360b43-0926-5cfd-9579-c23f76f68945",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Account",
+            "dataType": "int64",
+            "sourceColumn": "Account",
+            "lineageTag": "c9ec41c3-d1f5-5079-a346-bfeebe67945d",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Cost centre",
+            "dataType": "string",
+            "sourceColumn": "Cost centre",
+            "lineageTag": "d9df3930-7978-5543-a0d4-449ea518c5a4",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Account name",
+            "dataType": "string",
+            "sourceColumn": "Account name",
+            "lineageTag": "31c21366-d7ed-5d49-81d0-3d1a46bfa51e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Line",
+            "dataType": "string",
+            "sourceColumn": "Line",
+            "lineageTag": "c1dfa637-8338-5f68-9d99-20f849afd46a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Actual",
+            "dataType": "double",
+            "sourceColumn": "Actual",
+            "lineageTag": "1f1a9bb6-3182-5e1d-a27e-627a7cfabd0a",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Budget",
+            "dataType": "double",
+            "sourceColumn": "Budget",
+            "lineageTag": "c7128dcf-8903-52bf-bbfb-63ef323c3b16",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Difference",
+            "dataType": "double",
+            "sourceColumn": "Difference",
+            "lineageTag": "f544c860-7fe0-589c-8b11-ce6619bf2c79",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Facts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook ( File.Contents ( WorkbookFile ), null, true ),",
+                "    Data = Source{[ Item = \"Facts\", Kind = \"Table\" ]}[Data],",
+                "    Types = Table.TransformColumnTypes ( Data, { { \"Month\", Int64.Type }, { \"Account\", Int64.Type }, { \"Cost centre\", type text }, { \"Account name\", type text }, { \"Line\", type text }, { \"Actual\", type number }, { \"Budget\", type number }, { \"Difference\", type number } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Billing",
+        "lineageTag": "8ef50964-45eb-58a5-a1fb-f6f0c342f029",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Period",
+            "lineageTag": "a89fadcd-f892-5acf-99a6-9fa5035b821e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Business line",
+            "dataType": "string",
+            "sourceColumn": "Business line",
+            "lineageTag": "f1dbb40a-defc-551f-a6b2-d783e409dea7",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Client",
+            "dataType": "string",
+            "sourceColumn": "Client",
+            "lineageTag": "da70cfdb-b18c-5a59-bb41-07d7cd1881a4",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Currency",
+            "dataType": "string",
+            "sourceColumn": "Currency",
+            "lineageTag": "2ad32bec-de2f-57df-8414-4957df9408f5",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "lineageTag": "2a1ea8a9-eb87-5e38-834d-64202f0a061f",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Actual EUR",
+            "dataType": "double",
+            "sourceColumn": "Actual EUR",
+            "lineageTag": "dbd308fe-0c4d-52f8-81d9-c7c3188137bd",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Actual at budget rate",
+            "dataType": "double",
+            "sourceColumn": "Actual at budget rate",
+            "lineageTag": "89b2cbab-4d2e-52cc-abfc-9e472bd8e6c2",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Budget EUR",
+            "dataType": "double",
+            "sourceColumn": "Budget EUR",
+            "lineageTag": "681fee96-6718-5d12-8a1b-c7b5f1f2186e",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "FX effect",
+            "dataType": "double",
+            "sourceColumn": "FX effect",
+            "lineageTag": "f3ee247b-6208-5258-a13e-ce6c3b0b00d6",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Billing",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook ( File.Contents ( WorkbookFile ), null, true ),",
+                "    Data = Source{[ Item = \"Billing\", Kind = \"Table\" ]}[Data],",
+                "    Types = Table.TransformColumnTypes ( Data, { { \"Period\", type text }, { \"Business line\", type text }, { \"Client\", type text }, { \"Currency\", type text }, { \"Month\", Int64.Type }, { \"Actual EUR\", type number }, { \"Actual at budget rate\", type number }, { \"Budget EUR\", type number }, { \"FX effect\", type number } }, \"en-US\" ),",
+                "    Kept = Table.SelectColumns ( Types, { \"Period\", \"Business line\", \"Client\", \"Currency\", \"Month\", \"Actual EUR\", \"Actual at budget rate\", \"Budget EUR\", \"FX effect\" } )",
+                "in",
+                "    Kept"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Headcount",
+        "lineageTag": "26310d19-a1ad-5ddb-afa3-fa6b90e510c4",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Period",
+            "lineageTag": "8fd76780-791d-5a2d-8bca-def472b63e3f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cost centre",
+            "dataType": "string",
+            "sourceColumn": "Cost centre",
+            "lineageTag": "b6b4c7fa-ec34-5ee8-8063-08a1f8265aa6",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Actual FTE",
+            "dataType": "double",
+            "sourceColumn": "Actual FTE",
+            "lineageTag": "81da3c96-5437-51d7-9c0a-9970f8957635",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Budget FTE",
+            "dataType": "double",
+            "sourceColumn": "Budget FTE",
+            "lineageTag": "e48259a3-f2ba-59a2-a827-553ba64f979e",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "lineageTag": "1c208f5b-fac6-5088-8617-ad07e879599a",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Headcount",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook ( File.Contents ( WorkbookFile ), null, true ),",
+                "    Data = Source{[ Item = \"Headcount\", Kind = \"Table\" ]}[Data],",
+                "    Types = Table.TransformColumnTypes ( Data, { { \"Period\", type text }, { \"Cost centre\", type text }, { \"Actual FTE\", type number }, { \"Budget FTE\", type number }, { \"Month\", Int64.Type } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Cost_Centres",
+        "lineageTag": "fa6f73e9-dda7-579a-8ec0-e2b3b7d723c7",
+        "columns": [
+          {
+            "name": "Cost centre",
+            "dataType": "string",
+            "sourceColumn": "Cost centre",
+            "lineageTag": "8b7d616a-f7ed-5dce-a91e-3b840b5f0464",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Name",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "lineageTag": "44e9e3c4-36b1-529c-8ed5-685c3403f4bf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Business line",
+            "dataType": "string",
+            "sourceColumn": "Business line",
+            "lineageTag": "f60dd3cc-773f-5a75-ae7b-a3202b0586cd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Function",
+            "dataType": "string",
+            "sourceColumn": "Function",
+            "lineageTag": "e6bc4635-6933-500e-b64b-1d5f6703fc9e",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cost_Centres",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook ( File.Contents ( WorkbookFile ), null, true ),",
+                "    Data = Source{[ Item = \"Cost_Centres\", Kind = \"Table\" ]}[Data],",
+                "    Types = Table.TransformColumnTypes ( Data, { { \"Cost centre\", type text }, { \"Name\", type text }, { \"Business line\", type text }, { \"Function\", type text } }, \"en-US\" )",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Months",
+        "lineageTag": "ed2a12a7-5ac6-53fe-988b-f7ad9655193e",
+        "columns": [
+          {
+            "name": "Month no",
+            "dataType": "int64",
+            "sourceColumn": "Month no",
+            "lineageTag": "33645f62-6907-55e8-8c83-e5e6ac8f3975",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "lineageTag": "eb6e6b7f-71e3-5be5-a956-90480f8dcb6a",
+            "summarizeBy": "none",
+            "sortByColumn": "Month no"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Months",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ #\"Month no\" = Int64.Type, #\"Month\" = text ], {",
+                "        { 1, \"Jan\" },",
+                "        { 2, \"Feb\" },",
+                "        { 3, \"Mar\" },",
+                "        { 4, \"Apr\" },",
+                "        { 5, \"May\" },",
+                "        { 6, \"Jun\" },",
+                "        { 7, \"Jul\" },",
+                "        { 8, \"Aug\" },",
+                "        { 9, \"Sep\" },",
+                "        { 10, \"Oct\" },",
+                "        { 11, \"Nov\" },",
+                "        { 12, \"Dec\" }",
+                "    } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Report month",
+        "lineageTag": "17b0516c-174f-51a8-bfde-25a007b9250b",
+        "columns": [
+          {
+            "name": "Up to no",
+            "dataType": "int64",
+            "sourceColumn": "Up to no",
+            "lineageTag": "8ca4e3fc-69b7-5a8a-8764-4afe513de235",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Up to",
+            "dataType": "string",
+            "sourceColumn": "Up to",
+            "lineageTag": "2a486e3d-3fd2-519c-a321-955786d501f1",
+            "summarizeBy": "none",
+            "sortByColumn": "Up to no"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Report month",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ #\"Up to no\" = Int64.Type, #\"Up to\" = text ], {",
+                "        { 1, \"Jan\" },",
+                "        { 2, \"Feb\" },",
+                "        { 3, \"Mar\" },",
+                "        { 4, \"Apr\" },",
+                "        { 5, \"May\" },",
+                "        { 6, \"Jun\" },",
+                "        { 7, \"Jul\" },",
+                "        { 8, \"Aug\" },",
+                "        { 9, \"Sep\" },",
+                "        { 10, \"Oct\" },",
+                "        { 11, \"Nov\" },",
+                "        { 12, \"Dec\" }",
+                "    } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Lines",
+        "lineageTag": "674b60f4-8e4a-5fee-96aa-0a600866f736",
+        "columns": [
+          {
+            "name": "Order",
+            "dataType": "int64",
+            "sourceColumn": "Order",
+            "lineageTag": "5054d745-4391-5666-80e8-1e04aafbda99",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Line",
+            "dataType": "string",
+            "sourceColumn": "Line",
+            "lineageTag": "14abdbbc-e158-5531-a89b-a66d4f1d0f19",
+            "summarizeBy": "none",
+            "sortByColumn": "Order"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ #\"Order\" = Int64.Type, #\"Line\" = text ], {",
+                "        { 1, \"Revenue\" },",
+                "        { 2, \"Direct costs\" },",
+                "        { 3, \"Gross margin\" },",
+                "        { 4, \"Personnel\" },",
+                "        { 5, \"Other opex\" },",
+                "        { 6, \"EBITDA\" }",
+                "    } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Bridge",
+        "lineageTag": "c55a533a-98a0-5806-a480-0c89feb64fc0",
+        "columns": [
+          {
+            "name": "Order",
+            "dataType": "int64",
+            "sourceColumn": "Order",
+            "lineageTag": "a2a5a330-7b6e-58fa-914d-85e6441f8cbc",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Step",
+            "dataType": "string",
+            "sourceColumn": "Step",
+            "lineageTag": "b3bb0d8b-cc71-54bb-875f-dfa12ee2a453",
+            "summarizeBy": "none",
+            "sortByColumn": "Order"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Bridge",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ #\"Order\" = Int64.Type, #\"Step\" = text ], {",
+                "        { 1, \"Budget EBITDA\" },",
+                "        { 2, \"Sales\" },",
+                "        { 3, \"Exchange rates\" },",
+                "        { 4, \"Direct costs\" },",
+                "        { 5, \"Personnel\" },",
+                "        { 6, \"Other opex\" }",
+                "    } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "0ceb4573-6b27-523c-99d3-e1ca4839fcf8",
+        "columns": [
+          {
+            "name": "Note",
+            "dataType": "string",
+            "sourceColumn": "Note",
+            "isHidden": true,
+            "lineageTag": "6d164899-d78b-5c67-863e-80b6d686d0d1",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Last Month",
+            "expression": "SELECTEDVALUE ( 'Report month'[Up to no], 12 )",
+            "formatString": "0",
+            "displayFolder": "Settings",
+            "lineageTag": "970d3a31-4dac-566a-923f-0b39903d20f6"
+          },
+          {
+            "name": "Total Actual",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        SUM ( Facts[Actual] ),",
+              "        KEEPFILTERS ( Months[Month no] <= m )",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "1d0eda86-b854-5e9c-a50e-a302f70c2a1c"
+          },
+          {
+            "name": "Total Budget",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        SUM ( Facts[Budget] ),",
+              "        KEEPFILTERS ( Months[Month no] <= m )",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "7e955468-eef2-5578-8536-7ed539cb70f7"
+          },
+          {
+            "name": "Revenue",
+            "expression": "CALCULATE ( [Total Actual], KEEPFILTERS ( Facts[Line] = \"Revenue\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "cbaa631e-2ad8-5aa3-aa05-349c40857d3c"
+          },
+          {
+            "name": "Budget Revenue",
+            "expression": "CALCULATE ( [Total Budget], KEEPFILTERS ( Facts[Line] = \"Revenue\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "996bb137-6c24-51c5-954c-c4ff9a9e7d7c"
+          },
+          {
+            "name": "Direct Costs",
+            "expression": "CALCULATE ( [Total Actual], KEEPFILTERS ( Facts[Line] = \"Direct costs\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "b1be5431-336e-5a6c-ba1e-f207e1112a0c"
+          },
+          {
+            "name": "Budget Direct Costs",
+            "expression": "CALCULATE ( [Total Budget], KEEPFILTERS ( Facts[Line] = \"Direct costs\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "e066343a-0fb1-5d2b-b48b-7af074930afb"
+          },
+          {
+            "name": "Personnel",
+            "expression": "CALCULATE ( [Total Actual], KEEPFILTERS ( Facts[Line] = \"Personnel\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "df3c4f3a-24f8-51d4-8371-877310f5122e"
+          },
+          {
+            "name": "Budget Personnel",
+            "expression": "CALCULATE ( [Total Budget], KEEPFILTERS ( Facts[Line] = \"Personnel\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "7b825f72-6889-5274-b205-a8987cf819da"
+          },
+          {
+            "name": "Other Opex",
+            "expression": "CALCULATE ( [Total Actual], KEEPFILTERS ( Facts[Line] = \"Other opex\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "58c11132-ae66-5b9a-9bec-4959ce21eb71"
+          },
+          {
+            "name": "Budget Other Opex",
+            "expression": "CALCULATE ( [Total Budget], KEEPFILTERS ( Facts[Line] = \"Other opex\" ) )",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "462feb9f-5bfc-5f31-94c6-963a92dcdd72"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": "[Revenue] - [Direct Costs]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "d6cbba03-f7a8-5f37-b26a-86381937fe06"
+          },
+          {
+            "name": "EBITDA",
+            "expression": "[Gross Margin] - [Personnel] - [Other Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "4f913962-532d-55d0-9f16-93daa4509f8f"
+          },
+          {
+            "name": "Budget Gross Margin",
+            "expression": "[Budget Revenue] - [Budget Direct Costs]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "a68bb18a-a3b7-5448-8ffb-aedc985d3fd6"
+          },
+          {
+            "name": "Budget EBITDA",
+            "expression": "[Budget Gross Margin] - [Budget Personnel] - [Budget Other Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Results",
+            "lineageTag": "0c916c87-948e-5486-b2f8-950f418a95d5"
+          },
+          {
+            "name": "Revenue vs Budget",
+            "expression": "[Revenue] - [Budget Revenue]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Results",
+            "lineageTag": "6ae8f379-0bf0-5c37-9143-d442aece608f"
+          },
+          {
+            "name": "Revenue vs Budget %",
+            "expression": "DIVIDE ( [Revenue vs Budget], [Budget Revenue] )",
+            "formatString": "0.0%",
+            "displayFolder": "Results",
+            "lineageTag": "07cb6620-113f-5d25-b510-1515823096c7"
+          },
+          {
+            "name": "EBITDA vs Budget",
+            "expression": "[EBITDA] - [Budget EBITDA]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Results",
+            "lineageTag": "b2b3e70b-1ee9-5076-8a0e-2524d8260734"
+          },
+          {
+            "name": "EBITDA Margin %",
+            "expression": "DIVIDE ( [EBITDA], [Revenue] )",
+            "formatString": "0.0%",
+            "displayFolder": "Results",
+            "lineageTag": "b921dca2-aef4-523d-98ad-53ebc545f4f6"
+          },
+          {
+            "name": "EBITDA vs Budget Added Up",
+            "expression": [
+              "VAR n = MAX ( Months[Month no] )",
+              "RETURN",
+              "    IF (",
+              "        n <= [Last Month],",
+              "        CALCULATE (",
+              "            [EBITDA vs Budget],",
+              "            FILTER ( ALL ( Months ), Months[Month no] <= n )",
+              "        )",
+              "    )"
+            ],
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Results",
+            "lineageTag": "1130eba0-b92b-54de-b2ea-7342f375e62c"
+          },
+          {
+            "name": "Line Actual",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( Lines[Order] ),",
+              "    1, [Revenue],",
+              "    2, [Direct Costs],",
+              "    3, [Gross Margin],",
+              "    4, [Personnel],",
+              "    5, [Other Opex],",
+              "    6, [EBITDA]",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Income statement",
+            "lineageTag": "a8865d7c-ca67-519a-b712-1ee7a05e63e0"
+          },
+          {
+            "name": "Line Budget",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( Lines[Order] ),",
+              "    1, [Budget Revenue],",
+              "    2, [Budget Direct Costs],",
+              "    3, [Budget Gross Margin],",
+              "    4, [Budget Personnel],",
+              "    5, [Budget Other Opex],",
+              "    6, [Budget EBITDA]",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Income statement",
+            "lineageTag": "f5c948f2-9859-599e-9d7a-d06902da11bf"
+          },
+          {
+            "name": "Line Difference",
+            "expression": "[Line Actual] - [Line Budget]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Income statement",
+            "lineageTag": "3c6bfc0d-9452-509e-a93c-59a334ff7198"
+          },
+          {
+            "name": "Line Difference %",
+            "expression": "DIVIDE ( [Line Difference], [Line Budget] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "Income statement",
+            "lineageTag": "720c1f07-8026-5751-8399-63c7497a2c7e"
+          },
+          {
+            "name": "FX Effect",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        SUM ( Billing[FX effect] ),",
+              "        KEEPFILTERS ( Months[Month no] <= m )",
+              "    )"
+            ],
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Clients",
+            "lineageTag": "d0ebf849-ac9e-53b2-901e-967086726703"
+          },
+          {
+            "name": "Billed",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        SUM ( Billing[Actual EUR] ),",
+              "        KEEPFILTERS ( Months[Month no] <= m )",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Clients",
+            "lineageTag": "4bfa7b99-4d96-5f5b-9087-d6f27b05a01c"
+          },
+          {
+            "name": "Billed Budget",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        SUM ( Billing[Budget EUR] ),",
+              "        KEEPFILTERS ( Months[Month no] <= m )",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Clients",
+            "lineageTag": "e7b16bbc-79df-5384-be17-87e79aeab962"
+          },
+          {
+            "name": "Billed vs Budget",
+            "expression": "[Billed] - [Billed Budget]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Clients",
+            "lineageTag": "15219265-75f6-51da-91f2-467fbd64c943"
+          },
+          {
+            "name": "Billed vs Budget %",
+            "expression": "DIVIDE ( [Billed vs Budget], [Billed Budget] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "Clients",
+            "lineageTag": "d9902c17-92ed-5986-88e0-261b0f0964ed"
+          },
+          {
+            "name": "From Sales",
+            "expression": "[Billed vs Budget] - [FX Effect]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Clients",
+            "lineageTag": "efce877e-7339-57e4-8bf2-eebf7eabd9c3"
+          },
+          {
+            "name": "Bridge Value",
+            "expression": [
+              "SWITCH (",
+              "    SELECTEDVALUE ( Bridge[Order] ),",
+              "    1, [Budget EBITDA],",
+              "    2, [Revenue vs Budget] - [FX Effect],",
+              "    3, [FX Effect],",
+              "    4, [Budget Direct Costs] - [Direct Costs],",
+              "    5, [Budget Personnel] - [Personnel],",
+              "    6, [Budget Other Opex] - [Other Opex]",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Bridge",
+            "lineageTag": "f8aba56b-4b06-59a2-8c16-42d6e4d95bad"
+          },
+          {
+            "name": "Operating Costs",
+            "expression": "[Direct Costs] + [Personnel] + [Other Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Costs",
+            "lineageTag": "d10a5cc6-345d-5f03-afdc-15be55c5bb75"
+          },
+          {
+            "name": "Budget Operating Costs",
+            "expression": "[Budget Direct Costs] + [Budget Personnel] + [Budget Other Opex]",
+            "formatString": "#,0",
+            "displayFolder": "Costs",
+            "lineageTag": "1213b0f7-a1ce-59bf-a9e1-2850dd0db083"
+          },
+          {
+            "name": "Costs vs Budget",
+            "expression": "[Operating Costs] - [Budget Operating Costs]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "Costs",
+            "lineageTag": "cf3e2915-9c62-54dc-842d-423d377bba41"
+          },
+          {
+            "name": "Costs vs Budget %",
+            "expression": "DIVIDE ( [Costs vs Budget], [Budget Operating Costs] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "Costs",
+            "lineageTag": "8d614bd5-698c-57ef-b7be-fb78fcf95251"
+          },
+          {
+            "name": "Subcontractors",
+            "expression": "CALCULATE ( [Total Actual], KEEPFILTERS ( Facts[Account] = 510300 ) )",
+            "formatString": "#,0",
+            "displayFolder": "Costs",
+            "lineageTag": "023df706-f100-55a1-b9f7-c772d32b92b0"
+          },
+          {
+            "name": "Budget Subcontractors",
+            "expression": "CALCULATE ( [Total Budget], KEEPFILTERS ( Facts[Account] = 510300 ) )",
+            "formatString": "#,0",
+            "displayFolder": "Costs",
+            "lineageTag": "85f78f19-0c82-5d5d-81ca-431c5ab52aaa"
+          },
+          {
+            "name": "Average People",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    DIVIDE (",
+              "        CALCULATE (",
+              "            SUM ( Headcount[Actual FTE] ),",
+              "            KEEPFILTERS ( Months[Month no] <= m )",
+              "        ),",
+              "        m",
+              "    )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "Costs",
+            "lineageTag": "868d64c2-f3ee-556f-bd1d-680de12eaf3c"
+          },
+          {
+            "name": "Average People Budget",
+            "expression": [
+              "VAR m = [Last Month]",
+              "RETURN",
+              "    DIVIDE (",
+              "        CALCULATE (",
+              "            SUM ( Headcount[Budget FTE] ),",
+              "            KEEPFILTERS ( Months[Month no] <= m )",
+              "        ),",
+              "        m",
+              "    )"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "Costs",
+            "lineageTag": "0cd1c0fb-cd25-54bd-ba91-47d0699388fd"
+          },
+          {
+            "name": "Colour of Billed vs Budget",
+            "expression": [
+              "VAR v = [Billed vs Budget]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Billing[Client] ), ABS ( [Billed vs Budget] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#C44E36\",",
+              "                share > 0.4, \"#E37A61\",",
+              "                share > 0.15, \"#EF9F8B\",",
+              "                \"#F6BBA9\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#3E8F5E\",",
+              "                share > 0.4, \"#6BB182\",",
+              "                share > 0.15, \"#98CBA6\",",
+              "                \"#BFDFC8\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "b6db11ef-87b1-5f02-8c5d-8fcde286ed60"
+          },
+          {
+            "name": "Colour of EBITDA vs Budget Added Up",
+            "expression": [
+              "VAR v = [EBITDA vs Budget Added Up]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Months ), ABS ( [EBITDA vs Budget Added Up] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#C44E36\",",
+              "                share > 0.4, \"#E37A61\",",
+              "                share > 0.15, \"#EF9F8B\",",
+              "                \"#F6BBA9\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#3E8F5E\",",
+              "                share > 0.4, \"#6BB182\",",
+              "                share > 0.15, \"#98CBA6\",",
+              "                \"#BFDFC8\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "aa580e8e-0f56-5c1c-a8a9-cce6cd362ce1"
+          },
+          {
+            "name": "Shade of Line Difference",
+            "expression": [
+              "VAR v = IF ( SELECTEDVALUE ( Lines[Order] ) IN { 1, 3, 6 }, 1, -1 ) * [Line Difference]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Lines ), ABS ( [Line Difference] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#E2745E\",",
+              "                share > 0.4, \"#EE9C8A\",",
+              "                share > 0.15, \"#F6C3B7\",",
+              "                \"#FBE4DE\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#66B274\",",
+              "                share > 0.4, \"#95CC9D\",",
+              "                share > 0.15, \"#C2E2C5\",",
+              "                \"#E4F2E4\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "f349394d-c082-5309-b5d3-87e520f902cd"
+          },
+          {
+            "name": "Shade of Billed vs Budget",
+            "expression": [
+              "VAR v = [Billed vs Budget]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Billing[Client] ), ABS ( [Billed vs Budget] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#E2745E\",",
+              "                share > 0.4, \"#EE9C8A\",",
+              "                share > 0.15, \"#F6C3B7\",",
+              "                \"#FBE4DE\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#66B274\",",
+              "                share > 0.4, \"#95CC9D\",",
+              "                share > 0.15, \"#C2E2C5\",",
+              "                \"#E4F2E4\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "fb62d37e-3afb-5afc-a212-0fa47e121793"
+          },
+          {
+            "name": "Shade of From Sales",
+            "expression": [
+              "VAR v = [From Sales]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Billing[Client] ), ABS ( [From Sales] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#E2745E\",",
+              "                share > 0.4, \"#EE9C8A\",",
+              "                share > 0.15, \"#F6C3B7\",",
+              "                \"#FBE4DE\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#66B274\",",
+              "                share > 0.4, \"#95CC9D\",",
+              "                share > 0.15, \"#C2E2C5\",",
+              "                \"#E4F2E4\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "03a1d9a2-2078-59ff-ac49-2c1d0f3d5d09"
+          },
+          {
+            "name": "Shade of FX Effect",
+            "expression": [
+              "VAR v = [FX Effect]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Billing[Client] ), ABS ( [FX Effect] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#E2745E\",",
+              "                share > 0.4, \"#EE9C8A\",",
+              "                share > 0.15, \"#F6C3B7\",",
+              "                \"#FBE4DE\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#66B274\",",
+              "                share > 0.4, \"#95CC9D\",",
+              "                share > 0.15, \"#C2E2C5\",",
+              "                \"#E4F2E4\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "b340ec31-8675-5ec3-b713-ece50ff2d015"
+          },
+          {
+            "name": "Shade of Costs vs Budget",
+            "expression": [
+              "VAR v = -1 * [Costs vs Budget]",
+              "VAR share = DIVIDE ( ABS ( v ), MAXX ( ALLSELECTED ( Cost_Centres ), ABS ( [Costs vs Budget] ) ) )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#E2745E\",",
+              "                share > 0.4, \"#EE9C8A\",",
+              "                share > 0.15, \"#F6C3B7\",",
+              "                \"#FBE4DE\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#66B274\",",
+              "                share > 0.4, \"#95CC9D\",",
+              "                share > 0.15, \"#C2E2C5\",",
+              "                \"#E4F2E4\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "51aca474-7427-56a5-a881-6881420cc2ed"
+          },
+          {
+            "name": "Colour of EBITDA",
+            "expression": [
+              "VAR v = [EBITDA] - [Budget EBITDA]",
+              "VAR largest = MAXX ( ALLSELECTED ( Months ), ABS ( [EBITDA] - [Budget EBITDA] ) )",
+              "VAR share = DIVIDE ( ABS ( v ), largest )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#C44E36\",",
+              "                share > 0.4, \"#E37A61\",",
+              "                share > 0.15, \"#EF9F8B\",",
+              "                \"#F6BBA9\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#3E8F5E\",",
+              "                share > 0.4, \"#6BB182\",",
+              "                share > 0.15, \"#98CBA6\",",
+              "                \"#BFDFC8\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "09436eda-a4cd-594e-b6c5-c973c68188c9"
+          },
+          {
+            "name": "Colour of Subcontractors",
+            "expression": [
+              "VAR v = [Budget Subcontractors] - [Subcontractors]",
+              "VAR largest = MAXX ( ALLSELECTED ( Months ), ABS ( [Subcontractors] - [Budget Subcontractors] ) )",
+              "VAR share = DIVIDE ( ABS ( v ), largest )",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( v ) && v <> 0,",
+              "        IF (",
+              "            v < 0,",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#C44E36\",",
+              "                share > 0.4, \"#E37A61\",",
+              "                share > 0.15, \"#EF9F8B\",",
+              "                \"#F6BBA9\"",
+              "            ),",
+              "            SWITCH (",
+              "                TRUE (),",
+              "                share > 0.75, \"#3E8F5E\",",
+              "                share > 0.4, \"#6BB182\",",
+              "                share > 0.15, \"#98CBA6\",",
+              "                \"#BFDFC8\"",
+              "            )",
+              "        )",
+              "    )"
+            ],
+            "displayFolder": "Settings",
+            "lineageTag": "3ecd10b7-e775-5deb-8f55-e8b50498b575"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table ( type table [ Note = text ], { { \"This table only holds the formulas\" } } )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e9360b43-0926-5cfd-9579-c23f76f68945",
+        "fromTable": "Facts",
+        "fromColumn": "Month",
+        "toTable": "Months",
+        "toColumn": "Month no"
+      },
+      {
+        "name": "2a1ea8a9-eb87-5e38-834d-64202f0a061f",
+        "fromTable": "Billing",
+        "fromColumn": "Month",
+        "toTable": "Months",
+        "toColumn": "Month no"
+      },
+      {
+        "name": "1c208f5b-fac6-5088-8617-ad07e879599a",
+        "fromTable": "Headcount",
+        "fromColumn": "Month",
+        "toTable": "Months",
+        "toColumn": "Month no"
+      },
+      {
+        "name": "d9df3930-7978-5543-a0d4-449ea518c5a4",
+        "fromTable": "Facts",
+        "fromColumn": "Cost centre",
+        "toTable": "Cost_Centres",
+        "toColumn": "Cost centre"
+      },
+      {
+        "name": "b6b4c7fa-ec34-5ee8-8063-08a1f8265aa6",
+        "fromTable": "Headcount",
+        "fromColumn": "Cost centre",
+        "toTable": "Cost_Centres",
+        "toColumn": "Cost centre"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "WorkbookFile",
+        "kind": "m",
+        "lineageTag": "8f0d7d6d-8058-573b-bfd8-d652ad83986c",
+        "description": "Full path of the Excel workbook.",
+        "expression": "\"C:\\Alpivia\\excel\\Alpivia_BvA_Pack.xlsm\" meta [ IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true ]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"WorkbookFile\", \"Facts\", \"Billing\", \"Headcount\", \"Cost_Centres\", \"Months\", \"Report month\", \"Lines\", \"Bridge\", \"_Measures\"]"
+      }
+    ]
+  }
+}

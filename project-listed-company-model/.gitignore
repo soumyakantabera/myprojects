@@ -1,0 +1,5 @@
+# results of the Python check, written again at every run
+checks/python_results.csv
+checks/python_report.md
+__pycache__/
+~$*

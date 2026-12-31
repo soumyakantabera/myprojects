@@ -1,0 +1,5 @@
+year,channel,net_sales,gross_margin_pct,category_purchases,sales_per_category_purchase,share_of_total_pct,return_rate_pct,sales_per_store_day,rain_day_effect_pct,rain_day_simple_pct
+2024,Online,1665396.55,28.62,10594,157.2,13.51,9.16,,,
+2024,Store,10664340.72,37.21,93608,113.93,86.49,1.53,5056.59,-13.21,-8.22
+2025,Online,1842562.22,29.25,12341,149.3,14.2,10.29,,,
+2025,Store,11130436.61,37.04,95954,116.0,85.8,1.52,5346.03,-13.74,-13.9

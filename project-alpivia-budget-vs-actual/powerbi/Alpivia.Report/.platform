@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Alpivia"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bcdf4e82-139f-5a6e-a73b-41c13eaeab09"
+  }
+}

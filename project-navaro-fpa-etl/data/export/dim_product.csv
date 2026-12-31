@@ -1,0 +1,31 @@
+sku,name,family,type,std_cost,list_price_2025,lead_time_months
+P01,Laundry item 1,Laundry,Produced,1.792,3.77,0.5
+P02,Laundry item 2,Laundry,Produced,2.0696,5.19,0.5
+P03,Laundry item 3,Laundry,Produced,2.3194,4.05,0.5
+P04,Laundry item 4,Laundry,Produced,1.9326,4.55,0.5
+P05,Laundry item 5,Laundry,Produced,1.4516,4.0,0.5
+P06,Laundry item 6,Laundry,Produced,1.5136,3.39,0.5
+P07,Dishwashing item 1,Dishwashing,Produced,1.487,2.93,0.5
+P08,Dishwashing item 2,Dishwashing,Produced,1.9704,3.22,0.5
+P09,Dishwashing item 3,Dishwashing,Produced,1.6944,2.89,0.5
+P10,Dishwashing item 4,Dishwashing,Produced,1.4464,2.53,0.5
+P11,Dishwashing item 5,Dishwashing,Produced,1.8092,2.79,0.5
+P12,Surface cleaners item 1,Surface cleaners,Produced,1.5848,3.54,0.5
+P13,Surface cleaners item 2,Surface cleaners,Produced,1.8706,3.28,0.5
+P14,Surface cleaners item 3,Surface cleaners,Produced,1.698,3.83,0.5
+P15,Surface cleaners item 4,Surface cleaners,Produced,2.0358,2.64,0.5
+P16,Surface cleaners item 5,Surface cleaners,Produced,1.5354,3.72,0.5
+P17,Personal care item 1,Personal care,Produced,2.2968,6.62,0.5
+P18,Personal care item 2,Personal care,Produced,1.1498,7.13,0.5
+P19,Personal care item 3,Personal care,Produced,1.3986,6.32,0.5
+P20,Personal care item 4,Personal care,Produced,1.9986,5.78,0.5
+T01,Accessory item 1,Accessories,Traded,3.12,7.03,1.5
+T02,Accessory item 2,Accessories,Traded,3.16,6.29,1.5
+T03,Accessory item 3,Accessories,Traded,2.73,5.56,1.5
+T04,Accessory item 4,Accessories,Traded,1.56,3.13,1.5
+T05,Accessory item 5,Accessories,Traded,2.82,6.44,1.5
+T06,Accessory item 6,Accessories,Traded,2.13,4.1,1.5
+T07,Accessory item 7,Accessories,Traded,1.09,2.19,1.5
+T08,Accessory item 8,Accessories,Traded,2.48,5.38,1.5
+T09,Accessory item 9,Accessories,Traded,2.57,5.54,1.5
+T10,Accessory item 10,Accessories,Traded,1.15,2.53,1.5

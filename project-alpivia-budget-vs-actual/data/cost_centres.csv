@@ -1,0 +1,9 @@
+cost_centre,cc_name,business_unit,function
+CC100,Consulting delivery,Consulting,Delivery
+CC200,Managed services operations,Managed Services,Delivery
+CC300,Software and R&D,Software,Delivery
+CC400,Cloud and hosting,Shared,Delivery
+CC500,Sales and marketing,Shared,Commercial
+CC600,Finance and administration,Shared,G&A
+CC700,People and HR,Shared,G&A
+CC800,Internal IT,Shared,G&A

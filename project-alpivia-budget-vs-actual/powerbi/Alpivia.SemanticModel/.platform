@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Alpivia"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "208f897f-5383-5e9c-a7be-c074373d0ee1"
+  }
+}

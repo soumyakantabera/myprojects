@@ -1,0 +1,29 @@
+exception,item,period,value,measure,likely_cause
+Store like-for-like below alert,CO01,2025-08,-10.7,Growth vs same month last year (%),
+Day below half of normal,BG01,2025-01-06,26.7,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,BG01,2025-08-01,49.4,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,BG01,2025-11-01,43.3,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,BS01,2025-01-06,31.6,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,BS01,2025-08-02,48.8,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,BS01,2025-11-01,39.7,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,CO01,2025-01-06,31.9,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,CO01,2025-01-07,40.0,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,CO01,2025-01-02,48.5,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,CO01,2025-11-01,43.5,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,CO01,2024-06-02,49.9,Net sales vs 8-week same-weekday average (%),Holiday: Festa della Repubblica
+Day below half of normal,MB01,2025-01-06,28.8,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,MB01,2025-01-07,45.2,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,MB01,2024-11-01,47.2,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MB01,2025-06-07,35.1,Net sales vs 8-week same-weekday average (%),Unexplained: ask the store
+Day below half of normal,MB01,2025-11-01,36.6,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MI01,2025-01-06,34.1,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,MI01,2025-01-27,49.6,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,MI01,2025-01-09,49.8,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,MI01,2024-11-01,47.9,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MI01,2025-11-01,38.6,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MI02,2025-01-06,28.4,Net sales vs 8-week same-weekday average (%),Holiday: Epifania
+Day below half of normal,MI02,2024-11-01,48.2,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MI02,2025-08-01,46.3,Net sales vs 8-week same-weekday average (%),Rain day
+Day below half of normal,MI02,2025-11-01,47.5,Net sales vs 8-week same-weekday average (%),Holiday: Ognissanti
+Day below half of normal,MI02,2024-12-08,45.0,Net sales vs 8-week same-weekday average (%),Holiday: Immacolata
+Data quality: quarantined row,POS_vendite_2025-08.csv,02/08/2025,,"unreadable value (date, store or amount)",
